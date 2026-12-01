@@ -26,7 +26,7 @@ const HeritageList = ({queryKey, url}: {queryKey: string, url: string}) => {
 
   useEffect(() => {
     if (isSuccess) {
-      prefetchImageUrls(data?.map((item) => item.imageUrl) ?? [], 8);
+      prefetchImageUrls(data?.map((item) => item.imageUrl) ?? [], 8, 360);
     }
   }, [isSuccess, data]);
 

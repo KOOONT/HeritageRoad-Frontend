@@ -39,7 +39,7 @@ const Images = ({imageArr, videoUrl}: {imageArr: HeritageImage[], videoUrl: stri
   }, []);
 
   useEffect(() => {
-    prefetchImageUrls(visibleImages.map((image) => image.imageUrl), 6);
+    prefetchImageUrls(visibleImages.map((image) => image.imageUrl), 6, 900);
   }, [imageArr]);
   
   const checkVideoStatus = async () => { // 비디오 재생 상태 확인

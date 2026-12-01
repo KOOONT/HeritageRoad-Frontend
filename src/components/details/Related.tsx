@@ -24,7 +24,7 @@ const Related = ({isPending, isSuccess, data}: {isPending: boolean, isSuccess: b
         ...data.relatedAttractions,
         ...data.restaurants,
         ...data.accommodations,
-      ].map((item) => item.firstImage), 12);
+      ].map((item) => item.firstImage), 12, 360);
     }
   }, [isSuccess, data]); // isSuccess와 data가 변경될 때마다 실행
 
