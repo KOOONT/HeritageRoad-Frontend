@@ -36,7 +36,7 @@ const TodayRoad = () => {
 
   useEffect(() => {
     if (isSuccess) {
-      prefetchImageUrls(validData.map((item) => item.imageUrl), 6);
+      prefetchImageUrls(validData.map((item) => item.imageUrl), 6, 640);
     }
   }, [isSuccess, data]);
 
