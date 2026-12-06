@@ -6,22 +6,20 @@ import { useQuery } from '@tanstack/react-query';
 import { useDispatch } from 'react-redux';
 import Icon from 'react-native-vector-icons/Ionicons'
 
-import { HeritageDetails, RelatedList } from '../../types';
+import { HeritageDetails } from '../../types';
 import { setSelectedData } from '../../redux/slices/mapSlice';
 import Images from '../../components/details/Images';
-import Related from '../../components/details/Related';
+import SaveButton from '../../components/details/SaveButton';
 
 const index = () => {
   const [expanded, setExpanded] = useState(false);  // '더보기' 상태 관리
 
   // Data for fetching details - ccbaAsno,ccbaMnm1,ccbaKdcd,ccbaCtcd
-  const { id, name, kdcd, ctcd, cityName, guName } = useLocalSearchParams<{
+  const { id, name, kdcd, ctcd } = useLocalSearchParams<{
     id: string, 
     name: string, 
     kdcd: string, 
     ctcd: string,
-    cityName: string,
-    guName: string
   }>(); 
   
   const { theme } = useTheme();
@@ -63,7 +61,6 @@ const index = () => {
   const toggleExpanded = () => setExpanded(!expanded);
 
   const limit = 150;
-  const limitRelated = 10;
   const apiBaseUrl = process.env.EXPO_PUBLIC_API_BASE_URL;
 
   const { isPending: isPending1, isError: isError1, isSuccess: isSuccess1, data: data1 } = useQuery({
@@ -76,16 +73,6 @@ const index = () => {
       return response.json();
     }
   })
-  const { isPending: isPending2, isSuccess: isSuccess2, data: data2 } = useQuery({
-    queryKey: ["related", cityName, guName],
-    queryFn: async (): Promise<RelatedList> => {
-      const response = await fetch(`${apiBaseUrl}/api/heritage-detail-related-attractions-area/${limitRelated}/${cityName}/${guName == '' ? null : guName}`);
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-      return response.json();
-    },
-  })
 
   useEffect(() => {
     navigation.setOptions({
@@ -94,11 +81,28 @@ const index = () => {
   }, []);
 
   useEffect(() => {
+    if (!isSuccess1) return;
     //위치값이 있는 경우에만 지도 아이콘 표시
-    if(isSuccess1 && data1.latitude != '0' && data1.longitude != '0'){
+    const hasLocation = data1.latitude != '0' && data1.longitude != '0';
+    if (hasLocation) {
       dispatch(setSelectedData(data1))
-      navigation.setOptions({
-        headerRight: () => 
+    }
+    const saveItem = {
+      // 목록·주변 화면과 같은 키가 되도록 이동할 때 받은 코드를 우선 쓴다.
+      kdcd: kdcd || data1.ccbaKdcd,
+      asno: id || data1.ccbaAsno,
+      ctcd: ctcd || data1.ccbaCtcd,
+      name: data1.ccbaMnm1 || name,
+      kind: data1.ccmaName,
+      city: data1.ccbaCtcdNm,
+      district: data1.ccsiName,
+      imageUrl: data1.images?.[0]?.imageUrl ?? data1.imageUrl ?? undefined,
+    };
+    navigation.setOptions({
+      headerRight: () =>
+        <View style={styles.headerActions}>
+          <SaveButton item={saveItem} />
+          {hasLocation &&
           <TouchableOpacity
             activeOpacity={0.75}
             accessibilityRole="button"
@@ -131,8 +135,9 @@ const index = () => {
               style={styles.mapIcon}
             />
           </TouchableOpacity>
-      })
-    }
+          }
+        </View>
+    })
   }, [isSuccess1]);
 
   if (isPending1) return (
@@ -227,7 +232,6 @@ const index = () => {
                 )}
               </View>
             </View>
-            <Related isPending={isPending2} isSuccess={isSuccess2} data={data2} />
           </ScrollView>
         </View>
       }
@@ -259,6 +263,10 @@ const styles = StyleSheet.create({
   errorText: {
     fontSize: 15,
     textAlign: 'center',
+  },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   mapButton: {
     width: 34,

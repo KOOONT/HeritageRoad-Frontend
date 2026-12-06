@@ -7,24 +7,25 @@ Heritage Road
 국가유산 문화 여행 가이드
 
 ## Promotional Text
-국가유산을 둘러보고, 주변 관광지와 음식점, 숙박 정보를 함께 확인해 보세요.
+지금 있는 곳에서 가까운 국보·보물·사적을 찾고, 가고 싶은 곳을 저장해 보세요.
 
 ## Description
 Heritage Road는 한국의 국가유산을 더 쉽게 탐색하고 여행 동선으로 이어갈 수 있도록 만든 문화 여행 앱입니다.
 
-국보, 보물, 사적 정보를 한눈에 확인하고, 상세 화면에서 대표 이미지와 기본 정보를 살펴볼 수 있습니다. 지도 화면에서는 국가유산의 위치를 확인하고, 주변 관광지와 음식점, 숙박 추천 정보까지 함께 볼 수 있어 여행 전 탐색과 현장 이동에 모두 활용할 수 있습니다.
+국보, 보물, 사적 정보를 한눈에 확인하고, 상세 화면에서 대표 이미지와 기본 정보를 살펴볼 수 있습니다. '내 주변 국가유산'에서는 현재 위치에서 가까운 국가유산을 거리순 목록과 지도로 보여주고, 마음에 드는 곳은 저장해 두었다가 다시 볼 수 있습니다.
 
 주요 기능:
 - 국보, 보물, 사적 추천 목록 제공
 - 국가유산 상세 정보와 이미지 갤러리 제공
-- 지도 기반 위치 확인
-- 주변 관광지, 음식점, 숙박 정보 추천
+- 내 주변 국가유산: 거리순 목록과 지도, 반경·종류 필터
+- 가고 싶은 국가유산 저장
+- 지도 기반 위치 확인과 길찾기
 - 검색과 전체보기로 원하는 국가유산 탐색
 
-Heritage Road는 공공데이터를 기반으로 국가유산 정보를 제공합니다. 일부 이미지나 주변 추천 정보는 제공 기관의 데이터 상태에 따라 표시 여부가 달라질 수 있습니다.
+Heritage Road는 공공데이터를 기반으로 국가유산 정보를 제공합니다. 일부 이미지와 위치 정보는 제공 기관의 데이터 상태에 따라 표시 여부가 달라질 수 있습니다. 현재 위치는 기기 안에서 거리 계산에만 쓰이며 서버로 전송되지 않습니다.
 
 ## Keywords
-국가유산,문화유산,국보,보물,사적,여행,관광,지도,heritage,korea
+국가유산,문화유산,국보,보물,사적,여행,관광,지도,내주변,heritage
 
 ## Support URL
 https://heritageload.store
@@ -36,7 +37,7 @@ https://heritageload.store
 https://heritageload.store/privacy
 
 ## Review Notes
-Heritage Road is an informational travel app that helps users explore Korean national heritage sites and nearby tourism information.
+Heritage Road is an informational travel app that helps users explore Korean national heritage sites and find the ones near them.
 
 No login is required. The app does not include paid content, user-generated content, or account creation. The app displays public heritage and tourism data from public data sources and opens external map navigation only when the user taps the directions button.
 
@@ -44,7 +45,11 @@ If a reviewer needs to test the main flow:
 1. Open the app.
 2. Select a heritage item from the home screen.
 3. Open the detail screen.
-4. Tap the map button to view the location and nearby recommendations.
+4. Tap the map button to view the location.
+5. Tap the heart button to save it, then open the saved list from the heart icon on the home screen.
+6. On the home screen, tap "내 주변 국가유산" (Heritage near me). The app asks for location permission only here (while using the app). If permission is denied, a region can be selected instead.
+
+Location is used only on the device to sort heritage sites by distance. It is never sent to our server or stored.
 
 ## Category Recommendation
 Primary Category: Travel

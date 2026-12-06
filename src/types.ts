@@ -57,7 +57,6 @@ export interface Marker {
 }
 export interface MapState {
   selectedData: HeritageDetails | null;
-  relatedMarkers: RelatedItem[];
 }
 export interface MapProps {
   lat: string;
@@ -95,19 +94,37 @@ export interface ResultListProps { //검색결과 리스트
   handleLoadMore: () => void;
   isFetchingNextPage: boolean
 }
-export interface RelatedList {
-  accommodations: RelatedItem[];
-  restaurants: RelatedItem[];
-  relatedAttractions: RelatedItem[]
+/** 내 주변 국가유산: 서버의 좌표 목록 항목 */
+export interface HeritageLocation {
+  kdcd: string;
+  asno: string;
+  ctcd: string;
+  name: string;
+  kind: string;
+  city: string;
+  district: string;
+  lat: number;
+  lng: number;
 }
-export interface RelatedItem {
-  contentId: string,
-  title: string;
-  addr: string;
-  addr2: string;
-  addr3: string;
-  firstImage: string;
-  mapX: string;
-  mapY: string;
-  contentTypeId: string;
+export interface HeritageLocationsResponse {
+  generatedAt: string;
+  /** 종목 코드별 전체 개수(좌표 없는 항목 포함) */
+  totals: Record<string, number>;
+  items: HeritageLocation[];
+}
+/** 저장(찜)한 국가유산. 휴대폰(AsyncStorage)에만 저장한다. */
+export interface SavedHeritage {
+  kdcd: string;
+  asno: string;
+  ctcd: string;
+  name: string;
+  kind: string;
+  city: string;
+  district: string;
+  imageUrl?: string;
+  savedAt: number;
+}
+export interface SavedState {
+  items: SavedHeritage[];
+  loaded: boolean;
 }

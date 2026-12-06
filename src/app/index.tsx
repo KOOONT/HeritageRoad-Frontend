@@ -20,6 +20,10 @@ const Index = () => {
     router.push('/info');
   };
 
+  const openSavedPage = () => {
+    router.push('/saved');
+  };
+
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.grey5 }]}>
       <ScrollView style={styles.scrollContainer}>
@@ -37,6 +41,15 @@ const Index = () => {
             </TouchableOpacity>
             <TouchableOpacity
               accessibilityRole="button"
+              accessibilityLabel="저장한 국가유산"
+              onPress={openSavedPage}
+              activeOpacity={0.7}
+              style={styles.iconButton}
+            >
+              <Icon name="heart-outline" size={23} color={theme.colors.black}/>
+            </TouchableOpacity>
+            <TouchableOpacity
+              accessibilityRole="button"
               accessibilityLabel="검색"
               onPress={openSearchPage}
               activeOpacity={0.7}
@@ -47,6 +60,21 @@ const Index = () => {
           </View>
         </View>
         <TodayRoad />
+        <TouchableOpacity
+          accessibilityRole="button"
+          activeOpacity={0.85}
+          onPress={() => router.push('/nearby')}
+          style={[styles.nearbyCard, { backgroundColor: theme.colors.background }]}
+        >
+          <View style={[styles.nearbyIcon, { backgroundColor: theme.colors.primary }]}>
+            <Icon name="navigate" size={20} color="#FFFFFF" />
+          </View>
+          <View style={styles.nearbyBody}>
+            <Text style={[styles.nearbyTitle, { color: theme.colors.black }]}>내 주변 국가유산</Text>
+            <Text style={[styles.nearbyText, { color: theme.colors.grey0 }]}>가까운 국보·보물·사적을 거리순으로 찾아보세요</Text>
+          </View>
+          <Icon name="chevron-forward" size={20} color={theme.colors.grey3} />
+        </TouchableOpacity>
         <TitleContainer 
           title='국보 여행 추천' 
           titleSize={18} 
@@ -101,6 +129,33 @@ const styles = StyleSheet.create({
   actionsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  nearbyCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 20,
+    marginTop: 20,
+    padding: 14,
+    borderRadius: 12,
+  },
+  nearbyIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  nearbyBody: {
+    flex: 1,
+    marginHorizontal: 12,
+  },
+  nearbyTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  nearbyText: {
+    fontSize: 13,
+    marginTop: 2,
   },
   iconButton: {
     width: 40,
