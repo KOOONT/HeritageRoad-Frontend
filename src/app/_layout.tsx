@@ -38,6 +38,18 @@ const Layout = () => {
     customTheme.mode = mode;
   }, [colorScheme]);
 
+  const headerOptions = {
+    headerShown: true,
+    headerBackTitle: '뒤로',
+    headerStyle: {
+      backgroundColor: themeMode === 'dark' ? 'black' : 'white'
+    },
+    headerTitleStyle: {
+      color: themeMode === 'dark' ? 'white' : 'black'
+    },
+    headerTintColor: themeMode === 'dark' ? 'white' : 'black',
+  };
+
   return (
     <Provider store={store}>
       {/* Provide the client to your App */}
@@ -95,6 +107,20 @@ const Layout = () => {
                 options={{
                   headerShown: false,
                   title: '앱 정보',
+                }}
+              />
+              <Stack.Screen
+                name="nearby"
+                options={{
+                  ...headerOptions,
+                  title: '내 주변 국가유산',
+                }}
+              />
+              <Stack.Screen
+                name="saved"
+                options={{
+                  ...headerOptions,
+                  title: '저장한 국가유산',
                 }}
               />
               <Stack.Screen

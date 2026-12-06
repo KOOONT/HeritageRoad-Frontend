@@ -1,10 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import { HeritageDetails, MapState, RelatedItem } from '../../types'
+import { HeritageDetails, MapState } from '../../types'
 
 const initialState: MapState = {
   selectedData: null,
-  relatedMarkers: []
 }
 
 export const mapSlice = createSlice({
@@ -14,13 +13,10 @@ export const mapSlice = createSlice({
     setSelectedData : (state, action: PayloadAction<HeritageDetails>) => {
       state.selectedData = action.payload
     },
-    setRelatedMarkers: (state, action: PayloadAction<RelatedItem[]>) => {
-      state.relatedMarkers = action.payload;
-    },
   },
 })
 
 // Action creators are generated for each case reducer function
-export const { setSelectedData, setRelatedMarkers } = mapSlice.actions
+export const { setSelectedData } = mapSlice.actions
 
 export default mapSlice.reducer

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import MapView, { Callout, MapMarker, Marker } from 'react-native-maps';
 import { StyleSheet, View, Text } from 'react-native';
-import { shallowEqual, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTheme } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -10,7 +10,6 @@ import { RootState } from '../../redux/store';
 import { LATITUDE_DELTA, LONGITUDE_DELTA } from '../../constants/options';
 import { MapProps } from '../../types';
 import BottomModal from '../../components/common/BottomModal';
-import RelatedMarker from '../../components/details/RelatedMarker';
 
 const Maps = () => {
   const markerRefs = useRef<{ [key: string]: MapMarker | null }>({}); // Set default type to MapMarker | null
@@ -38,15 +37,14 @@ const Maps = () => {
   const [isModalVisible, setIsModalVisible] = useState(false);
   
   const selectedData = useSelector((state: RootState) => state.map.selectedData); //상세화면의 유산 데이터
-  const relatedMarkers = useSelector((state: RootState) => state.map.relatedMarkers, shallowEqual); // 불필요한 리렌더링을 방지
 
   // 모달에 보여지는 마커의 callout 보여주기
   useEffect(() => {
-    if (selectedData && relatedMarkers && mapLoaded) {
+    if (selectedData && mapLoaded) {
       const markerRef = markerRefs.current[idP];
       markerRef?.showCallout();
     }
-  }, [selectedData, relatedMarkers, mapLoaded]);
+  }, [selectedData, mapLoaded]);
 
   useEffect(() => {
     setModalData({
@@ -108,7 +106,7 @@ const Maps = () => {
                 lng: selectedData.longitude,
                 title: selectedData.ccbaMnm1, 
                 subTitle: selectedData.ccmaName,
-                image: selectedData.images[0].imageUrl
+                image: selectedData.images?.[0]?.imageUrl ?? selectedData.imageUrl ?? ''
               })
             }
           >
@@ -119,8 +117,6 @@ const Maps = () => {
           </Marker>
         }
 
-        {/** 실제 마커 */}
-        <RelatedMarker relatedMarkers={relatedMarkers} setModalData={setModalData} markerRefs={markerRefs}/>
       </MapView>
       <BottomModal 
         lat={modalData.lat}

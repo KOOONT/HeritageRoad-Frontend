@@ -53,8 +53,8 @@ const Info = () => {
         <View style={[styles.section, { backgroundColor: theme.colors.background }]}>
           <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>Heritage Road</Text>
           <Text style={[styles.body, { color: theme.colors.black }]}>
-            Heritage Road는 국가유산과 주변 관광지, 음식점, 숙박 정보를 탐색할 수 있도록 공공데이터를
-            정리해 보여주는 앱입니다.
+            Heritage Road는 국보·보물·사적 등 국가유산 정보를 공공데이터로 정리해 보여주고, 가까운
+            국가유산을 찾아 저장할 수 있는 앱입니다.
           </Text>
         </View>
 
@@ -62,13 +62,14 @@ const Info = () => {
           <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>개인정보 처리방침</Text>
           <Text style={[styles.body, { color: theme.colors.black }]}>
             이 앱은 회원가입을 받지 않으며 이름, 전화번호, 이메일, 현재 위치와 같은 개인정보를 서버에
-            저장하지 않습니다. 검색 기록은 사용자의 기기 내부 저장소에만 저장되며, 앱의 검색 기록 화면에서
-            삭제할 수 있습니다.
+            저장하지 않습니다. 검색 기록과 저장한 국가유산 목록은 사용자의 기기 내부 저장소에만 저장되며,
+            앱에서 삭제할 수 있습니다.
           </Text>
           <Text style={[styles.body, { color: theme.colors.black }]}>
-            지도 화면은 선택한 국가유산 또는 추천 장소의 좌표를 표시하기 위해 플랫폼의 기본 지도 기능을
-            사용합니다. iOS에서는 Apple Maps가 사용되며, 앱은 사용자의 현재 위치 권한을 요청하지
-            않습니다.
+            '내 주변 국가유산' 기능을 쓸 때만 앱 사용 중 위치 권한을 요청합니다. 현재 위치는 기기 안에서
+            국가유산까지의 거리를 계산하는 데만 쓰이며 서버로 전송되거나 저장되지 않습니다. 위치 권한을
+            허용하지 않아도 지역을 직접 골라 같은 기능을 쓸 수 있습니다. 지도는 플랫폼의 기본 지도
+            기능(iOS에서는 Apple Maps)을 사용합니다.
           </Text>
           <TouchableOpacity
             accessibilityRole="link"
