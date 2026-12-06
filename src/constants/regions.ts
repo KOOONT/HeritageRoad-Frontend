@@ -1,4 +1,4 @@
-/** 위치 권한이 없을 때 고를 수 있는 대표 지역 (국가유산이 많이 모인 곳 위주) */
+/** 위치 권한이 없거나 다른 곳을 보고 싶을 때 고를 수 있는 대표 지역 (국가유산이 많이 모인 곳 위주) */
 export const NEARBY_REGIONS = [
   { name: '서울', latitude: 37.5665, longitude: 126.978 },
   { name: '수원', latitude: 37.2866, longitude: 127.0119 },

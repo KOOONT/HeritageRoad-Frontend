@@ -49,6 +49,8 @@ If a reviewer needs to test the main flow:
 5. Tap the heart button to save it, then open the saved list from the heart icon on the home screen.
 6. On the home screen, tap "내 주변 국가유산" (Heritage near me). The app asks for location permission only here (while using the app). If permission is denied, a region can be selected instead.
 
+This app covers Korean national heritage sites only, so all sites are located in South Korea. When the device is outside Korea (for example, during review in the United States), the nearby screen says so and shows a list of Korean regions. Tap a region such as "서울" (Seoul) or "경주" (Gyeongju) to see the heritage sites there in a list or on the map.
+
 Location is used only on the device to sort heritage sites by distance. It is never sent to our server or stored.
 
 ## Category Recommendation

@@ -1,13 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import {
-  ActivityIndicator,
-  Linking,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
 import { Button, useTheme } from '@rneui/themed';
@@ -17,7 +9,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import { useHeritageLocations } from '../hooks/nearby/useHeritageLocations';
 import { useCurrentLocation } from '../hooks/nearby/useCurrentLocation';
 import { heritageKey, useThumbnails } from '../hooks/nearby/useThumbnails';
-import { distanceMeters, formatDistance, LatLng, regionForRadius } from '../utils/geo';
+import { distanceMeters, formatDistance, isInKorea, LatLng, regionForRadius } from '../utils/geo';
 import { NEARBY_KINDS, NEARBY_RADII_KM, NEARBY_REGIONS } from '../constants/regions';
 import { HeritageLocation } from '../types';
 import HeritageRow, { KIND_COLORS, openHeritageDetail } from '../components/common/HeritageRow';
@@ -39,18 +31,28 @@ const Nearby = () => {
   const [radiusKm, setRadiusKm] = useState(5);
   const [kind, setKind] = useState('all');
   const [region, setRegion] = useState<(typeof NEARBY_REGIONS)[number] | null>(null);
+  const [pickingRegion, setPickingRegion] = useState(false);
   const [displayCount, setDisplayCount] = useState(PAGE_SIZE);
 
-  // 현재 위치가 있으면 현재 위치, 없으면 사용자가 고른 지역을 기준으로 한다.
-  const center: LatLng | null = location.coords ?? region;
-  const centerLabel = location.coords ? '현재 위치' : region?.name;
+  // 사용자가 지역을 고르면 그 지역, 아니면 현재 위치를 기준으로 한다.
+  const center: LatLng | null = region ?? location.coords;
+  const usingCurrentLocation = !region && Boolean(location.coords);
+  const centerLabel = region ? region.name : '현재 위치';
+  // 국가유산은 한국 안에만 있으므로, 한국 밖에서는 주변 검색 대신 지역을 고르게 한다.
+  const outsideKorea = usingCurrentLocation && !isInKorea(location.coords!);
 
   const nearbyItems = useMemo<NearbyItem[]>(() => {
     if (!center || !locations.data) return [];
     const radiusM = radiusKm * 1000;
     return locations.data.items
       .filter((item) => kind === 'all' || item.kdcd === kind)
-      .map((item) => ({ ...item, distance: distanceMeters(center, { latitude: item.lat, longitude: item.lng }) }))
+      .map((item) => ({
+        ...item,
+        distance: distanceMeters(center, {
+          latitude: item.lat,
+          longitude: item.lng,
+        }),
+      }))
       .filter((item) => item.distance <= radiusM)
       .sort((a, b) => a.distance - b.distance);
   }, [center?.latitude, center?.longitude, locations.data, radiusKm, kind]);
@@ -68,7 +70,13 @@ const Nearby = () => {
   };
   const chooseRegion = (next: (typeof NEARBY_REGIONS)[number]) => {
     setRegion(next);
+    setPickingRegion(false);
     setRadiusKm((current) => Math.max(current, 10));
+    setDisplayCount(PAGE_SIZE);
+  };
+  const backToCurrentLocation = () => {
+    setRegion(null);
+    setPickingRegion(false);
     setDisplayCount(PAGE_SIZE);
   };
 
@@ -77,7 +85,7 @@ const Nearby = () => {
       options={{
         title: '내 주변 국가유산',
         headerRight: () =>
-          center ? (
+          center && !pickingRegion && !outsideKorea ? (
             <TouchableOpacity
               accessibilityRole="button"
               accessibilityLabel={mode === 'list' ? '지도로 보기' : '목록으로 보기'}
@@ -92,21 +100,26 @@ const Nearby = () => {
   );
 
   const regionChips = (
-    <View style={styles.chipWrap}>
+    <View style={[styles.chipWrap, outsideKorea && styles.chipWrapCenter]}>
       {NEARBY_REGIONS.map((item) => (
-        <Chip key={item.name} label={item.name} selected={region?.name === item.name} onPress={() => chooseRegion(item)} />
+        <Chip
+          key={item.name}
+          label={item.name}
+          selected={region?.name === item.name}
+          onPress={() => chooseRegion(item)}
+        />
       ))}
     </View>
   );
 
-  // --- 위치를 아직 모를 때 --------------------------------------------------
-  if (!center) {
-    const waiting = location.status === 'checking' || location.status === 'locating';
+  // --- 기준 위치가 없거나 지역을 다시 고를 때 ---------------------------------
+  if (!center || pickingRegion) {
+    const waiting = !location.coords && (location.status === 'checking' || location.status === 'locating');
     return (
       <View style={[styles.container, { backgroundColor: theme.colors.grey5 }]}>
         {header}
         <ScrollView contentContainerStyle={styles.permissionContainer}>
-          {waiting ? (
+          {location.coords ? null : waiting ? (
             <View style={styles.center}>
               <ActivityIndicator color={theme.colors.primary} />
               <Text style={[styles.message, { color: theme.colors.grey0 }]}>현재 위치를 확인하고 있어요</Text>
@@ -142,8 +155,21 @@ const Nearby = () => {
           )}
           {!waiting && (
             <>
-              <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>지역으로 보기</Text>
+              <Text
+                style={[
+                  styles.sectionTitle,
+                  location.coords && styles.firstSectionTitle,
+                  { color: theme.colors.black },
+                ]}
+              >
+                지역으로 보기
+              </Text>
               {regionChips}
+              {location.coords && (
+                <Button type="clear" containerStyle={styles.textButton} onPress={backToCurrentLocation}>
+                  {isInKorea(location.coords) ? '현재 위치 기준으로 보기' : '돌아가기'}
+                </Button>
+              )}
             </>
           )}
         </ScrollView>
@@ -155,27 +181,43 @@ const Nearby = () => {
   const filters = (
     <View style={[styles.filters, { backgroundColor: theme.colors.background }]}>
       <View style={styles.centerRow}>
-        <Icon name={location.coords ? 'navigate' : 'location-outline'} size={14} color={theme.colors.primary} />
+        <Icon name={usingCurrentLocation ? 'navigate' : 'location-outline'} size={14} color={theme.colors.primary} />
         <Text style={[styles.centerText, { color: theme.colors.black }]}>{centerLabel} 기준</Text>
-        {location.coords ? (
-          <TouchableOpacity accessibilityRole="button" accessibilityLabel="현재 위치 새로고침" hitSlop={8} onPress={location.refresh}>
+        {usingCurrentLocation && (
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel="현재 위치 새로고침"
+            hitSlop={8}
+            onPress={location.refresh}
+          >
             <Icon name="refresh" size={16} color={theme.colors.grey0} />
           </TouchableOpacity>
-        ) : (
-          <TouchableOpacity accessibilityRole="button" hitSlop={8} onPress={() => setRegion(null)}>
-            <Text style={[styles.linkText, { color: theme.colors.primary }]}>지역 바꾸기</Text>
-          </TouchableOpacity>
         )}
+        <TouchableOpacity
+          accessibilityRole="button"
+          hitSlop={8}
+          style={styles.linkButton}
+          onPress={() => setPickingRegion(true)}
+        >
+          <Text style={[styles.linkText, { color: theme.colors.primary }]}>{region ? '지역 바꾸기' : '지역 선택'}</Text>
+        </TouchableOpacity>
       </View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
-        {NEARBY_RADII_KM.map((km) => (
-          <Chip key={km} label={`${km}km`} selected={radiusKm === km} onPress={() => changeRadius(km)} />
-        ))}
-        <View style={[styles.chipDivider, { backgroundColor: theme.colors.grey3 }]} />
-        {NEARBY_KINDS.map((item) => (
-          <Chip key={item.code} label={item.label} selected={kind === item.code} onPress={() => changeKind(item.code)} />
-        ))}
-      </ScrollView>
+      {!outsideKorea && (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
+          {NEARBY_RADII_KM.map((km) => (
+            <Chip key={km} label={`${km}km`} selected={radiusKm === km} onPress={() => changeRadius(km)} />
+          ))}
+          <View style={[styles.chipDivider, { backgroundColor: theme.colors.grey3 }]} />
+          {NEARBY_KINDS.map((item) => (
+            <Chip
+              key={item.code}
+              label={item.label}
+              selected={kind === item.code}
+              onPress={() => changeKind(item.code)}
+            />
+          ))}
+        </ScrollView>
+      )}
     </View>
   );
 
@@ -196,6 +238,17 @@ const Nearby = () => {
           다시 시도
         </Button>
       </View>
+    );
+  } else if (outsideKorea) {
+    body = (
+      <ScrollView contentContainerStyle={styles.emptyContainer}>
+        <Icon name="earth-outline" size={40} color={theme.colors.grey3} />
+        <Text style={[styles.message, { color: theme.colors.black }]}>
+          {'지금 계신 곳이 한국 밖이에요.\n국가유산은 한국 안에서만 찾을 수 있어요.'}
+        </Text>
+        <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>지역을 골라 둘러보기</Text>
+        {regionChips}
+      </ScrollView>
     );
   } else if (mode === 'map') {
     const markers = nearbyItems.slice(0, MAP_MARKER_LIMIT);
@@ -225,7 +278,9 @@ const Nearby = () => {
           >
             <Callout onPress={() => openHeritageDetail(router, item)}>
               <View style={styles.callout}>
-                <Text numberOfLines={2} style={styles.calloutTitle}>{item.name}</Text>
+                <Text numberOfLines={2} style={styles.calloutTitle}>
+                  {item.name}
+                </Text>
                 <Text style={styles.calloutText}>{`${item.kind} · ${formatDistance(item.distance)}`}</Text>
                 <Text style={styles.calloutLink}>자세히 보기 ›</Text>
               </View>
@@ -236,16 +291,20 @@ const Nearby = () => {
     );
   } else if (nearbyItems.length === 0) {
     const nextRadius = NEARBY_RADII_KM.find((km) => km > radiusKm);
-    const kindLabel = kind === 'all' ? '국가유산' : NEARBY_KINDS.find((k) => k.code === kind)?.label ?? '';
+    const kindLabel = kind === 'all' ? '국가유산' : (NEARBY_KINDS.find((k) => k.code === kind)?.label ?? '');
     const particle = kindLabel.endsWith('보') ? '가' : '이'; // 국보가 / 보물이 / 사적이 / 국가유산이
     body = (
       <View style={styles.center}>
         <Text style={[styles.message, { color: theme.colors.black }]}>
           {`반경 ${radiusKm}km 안에 ${kindLabel}${particle} 없어요.`}
         </Text>
-        {nextRadius && (
+        {nextRadius ? (
           <Button type="outline" containerStyle={styles.button} onPress={() => changeRadius(nextRadius)}>
             {`${nextRadius}km로 넓혀 보기`}
+          </Button>
+        ) : (
+          <Button type="outline" containerStyle={styles.button} onPress={() => setPickingRegion(true)}>
+            다른 지역 보기
           </Button>
         )}
       </View>
@@ -343,6 +402,13 @@ const styles = StyleSheet.create({
     marginTop: 24,
     marginBottom: 10,
   },
+  firstSectionTitle: {
+    marginTop: 4,
+  },
+  textButton: {
+    marginTop: 12,
+    alignSelf: 'center',
+  },
   filters: {
     paddingHorizontal: 16,
     paddingTop: 14,
@@ -359,6 +425,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginLeft: 4,
   },
+  linkButton: {
+    marginLeft: 12,
+  },
   linkText: {
     fontSize: 13,
     fontWeight: '600',
@@ -367,6 +436,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
+  },
+  chipWrapCenter: {
+    justifyContent: 'center',
+  },
+  emptyContainer: {
+    alignItems: 'center',
+    padding: 24,
   },
   chipRow: {
     alignItems: 'center',
