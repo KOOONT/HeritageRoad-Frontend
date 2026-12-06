@@ -26,3 +26,7 @@ export const regionForRadius = (center: LatLng, radiusMeters: number) => {
   const lngDelta = latDelta / Math.max(0.2, Math.cos(toRad(center.latitude)));
   return { ...center, latitudeDelta: latDelta, longitudeDelta: lngDelta };
 };
+
+/** 대략 한국 안인지 (서버가 좌표를 거르는 범위와 같다: 위도 33~39, 경도 124~132) */
+export const isInKorea = ({ latitude, longitude }: LatLng) =>
+  latitude >= 33 && latitude <= 39 && longitude >= 124 && longitude <= 132;
