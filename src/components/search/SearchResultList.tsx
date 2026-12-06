@@ -13,7 +13,7 @@ const SearchResultList = ({ isLoading, isError, isSuccess, data, handleLoadMore,
 
   useEffect(() => {
     if (isSuccess) {
-      prefetchImageUrls(data.map((item) => item.imageUrl), 10);
+      prefetchImageUrls(data.map((item) => item.imageUrl), 10, 180);
     }
   }, [isSuccess, data]);
   
