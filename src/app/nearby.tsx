@@ -90,9 +90,15 @@ const Nearby = () => {
               accessibilityRole="button"
               accessibilityLabel={mode === 'list' ? '지도로 보기' : '목록으로 보기'}
               hitSlop={8}
+              style={styles.headerButton}
               onPress={() => setMode(mode === 'list' ? 'map' : 'list')}
             >
-              <Icon name={mode === 'list' ? 'map-outline' : 'list'} size={22} color={theme.colors.black} />
+              <Icon
+                name={mode === 'list' ? 'map-outline' : 'list'}
+                size={22}
+                color={theme.colors.black}
+                style={styles.headerIcon}
+              />
             </TouchableOpacity>
           ) : null,
       }}
@@ -360,6 +366,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 24,
     minHeight: 200,
+  },
+  // iOS 헤더 버튼은 크기를 정해 주지 않으면 아이콘이 버튼 가운데에서 벗어난다.
+  headerButton: {
+    width: 34,
+    height: 34,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerIcon: {
+    lineHeight: 22,
+    textAlign: 'center',
   },
   message: {
     fontSize: 15,
