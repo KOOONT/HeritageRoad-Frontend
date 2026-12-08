@@ -1,30 +1,16 @@
 import React from 'react';
-import { Modal, View, Text, Pressable, StyleSheet, TouchableWithoutFeedback, Linking, Alert } from 'react-native';
+import { Modal, View, Text, Pressable, StyleSheet, TouchableWithoutFeedback } from 'react-native';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Button, useTheme } from '@rneui/themed';
 
 import { BottomModalProps } from '../../types';
 import { LinearGradient } from 'expo-linear-gradient';
 import NetworkImage from './NetworkImage';
+import { openKakaoDirections } from '../../utils/directions';
 
 const BottomModal = ({ lat, lng, title, subTitle, image, isVisible, onClose }: BottomModalProps) => {
   const { theme } = useTheme();
 
-  const openKakaoMap = (title: string | undefined, latitude: string, longitude: string) => {
-    const url = title 
-      ? `https://map.kakao.com/link/to/${title},${latitude},${longitude}` 
-      : `https://map.kakao.com/link/to/${latitude},${longitude}`;
-
-    Linking.canOpenURL(url)
-      .then((supported) => {
-        if (supported) {
-          Linking.openURL(url);
-        } else {
-          Alert.alert('Error', '카카오맵을 열 수 없습니다.');
-        }
-      })
-      .catch((err) => Alert.alert('Error', 'Something went wrong: ' + err));
-  };
   
   return (
     <Modal animationType="fade" transparent={true} visible={isVisible}>
@@ -59,7 +45,7 @@ const BottomModal = ({ lat, lng, title, subTitle, image, isVisible, onClose }: B
                   start: { x: 0, y: 0.5 },
                   end: { x: 1, y: 0.5 },
                 }}
-                onPress={() => openKakaoMap(title, lat, lng)}
+                onPress={() => openKakaoDirections(title, lat, lng)}
               >
                 길찾기
               </Button>

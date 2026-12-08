@@ -1,69 +1,72 @@
-import React, { useEffect, useState } from 'react'
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Skeleton, useTheme } from '@rneui/themed';
-import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router'
+import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 import { useDispatch } from 'react-redux';
-import Icon from 'react-native-vector-icons/Ionicons'
+import Icon from 'react-native-vector-icons/Ionicons';
 
 import { HeritageDetails } from '../../types';
 import { setSelectedData } from '../../redux/slices/mapSlice';
 import Images from '../../components/details/Images';
 import SaveButton from '../../components/details/SaveButton';
+import TextSizeControl from '../../components/details/TextSizeControl';
+import { KIND_COLORS } from '../../components/common/HeritageRow';
+import { useTextScale } from '../../hooks/settings/useTextScale';
+import { openKakaoDirections } from '../../utils/directions';
 
-const index = () => {
-  const [expanded, setExpanded] = useState(false);  // '더보기' 상태 관리
+const APP_STORE_URL = 'https://apps.apple.com/app/id6785554395';
+const COLLAPSED_PARAGRAPHS = 2;
 
-  // Data for fetching details - ccbaAsno,ccbaMnm1,ccbaKdcd,ccbaCtcd
-  const { id, name, kdcd, ctcd } = useLocalSearchParams<{
-    id: string, 
-    name: string, 
-    kdcd: string, 
-    ctcd: string,
-  }>(); 
-  
-  const { theme } = useTheme();
-  const localStyles = StyleSheet.create({
-    detailsContainer: {
-      padding: 10,
-      marginBottom: 10,
-      backgroundColor: theme.colors.background
-    },
-    title: {
-      fontWeight: 'bold',
-      marginBottom: 10,
-      color: theme.colors.black
-    }, 
-    content: {
-      color: theme.colors.black
-    },
-    moreText: {
-      textAlign: 'right',
-      marginTop: 10,
-      color: theme.colors.black
-    },
-    skeletonContainer: {
-      backgroundColor: theme.colors.background,
-      flexDirection: 'column',
-      alignItems: 'center',
-    },
-    skeleton: {
-      width: '100%',
-      marginTop: 10
+/** "19850108" → "1985년 1월 8일" */
+const formatDate = (raw?: string) => {
+  if (!raw || raw.length < 8) return '';
+  const year = raw.substring(0, 4);
+  const month = Number(raw.substring(4, 6));
+  const day = Number(raw.substring(6, 8));
+  if (!month || !day) return `${year}년`;
+  return `${year}년 ${month}월 ${day}일`;
+};
+
+/** 소개 글이 한 덩어리로 와서 읽기 힘들기 때문에, 문장을 모아 문단으로 나눈다. */
+const toParagraphs = (content?: string) => {
+  if (!content) return [];
+  const sentences = content
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/다\. /g, '다.\n')
+    .split('\n');
+  const paragraphs: string[] = [];
+  let current = '';
+  sentences.forEach((sentence) => {
+    current = current ? `${current} ${sentence}` : sentence;
+    if (current.length >= 160) {
+      paragraphs.push(current);
+      current = '';
     }
-  })
+  });
+  if (current) paragraphs.push(current);
+  return paragraphs;
+};
 
+const Details = () => {
+  const [expanded, setExpanded] = useState(false);
+
+  const { id, name, kdcd, ctcd } = useLocalSearchParams<{
+    id: string;
+    name: string;
+    kdcd: string;
+    ctcd: string;
+  }>();
+
+  const { theme } = useTheme();
+  const { textScale } = useTextScale();
   const router = useRouter();
   const navigation = useNavigation();
-  
   const dispatch = useDispatch();
-
-  const toggleExpanded = () => setExpanded(!expanded);
-
-  const limit = 150;
   const apiBaseUrl = process.env.EXPO_PUBLIC_API_BASE_URL;
 
-  const { isPending: isPending1, isError: isError1, isSuccess: isSuccess1, data: data1 } = useQuery({
+  const { isPending, isError, isSuccess, data } = useQuery({
     queryKey: ['details', id],
     queryFn: async (): Promise<HeritageDetails> => {
       const response = await fetch(`${apiBaseUrl}/api/heritage-detail/${id}/${kdcd}/${ctcd}`);
@@ -71,188 +74,360 @@ const index = () => {
         throw new Error('Network response was not ok');
       }
       return response.json();
-    }
-  })
+    },
+  });
+
+  const hasLocation = Boolean(data) && Number(data?.latitude) !== 0 && Number(data?.longitude) !== 0;
+  const paragraphs = useMemo(() => toParagraphs(data?.content), [data?.content]);
 
   useEffect(() => {
-    navigation.setOptions({
-      title: name
-    });
+    navigation.setOptions({ title: name });
   }, []);
 
   useEffect(() => {
-    if (!isSuccess1) return;
-    //위치값이 있는 경우에만 지도 아이콘 표시
-    const hasLocation = data1.latitude != '0' && data1.longitude != '0';
+    if (!isSuccess) return;
     if (hasLocation) {
-      dispatch(setSelectedData(data1))
+      dispatch(setSelectedData(data));
     }
     const saveItem = {
       // 목록·주변 화면과 같은 키가 되도록 이동할 때 받은 코드를 우선 쓴다.
-      kdcd: kdcd || data1.ccbaKdcd,
-      asno: id || data1.ccbaAsno,
-      ctcd: ctcd || data1.ccbaCtcd,
-      name: data1.ccbaMnm1 || name,
-      kind: data1.ccmaName,
-      city: data1.ccbaCtcdNm,
-      district: data1.ccsiName,
-      imageUrl: data1.images?.[0]?.imageUrl ?? data1.imageUrl ?? undefined,
+      kdcd: kdcd || data.ccbaKdcd,
+      asno: id || data.ccbaAsno,
+      ctcd: ctcd || data.ccbaCtcd,
+      name: data.ccbaMnm1 || name,
+      kind: data.ccmaName,
+      city: data.ccbaCtcdNm,
+      district: data.ccsiName,
+      imageUrl: data.images?.[0]?.imageUrl ?? data.imageUrl ?? undefined,
     };
     navigation.setOptions({
-      headerRight: () =>
-        <View style={styles.headerActions}>
-          <SaveButton item={saveItem} />
-          {hasLocation &&
-          <TouchableOpacity
-            activeOpacity={0.75}
-            accessibilityRole="button"
-            accessibilityLabel="지도에서 보기"
-            style={[
-              styles.mapButton,
-              {
-                backgroundColor: theme.colors.grey5,
-                borderColor: theme.colors.grey4,
-              },
-            ]}
-            onPress={() => {
-              router.push({
-                pathname: '/maps/[latP]',
-                params: {
-                  latP: data1.latitude,
-                  lngP: data1.longitude,
-                  idP: data1.ccbaAsno,
-                  titleP: data1.ccbaMnm1,
-                  subTitleP: data1.ccmaName,
-                  imageP: data1.images?.[0]?.imageUrl ?? data1.imageUrl ?? '',
-                },
-              });
-            }}
-          >
-            <Icon
-              name="map"
-              color={theme.colors.black}
-              size={19}
-              style={styles.mapIcon}
-            />
-          </TouchableOpacity>
-          }
-        </View>
-    })
-  }, [isSuccess1]);
+      headerRight: () => <SaveButton item={saveItem} circle={false} size={24} />,
+    });
+  }, [isSuccess]);
 
-  if (isPending1) return (
-    <View style={localStyles.skeletonContainer}>
-      <Skeleton
-        animation="pulse"
-        height={300}
-        style={localStyles.skeleton}
-      />
-      {[...Array(5)].map((_, index) => (
-        <Skeleton
-          key={index}
-          animation="pulse"
-          height={60}
-          style={localStyles.skeleton}
-        />
-      ))}
-      <Skeleton
-        animation="pulse"
-        height={100}
-        style={localStyles.skeleton}
-      />
-    </View>
-  )
+  if (isPending) {
+    return (
+      <View style={[styles.skeletonContainer, { backgroundColor: theme.colors.background }]}>
+        <Skeleton animation="pulse" height={300} style={styles.skeleton} />
+        <Skeleton animation="pulse" height={110} style={styles.skeleton} />
+        <Skeleton animation="pulse" height={56} style={styles.skeleton} />
+        <Skeleton animation="pulse" height={180} style={styles.skeleton} />
+      </View>
+    );
+  }
 
-  if (isError1) return (
-    <View style={[styles.errorContainer, { backgroundColor: theme.colors.background }]}>
-      <Text style={[styles.errorText, { color: theme.colors.black }]}>
-        국가유산 상세 정보를 불러오지 못했습니다.
-      </Text>
-    </View>
-  )
+  if (isError || !data) {
+    return (
+      <View style={[styles.errorContainer, { backgroundColor: theme.colors.background }]}>
+        <Text style={[styles.errorText, { color: theme.colors.black }]}>국가유산 상세 정보를 불러오지 못했습니다.</Text>
+      </View>
+    );
+  }
 
-  const detailImages = data1?.images?.length
-    ? data1.images
-    : data1?.imageUrl
-      ? [{ imageUrl: data1.imageUrl, description: data1.ccbaMnm1 }]
+  const detailImages = data.images?.length
+    ? data.images
+    : data.imageUrl
+      ? [{ imageUrl: data.imageUrl, description: data.ccbaMnm1 }]
       : [];
 
-  return (
-    <>
-      {isSuccess1 && 
-        <View style={[styles.container, {backgroundColor: theme.colors.grey5}]}>
-          <ScrollView style={styles.scrollContainer}>
-            {(detailImages.length > 0) &&
-              <Images imageArr={detailImages} videoUrl={data1.videoUrl == "" ? null : data1.videoUrl}/>
-            }
-            <View style={[styles.innerContainer, { backgroundColor: theme.colors.grey5 }]}>
-              <View style={localStyles.detailsContainer}>
-                <Text style={localStyles.title}>국가유산명</Text>
-                <Text style={localStyles.content}>
-                  {`${data1.ccbaMnm1}`}
-                </Text>
-              </View>
-              <View style={localStyles.detailsContainer}>
-                <Text style={localStyles.title}>분류</Text>
-                <Text style={localStyles.content}>
-                  {`${data1.gcodeName}${data1.bcodeName ? `/${data1.bcodeName}`: ''}${data1.mcodeName ? `/${data1.mcodeName}` : ''}${data1.scodeName ? `/${data1.scodeName}` : ''}`}
-                </Text>
-              </View>
-              <View style={localStyles.detailsContainer}>
-                <Text style={localStyles.title}>종목/시대</Text>
-                <Text style={localStyles.content}>
-                  {`${data1?.ccmaName} ${data1.crltsnoNm}호/${data1?.ccceName ? data1.ccceName : '미상'}`}
-                </Text>
-              </View>
-              <View style={localStyles.detailsContainer}>
-                <Text style={localStyles.title}>지정(등록)일</Text>
-                <Text style={localStyles.content}>
-                  {`${data1.ccbaAsdt.substring(0,4)}년 ${data1.ccbaAsdt.substring(4,6)}월  ${data1.ccbaAsdt.substring(6,8)}일`}
-                </Text>
-              </View>
-              <View style={localStyles.detailsContainer}>
-                <Text style={localStyles.title}>소재지</Text>
-                <Text style={localStyles.content}>{data1?.ccbaLcad}</Text>
-              </View>
-              <View style={localStyles.detailsContainer}>
-                <Text style={localStyles.title}>소개</Text>
-                <Text style={localStyles.content}>
-                  {expanded
-                  ? data1?.content
-                  : data1?.content.substring(0, data1.content.substring(0, limit).lastIndexOf(' ')) + '...'
-                  }
-                </Text>
+  const kindColor = KIND_COLORS[data.ccbaKdcd] ?? theme.colors.primary;
+  const kindLabel = data.crltsnoNm ? `${data.ccmaName} 제${data.crltsnoNm}호` : data.ccmaName;
+  const region = [data.ccbaCtcdNm, data.ccsiName].filter(Boolean).join(' ');
+  const category = [data.gcodeName, data.bcodeName, data.mcodeName, data.scodeName].filter(Boolean).join(' · ');
+  const designatedAt = formatDate(data.ccbaAsdt);
 
-                {data1?.content && data1.content.length > limit && (  // '더보기' 버튼은 내용이 길 때만 보여줌
-                  <TouchableOpacity onPress={toggleExpanded}>
-                    <Text style={localStyles.moreText}>
-                      {expanded ? '간략히' : '더보기'}  {/* 상태에 따라 버튼 텍스트 변경 */}
-                    </Text>
-                  </TouchableOpacity>
-                )}
-              </View>
+  const infoRows = [
+    { icon: 'time-outline', label: '시대', value: data.ccceName },
+    { icon: 'pricetag-outline', label: '분류', value: category },
+    { icon: 'ribbon-outline', label: '지정일', value: designatedAt },
+    { icon: 'location-outline', label: '소재지', value: data.ccbaLcad },
+    { icon: 'cube-outline', label: '수량', value: data.ccbaQuan },
+    { icon: 'business-outline', label: '관리', value: data.ccbaAdmin },
+  ].filter((row) => row.value && row.value.trim());
+
+  const visibleParagraphs = expanded ? paragraphs : paragraphs.slice(0, COLLAPSED_PARAGRAPHS);
+  const canExpand = paragraphs.length > COLLAPSED_PARAGRAPHS;
+
+  const openMap = () => {
+    router.push({
+      pathname: '/maps/[latP]',
+      params: {
+        latP: data.latitude,
+        lngP: data.longitude,
+        idP: data.ccbaAsno,
+        titleP: data.ccbaMnm1,
+        subTitleP: data.ccmaName,
+        imageP: data.images?.[0]?.imageUrl ?? data.imageUrl ?? '',
+      },
+    });
+  };
+
+  const share = () => {
+    const lines = [`${data.ccbaMnm1} (${kindLabel})`, data.ccbaLcad, '', `Heritage Road에서 보기: ${APP_STORE_URL}`];
+    Share.share({ message: lines.filter((line) => line !== undefined).join('\n') }).catch(() => {});
+  };
+
+  const actions = [
+    ...(hasLocation
+      ? [
+          { icon: 'map-outline', label: '지도', onPress: openMap },
+          {
+            icon: 'navigate-outline',
+            label: '길찾기',
+            onPress: () => openKakaoDirections(data.ccbaMnm1, data.latitude, data.longitude),
+          },
+        ]
+      : []),
+    { icon: 'share-outline', label: '공유', onPress: share },
+  ];
+
+  const bodySize = 17 * textScale;
+
+  return (
+    <View style={[styles.container, { backgroundColor: theme.colors.grey5 }]}>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        {detailImages.length > 0 && <Images imageArr={detailImages} videoUrl={data.videoUrl ? data.videoUrl : null} />}
+
+        {/* 이름 */}
+        <View style={[styles.card, styles.headerCard, { backgroundColor: theme.colors.background }]}>
+          <View style={styles.badgeRow}>
+            <View style={[styles.kindBadge, { backgroundColor: kindColor }]}>
+              <Text style={styles.kindText}>{kindLabel}</Text>
             </View>
-          </ScrollView>
+            {data.ccbaCncl === 'Y' && (
+              <View style={[styles.kindBadge, { backgroundColor: theme.colors.grey3 }]}>
+                <Text style={styles.kindText}>지정 해제</Text>
+              </View>
+            )}
+          </View>
+          <Text style={[styles.name, { color: theme.colors.black, fontSize: 25 * textScale, lineHeight: 33 * textScale }]}>
+            {data.ccbaMnm1}
+          </Text>
+          {Boolean(data.ccbaMnm2) && (
+            <Text style={[styles.subName, { color: theme.colors.grey0, fontSize: 14 * textScale }]}>{data.ccbaMnm2}</Text>
+          )}
+          {Boolean(region) && (
+            <View style={styles.regionRow}>
+              <Icon name="location-sharp" size={15} color={theme.colors.primary} />
+              <Text style={[styles.regionText, { color: theme.colors.black, fontSize: 15 * textScale }]}>{region}</Text>
+            </View>
+          )}
+
+          <View style={[styles.actions, { borderTopColor: theme.colors.grey4 }]}>
+            {actions.map((action) => (
+              <TouchableOpacity
+                key={action.label}
+                accessibilityRole="button"
+                accessibilityLabel={action.label}
+                activeOpacity={0.7}
+                style={styles.action}
+                onPress={action.onPress}
+              >
+                <View style={[styles.actionIcon, { backgroundColor: theme.colors.grey5 }]}>
+                  <Icon name={action.icon} size={21} color={theme.colors.primary} />
+                </View>
+                <Text style={[styles.actionLabel, { color: theme.colors.black }]}>{action.label}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
         </View>
-      }
-    </>
-  )
-}
+
+        {/* 기본 정보 */}
+        {infoRows.length > 0 && (
+          <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
+            <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>기본 정보</Text>
+            {infoRows.map((row, index) => (
+              <View
+                key={row.label}
+                style={[
+                  styles.infoRow,
+                  index > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.colors.grey4 },
+                ]}
+              >
+                <Icon name={row.icon} size={18} color={theme.colors.grey0} style={styles.infoIcon} />
+                <Text style={[styles.infoLabel, { color: theme.colors.grey0, fontSize: 14 * textScale }]}>{row.label}</Text>
+                <Text
+                  selectable
+                  lineBreakStrategyIOS="hangul-word"
+                  style={[styles.infoValue, { color: theme.colors.black, fontSize: 15 * textScale, lineHeight: 22 * textScale }]}
+                >
+                  {row.value}
+                </Text>
+              </View>
+            ))}
+          </View>
+        )}
+
+        {/* 소개 */}
+        {paragraphs.length > 0 && (
+          <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
+            <View style={styles.sectionHeader}>
+              <Text style={[styles.sectionTitle, styles.sectionTitleInline, { color: theme.colors.black }]}>소개</Text>
+              <TextSizeControl />
+            </View>
+            {visibleParagraphs.map((paragraph, index) => (
+              <Text
+                key={index}
+                selectable
+                lineBreakStrategyIOS="hangul-word"
+                style={[
+                  styles.paragraph,
+                  { color: theme.colors.black, fontSize: bodySize, lineHeight: Math.round(bodySize * 1.7) },
+                ]}
+              >
+                {paragraph}
+              </Text>
+            ))}
+            {canExpand && (
+              <TouchableOpacity
+                accessibilityRole="button"
+                activeOpacity={0.7}
+                style={[styles.moreButton, { borderColor: theme.colors.grey4 }]}
+                onPress={() => setExpanded(!expanded)}
+              >
+                <Text style={[styles.moreText, { color: theme.colors.primary }]}>{expanded ? '접기' : '소개 전체 보기'}</Text>
+                <Icon name={expanded ? 'chevron-up' : 'chevron-down'} size={16} color={theme.colors.primary} />
+              </TouchableOpacity>
+            )}
+          </View>
+        )}
+
+        <Text style={[styles.source, { color: theme.colors.grey3 }]}>자료 출처: 국가유산청</Text>
+      </ScrollView>
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     width: '100%',
   },
-  scrollContainer: {
+  scrollContent: {
+    paddingBottom: 32,
+  },
+  card: {
+    marginHorizontal: 12,
+    marginTop: 12,
+    borderRadius: 14,
+    padding: 18,
+  },
+  headerCard: {
+    paddingBottom: 6,
+  },
+  badgeRow: {
+    flexDirection: 'row',
+    marginBottom: 10,
+  },
+  kindBadge: {
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    marginRight: 6,
+  },
+  kindText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  name: {
+    fontWeight: '800',
+  },
+  subName: {
+    marginTop: 4,
+  },
+  regionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  regionText: {
+    marginLeft: 4,
+    fontWeight: '500',
+  },
+  actions: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    marginTop: 16,
+    paddingTop: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  action: {
+    alignItems: 'center',
+    paddingVertical: 4,
+    minWidth: 72,
+  },
+  actionIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  actionLabel: {
+    fontSize: 13,
+    fontWeight: '600',
+    marginTop: 6,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    marginBottom: 8,
+  },
+  sectionTitleInline: {
+    marginBottom: 0,
+  },
+  infoRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    paddingVertical: 12,
+  },
+  infoIcon: {
+    marginTop: 1,
+    marginRight: 8,
+  },
+  infoLabel: {
+    width: 56,
+    marginTop: 1,
+  },
+  infoValue: {
     flex: 1,
+    fontWeight: '500',
   },
-  content: {
-    fontSize: 16,
-    lineHeight: 24,
+  paragraph: {
+    marginBottom: 14,
   },
-  innerContainer:{
-    marginTop: 10
+  moreButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    paddingTop: 14,
+    marginTop: 2,
+  },
+  moreText: {
+    fontSize: 15,
+    fontWeight: '600',
+    marginRight: 4,
+  },
+  source: {
+    fontSize: 12,
+    textAlign: 'center',
+    marginTop: 18,
+  },
+  skeletonContainer: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  skeleton: {
+    width: '100%',
+    marginTop: 10,
   },
   errorContainer: {
     flex: 1,
@@ -264,22 +439,6 @@ const styles = StyleSheet.create({
     fontSize: 15,
     textAlign: 'center',
   },
-  headerActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  mapButton: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    borderWidth: StyleSheet.hairlineWidth,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 2,
-  },
-  mapIcon: {
-    lineHeight: 19,
-    textAlign: 'center',
-  },
-})
-export default index
+});
+
+export default Details;
