@@ -124,6 +124,41 @@ const Layout = () => {
                 }}
               />
               <Stack.Screen
+                name="roads/index"
+                options={{
+                  ...headerOptions,
+                  title: '나만의 국보로드',
+                }}
+              />
+              <Stack.Screen
+                name="roads/[id]"
+                options={{
+                  ...headerOptions,
+                  title: '',
+                }}
+              />
+              <Stack.Screen
+                name="roads/edit"
+                options={{
+                  ...headerOptions,
+                  title: '새 코스',
+                }}
+              />
+              <Stack.Screen
+                name="roads/add"
+                options={{
+                  ...headerOptions,
+                  title: '코스에 담기',
+                }}
+              />
+              <Stack.Screen
+                name="road"
+                options={{
+                  ...headerOptions,
+                  title: '',
+                }}
+              />
+              <Stack.Screen
                 name="viewAll/[kdcd]"  
                 options={{ 
                   title: '전체보기',

@@ -7,18 +7,19 @@ Heritage Road
 국가유산 문화 여행 가이드
 
 ## Promotional Text
-지금 있는 곳에서 가까운 국보·보물·사적을 찾고, 가고 싶은 곳을 저장해 보세요.
+가까운 국보·보물·사적을 찾고, 가고 싶은 곳을 코스로 묶어 친구에게 공유해 보세요.
 
 ## Description
 Heritage Road는 한국의 국가유산을 더 쉽게 탐색하고 여행 동선으로 이어갈 수 있도록 만든 문화 여행 앱입니다.
 
-국보, 보물, 사적 정보를 한눈에 확인하고, 상세 화면에서 대표 이미지와 기본 정보를 살펴볼 수 있습니다. '내 주변 국가유산'에서는 현재 위치에서 가까운 국가유산을 거리순 목록과 지도로 보여주고, 마음에 드는 곳은 저장해 두었다가 다시 볼 수 있습니다.
+국보, 보물, 사적 정보를 한눈에 확인하고, 상세 화면에서 대표 이미지와 기본 정보를 살펴볼 수 있습니다. '내 주변 국가유산'에서는 현재 위치에서 가까운 국가유산을 거리순 목록과 지도로 보여주고, 마음에 드는 곳은 저장해 두었다가 다시 볼 수 있습니다. '나만의 국보로드'로 가고 싶은 곳을 순서대로 묶어 여행 코스를 만들고, 링크로 친구에게 공유할 수 있습니다.
 
 주요 기능:
 - 국보, 보물, 사적 추천 목록 제공
 - 국가유산 상세 정보와 이미지 갤러리 제공
 - 내 주변 국가유산: 거리순 목록과 지도, 반경·종류 필터
 - 가고 싶은 국가유산 저장
+- 나만의 국보로드: 코스 만들기, 지도에서 순서대로 보기, 링크로 공유
 - 지도 기반 위치 확인과 길찾기
 - 검색과 전체보기로 원하는 국가유산 탐색
 
@@ -39,7 +40,7 @@ https://heritageload.store/privacy
 ## Review Notes
 Heritage Road is an informational travel app that helps users explore Korean national heritage sites and find the ones near them.
 
-No login is required. The app does not include paid content, user-generated content, or account creation. The app displays public heritage and tourism data from public data sources and opens external map navigation only when the user taps the directions button.
+No login is required. The app does not include paid content or account creation. The app displays public heritage and tourism data from public data sources and opens external map navigation only when the user taps the directions button.
 
 If a reviewer needs to test the main flow:
 1. Open the app.
@@ -47,9 +48,12 @@ If a reviewer needs to test the main flow:
 3. Open the detail screen.
 4. Tap the map button to view the location.
 5. Tap the heart button to save it, then open the saved list from the heart icon on the home screen.
-6. On the home screen, tap "내 주변 국가유산" (Heritage near me). The app asks for location permission only here (while using the app). If permission is denied, a region can be selected instead.
+6. On the home screen, tap "나만의 국보로드" (My heritage road), then "첫 코스 만들기" (Create first course). Tap "장소 추가" (Add places) and pick saved sites or search by name, then tap "저장" (Save). The course is shown on a map in order. Tap "공유" (Share) to share it as a link. A shared link opens the same course in the app, or a simple web page if the app is not installed.
+7. On the home screen, tap "내 주변 국가유산" (Heritage near me). The app asks for location permission only here (while using the app). If permission is denied, a region can be selected instead.
 
 This app covers Korean national heritage sites only, so all sites are located in South Korea. When the device is outside Korea (for example, during review in the United States), the nearby screen says so and shows a list of Korean regions. Tap a region such as "서울" (Seoul) or "경주" (Gyeongju) to see the heritage sites there in a list or on the map.
+
+Courses are stored only on the device. A shared link contains the course name and the list of heritage site IDs; nothing is stored on our server. The course name is the only free text, is limited to 40 characters, and is visible only to people who receive the link (there is no public feed, browsing, or search of other users' courses).
 
 Location is used only on the device to sort heritage sites by distance. It is never sent to our server or stored.
 

@@ -75,6 +75,21 @@ const Index = () => {
           </View>
           <Icon name="chevron-forward" size={20} color={theme.colors.grey3} />
         </TouchableOpacity>
+        <TouchableOpacity
+          accessibilityRole="button"
+          activeOpacity={0.85}
+          onPress={() => router.push('/roads')}
+          style={[styles.nearbyCard, styles.roadCard, { backgroundColor: theme.colors.background }]}
+        >
+          <View style={[styles.nearbyIcon, { backgroundColor: '#C8102E' }]}>
+            <Icon name="trail-sign" size={19} color="#FFFFFF" />
+          </View>
+          <View style={styles.nearbyBody}>
+            <Text style={[styles.nearbyTitle, { color: theme.colors.black }]}>나만의 국보로드</Text>
+            <Text style={[styles.nearbyText, { color: theme.colors.grey0 }]}>가고 싶은 곳을 코스로 묶어 공유해 보세요</Text>
+          </View>
+          <Icon name="chevron-forward" size={20} color={theme.colors.grey3} />
+        </TouchableOpacity>
         <TitleContainer 
           title='국보 여행 추천' 
           titleSize={18} 
@@ -129,6 +144,9 @@ const styles = StyleSheet.create({
   actionsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  roadCard: {
+    marginTop: 10,
   },
   nearbyCard: {
     flexDirection: 'row',

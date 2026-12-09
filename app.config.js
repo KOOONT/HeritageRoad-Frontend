@@ -30,6 +30,9 @@ export default {
       userInterfaceStyle: "automatic",
       supportsTablet: false,
       bundleIdentifier: "com.kooont.heritageroad",
+      // 나만의 국보로드 공유 링크(https://api.heritageload.store/road?...)를 앱에서 바로 연다.
+      // 서버의 /.well-known/apple-app-site-association과 짝을 이룬다.
+      associatedDomains: ["applinks:api.heritageload.store"],
       infoPlist: {
         ITSAppUsesNonExemptEncryption: false,
       },

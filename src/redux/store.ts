@@ -3,6 +3,7 @@ import mapReducer from './slices/mapSlice'
 import searchSlice from './slices/searchSlice'
 import savedReducer from './slices/savedSlice'
 import settingsReducer from './slices/settingsSlice'
+import roadsReducer from './slices/roadsSlice'
 
 export const store = configureStore({
   reducer: {
@@ -10,6 +11,7 @@ export const store = configureStore({
     search: searchSlice,
     saved: savedReducer,
     settings: settingsReducer,
+    roads: roadsReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

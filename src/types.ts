@@ -128,3 +128,17 @@ export interface SavedState {
   items: SavedHeritage[];
   loaded: boolean;
 }
+/** 나만의 국보로드: 코스에 들어간 한 곳. 좌표 목록(HeritageLocation)과 같은 모양이다. */
+export type RoadStop = HeritageLocation;
+/** 나만의 국보로드: 사용자가 만든 코스. 휴대폰(AsyncStorage)에만 저장한다. */
+export interface Road {
+  id: string;
+  title: string;
+  stops: RoadStop[];
+  createdAt: number;
+  updatedAt: number;
+}
+export interface RoadsState {
+  items: Road[];
+  loaded: boolean;
+}

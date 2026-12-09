@@ -16,6 +16,7 @@ import { useTextScale } from '../../hooks/settings/useTextScale';
 import { openKakaoDirections } from '../../utils/directions';
 
 const APP_STORE_URL = 'https://apps.apple.com/app/id6785554395';
+const ROAD_KINDS = ['11', '12', '13']; // 국보, 보물, 사적
 const COLLAPSED_PARAGRAPHS = 2;
 
 /** "19850108" → "1985년 1월 8일" */
@@ -175,6 +176,23 @@ const Details = () => {
             icon: 'navigate-outline',
             label: '길찾기',
             onPress: () => openKakaoDirections(data.ccbaMnm1, data.latitude, data.longitude),
+          },
+        ]
+      : []),
+    // 코스에는 좌표 목록에 있는 국보·보물·사적만 넣을 수 있다. (공유 링크도 그 목록으로 장소를 찾는다)
+    ...(hasLocation && ROAD_KINDS.includes(kdcd || data.ccbaKdcd)
+      ? [
+          {
+            icon: 'trail-sign-outline',
+            label: '코스에 담기',
+            onPress: () =>
+              router.push({
+                pathname: '/roads/add',
+                params: {
+                  key: `${kdcd || data.ccbaKdcd}-${id || data.ccbaAsno}-${ctcd || data.ccbaCtcd}`,
+                  name: data.ccbaMnm1,
+                },
+              }),
           },
         ]
       : []),
