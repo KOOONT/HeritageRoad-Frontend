@@ -7,7 +7,7 @@ export default {
     slug: "heritage-road",
     description: "가까운 국보·보물·사적을 찾고 가고 싶은 곳을 저장할 수 있는 국가유산 여행 앱입니다.",
     sdkVersion: "51.0.0",
-    version: "1.1.0",
+    version: "1.2.0",
     orientation: "portrait",
     icon: "./assets/icon.png",
     splash: {

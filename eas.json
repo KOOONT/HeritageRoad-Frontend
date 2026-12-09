@@ -14,11 +14,13 @@
       "environment": "production",
       "ios": {
         "image": "macos-sequoia-15.6-xcode-26.0"
-      }
+      },
+      "channel": "production"
     },
     "preview": {
       "extends": "production",
-      "distribution": "internal"
+      "distribution": "internal",
+      "channel": "preview"
     }
   },
   "submit": {
