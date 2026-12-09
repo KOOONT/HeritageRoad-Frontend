@@ -1,0 +1,133 @@
+import React, { ReactNode } from 'react';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useTheme } from '@rneui/themed';
+import Icon from 'react-native-vector-icons/Ionicons';
+
+import RoadMap from './RoadMap';
+import RoadStopList from './RoadStopList';
+import { openHeritageDetail } from '../common/HeritageRow';
+import { RoadStop } from '../../types';
+import { formatDistance } from '../../utils/geo';
+import { totalDistanceMeters } from '../../utils/road';
+
+export type RoadAction = { icon: string; label: string; onPress: () => void; destructive?: boolean };
+
+type Props = {
+  label: string;
+  title: string;
+  stops: RoadStop[];
+  actions: RoadAction[];
+  footer?: ReactNode;
+};
+
+/** 코스 한 개를 지도, 이름, 버튼, 장소 순서로 보여준다. 내 코스와 공유받은 코스가 같이 쓴다. */
+const RoadView = ({ label, title, stops, actions, footer }: Props) => {
+  const router = useRouter();
+  const { theme } = useTheme();
+  const total = totalDistanceMeters(stops);
+  const openStop = (stop: RoadStop) => openHeritageDetail(router, stop);
+
+  return (
+    <ScrollView style={{ backgroundColor: theme.colors.grey5 }} contentContainerStyle={styles.content}>
+      <RoadMap stops={stops} onPressStop={openStop} />
+
+      <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
+        <Text style={[styles.label, { color: theme.colors.primary }]}>{label}</Text>
+        <Text style={[styles.title, { color: theme.colors.black }]} lineBreakStrategyIOS="hangul-word">
+          {title}
+        </Text>
+        <Text style={[styles.meta, { color: theme.colors.grey0 }]}>
+          {stops.length > 1
+            ? `${stops.length}곳 · 순서대로 이은 직선거리 ${formatDistance(total)}`
+            : `${stops.length}곳`}
+        </Text>
+        {actions.length > 0 && (
+          <View style={[styles.actions, { borderColor: theme.colors.grey4 }]}>
+            {actions.map((action) => {
+              const color = action.destructive ? '#E5484D' : theme.colors.primary;
+              return (
+                <TouchableOpacity
+                  key={action.label}
+                  accessibilityRole="button"
+                  activeOpacity={0.7}
+                  onPress={action.onPress}
+                  style={styles.action}
+                >
+                  <View style={[styles.actionIcon, { backgroundColor: theme.colors.grey5 }]}>
+                    <Icon name={action.icon} size={22} color={color} />
+                  </View>
+                  <Text style={[styles.actionLabel, { color: theme.colors.black }]}>{action.label}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        )}
+      </View>
+
+      <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
+        <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>코스 순서</Text>
+        <RoadStopList stops={stops} onPressStop={openStop} />
+      </View>
+
+      {footer}
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create({
+  content: {
+    paddingBottom: 40,
+  },
+  card: {
+    marginHorizontal: 12,
+    marginTop: 12,
+    borderRadius: 14,
+    padding: 18,
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: 'bold',
+  },
+  title: {
+    fontSize: 23,
+    lineHeight: 31,
+    fontWeight: '800',
+    marginTop: 4,
+  },
+  meta: {
+    fontSize: 14,
+    marginTop: 6,
+  },
+  actions: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    marginTop: 16,
+    paddingTop: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  action: {
+    alignItems: 'center',
+    paddingVertical: 4,
+    minWidth: 64,
+  },
+  actionIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  actionLabel: {
+    fontSize: 13,
+    fontWeight: '600',
+    marginTop: 6,
+  },
+  sectionTitle: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    marginBottom: 8,
+  },
+});
+
+export default RoadView;

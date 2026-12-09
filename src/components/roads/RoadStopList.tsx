@@ -1,0 +1,119 @@
+import React from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '@rneui/themed';
+import Icon from 'react-native-vector-icons/Ionicons';
+
+import NetworkImage from '../common/NetworkImage';
+import { KIND_COLORS } from '../common/HeritageRow';
+import { useThumbnails } from '../../hooks/nearby/useThumbnails';
+import { RoadStop } from '../../types';
+import { formatDistance } from '../../utils/geo';
+import { legDistanceMeters, stopKey } from '../../utils/road';
+
+type Props = {
+  stops: RoadStop[];
+  onPressStop: (stop: RoadStop) => void;
+};
+
+/** 코스의 장소를 순서대로. 장소 사이에 직선거리를 보여준다. */
+const RoadStopList = ({ stops, onPressStop }: Props) => {
+  const { theme } = useTheme();
+  const thumbnails = useThumbnails(stops.map(stopKey));
+
+  return (
+    <View>
+      {stops.map((stop, index) => {
+        const leg = legDistanceMeters(stops, index);
+        const kindColor = KIND_COLORS[stop.kdcd] ?? theme.colors.primary;
+        return (
+          <View key={stopKey(stop)}>
+            {leg !== null && (
+              <View style={styles.leg}>
+                <View style={[styles.legLine, { backgroundColor: theme.colors.grey4 }]} />
+                <Text style={[styles.legText, { color: theme.colors.grey0 }]}>{`직선 ${formatDistance(leg)}`}</Text>
+              </View>
+            )}
+            <TouchableOpacity
+              activeOpacity={0.8}
+              accessibilityRole="button"
+              accessibilityLabel={`${index + 1}번째, ${stop.name}, ${stop.kind}`}
+              onPress={() => onPressStop(stop)}
+              style={styles.row}
+            >
+              <View style={[styles.number, { backgroundColor: theme.colors.primary }]}>
+                <Text style={styles.numberText}>{index + 1}</Text>
+              </View>
+              <NetworkImage uri={thumbnails[stopKey(stop)]} style={styles.image} proxyWidth={240} />
+              <View style={styles.body}>
+                <Text numberOfLines={2} style={[styles.name, { color: theme.colors.black }]}>
+                  {stop.name}
+                </Text>
+                <Text numberOfLines={1} style={[styles.meta, { color: theme.colors.grey0 }]}>
+                  <Text style={{ color: kindColor, fontWeight: 'bold' }}>{stop.kind}</Text>
+                  {`  ${[stop.city, stop.district].filter(Boolean).join(' ')}`}
+                </Text>
+              </View>
+              <Icon name="chevron-forward" size={18} color={theme.colors.grey3} />
+            </TouchableOpacity>
+          </View>
+        );
+      })}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 8,
+  },
+  number: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
+  },
+  numberText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: 'bold',
+  },
+  image: {
+    width: 56,
+    height: 56,
+    borderRadius: 8,
+    overflow: 'hidden',
+  },
+  body: {
+    flex: 1,
+    marginLeft: 12,
+    marginRight: 6,
+  },
+  name: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  meta: {
+    fontSize: 13,
+    marginTop: 3,
+  },
+  leg: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: 22,
+  },
+  legLine: {
+    width: 2,
+    height: 22,
+    marginLeft: 12,
+    marginRight: 22,
+  },
+  legText: {
+    fontSize: 12,
+  },
+});
+
+export default RoadStopList;
