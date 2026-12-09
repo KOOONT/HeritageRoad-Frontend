@@ -2,12 +2,14 @@ import { configureStore } from '@reduxjs/toolkit'
 import mapReducer from './slices/mapSlice'
 import searchSlice from './slices/searchSlice'
 import savedReducer from './slices/savedSlice'
+import settingsReducer from './slices/settingsSlice'
 
 export const store = configureStore({
   reducer: {
     map: mapReducer,
     search: searchSlice,
     saved: savedReducer,
+    settings: settingsReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
