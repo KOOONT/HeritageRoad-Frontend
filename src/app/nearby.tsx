@@ -3,23 +3,19 @@ import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, TouchableOpac
 import { Stack, useRouter } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
 import { Button, useTheme } from '@rneui/themed';
-import MapView, { Callout, Circle, Marker } from 'react-native-maps';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 import { useHeritageLocations } from '../hooks/nearby/useHeritageLocations';
 import { useCurrentLocation } from '../hooks/nearby/useCurrentLocation';
 import { heritageKey, useThumbnails } from '../hooks/nearby/useThumbnails';
-import { distanceMeters, formatDistance, isInKorea, LatLng, regionForRadius } from '../utils/geo';
+import { distanceMeters, formatDistance, isInKorea, LatLng } from '../utils/geo';
 import { NEARBY_KINDS, NEARBY_RADII_KM, NEARBY_REGIONS } from '../constants/regions';
-import { HeritageLocation } from '../types';
 import HeritageRow, { KIND_COLORS, openHeritageDetail } from '../components/common/HeritageRow';
+import NearbyMap, { NearbyItem } from '../components/nearby/NearbyMap';
 import SaveButton from '../components/details/SaveButton';
 import Chip from '../components/common/Chip';
 
 const PAGE_SIZE = 30;
-const MAP_MARKER_LIMIT = 200; // 지도에 한 번에 그리는 최대 마커 수 (성능)
-
-type NearbyItem = HeritageLocation & { distance: number };
 
 const Nearby = () => {
   const router = useRouter();
@@ -185,44 +181,73 @@ const Nearby = () => {
 
   // --- 필터 -------------------------------------------------------------------
   const filters = (
-    <View style={[styles.filters, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.filters, { backgroundColor: theme.colors.background, borderColor: theme.colors.grey4 }]}>
       <View style={styles.centerRow}>
-        <Icon name={usingCurrentLocation ? 'navigate' : 'location-outline'} size={14} color={theme.colors.primary} />
-        <Text style={[styles.centerText, { color: theme.colors.black }]}>{centerLabel} 기준</Text>
+        <TouchableOpacity
+          accessibilityRole="button"
+          accessibilityLabel={`${centerLabel} 기준, 눌러서 지역 바꾸기`}
+          activeOpacity={0.8}
+          onPress={() => setPickingRegion(true)}
+          style={[styles.centerPill, { backgroundColor: theme.colors.grey5 }]}
+        >
+          <Icon name={usingCurrentLocation ? 'navigate' : 'location'} size={14} color={theme.colors.primary} />
+          <Text numberOfLines={1} style={[styles.centerText, { color: theme.colors.black }]}>
+            {`${centerLabel} 기준`}
+          </Text>
+          <Icon name="chevron-down" size={14} color={theme.colors.grey0} />
+        </TouchableOpacity>
         {usingCurrentLocation && (
           <TouchableOpacity
             accessibilityRole="button"
             accessibilityLabel="현재 위치 새로고침"
             hitSlop={8}
+            style={styles.refreshButton}
             onPress={location.refresh}
           >
-            <Icon name="refresh" size={16} color={theme.colors.grey0} />
+            <Icon name="refresh" size={17} color={theme.colors.grey0} />
           </TouchableOpacity>
         )}
-        <TouchableOpacity
-          accessibilityRole="button"
-          hitSlop={8}
-          style={styles.linkButton}
-          onPress={() => setPickingRegion(true)}
-        >
-          <Text style={[styles.linkText, { color: theme.colors.primary }]}>{region ? '지역 바꾸기' : '지역 선택'}</Text>
-        </TouchableOpacity>
       </View>
       {!outsideKorea && (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
-          {NEARBY_RADII_KM.map((km) => (
-            <Chip key={km} label={`${km}km`} selected={radiusKm === km} onPress={() => changeRadius(km)} />
-          ))}
-          <View style={[styles.chipDivider, { backgroundColor: theme.colors.grey3 }]} />
-          {NEARBY_KINDS.map((item) => (
-            <Chip
-              key={item.code}
-              label={item.label}
-              selected={kind === item.code}
-              onPress={() => changeKind(item.code)}
-            />
-          ))}
-        </ScrollView>
+        <>
+          <View style={[styles.segment, { backgroundColor: theme.colors.grey5 }]}>
+            {NEARBY_RADII_KM.map((km) => {
+              const on = radiusKm === km;
+              return (
+                <TouchableOpacity
+                  key={km}
+                  accessibilityRole="tab"
+                  accessibilityLabel={`반경 ${km}킬로미터`}
+                  accessibilityState={{ selected: on }}
+                  activeOpacity={0.8}
+                  onPress={() => changeRadius(km)}
+                  style={[styles.segmentItem, on && [styles.segmentOn, { backgroundColor: theme.colors.background }]]}
+                >
+                  <Text
+                    style={[
+                      styles.segmentText,
+                      { color: on ? theme.colors.primary : theme.colors.grey0 },
+                      on && styles.segmentTextOn,
+                    ]}
+                  >
+                    {`${km}km`}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+          <View style={styles.kindRow}>
+            {NEARBY_KINDS.map((item) => (
+              <Chip
+                key={item.code}
+                label={item.label}
+                dotColor={KIND_COLORS[item.code]}
+                selected={kind === item.code}
+                onPress={() => changeKind(item.code)}
+              />
+            ))}
+          </View>
+        </>
       )}
     </View>
   );
@@ -257,43 +282,15 @@ const Nearby = () => {
       </ScrollView>
     );
   } else if (mode === 'map') {
-    const markers = nearbyItems.slice(0, MAP_MARKER_LIMIT);
     body = (
-      <MapView
+      <NearbyMap
         // 기준 위치나 반경이 바뀌면 지도를 새로 그려 그 범위로 맞춘다. (그 외에는 사용자가 자유롭게 움직일 수 있게)
         key={`${center.latitude.toFixed(4)},${center.longitude.toFixed(4)},${radiusKm}`}
-        style={styles.map}
-        initialRegion={regionForRadius(center, radiusKm * 1000)}
+        items={nearbyItems}
+        center={center}
+        radiusKm={radiusKm}
         showsUserLocation={Boolean(location.coords)}
-        showsMyLocationButton={false}
-        loadingEnabled
-        loadingIndicatorColor={theme.colors.primary}
-      >
-        <Circle
-          center={center}
-          radius={radiusKm * 1000}
-          strokeColor="rgba(1,146,159,0.6)"
-          fillColor="rgba(1,146,159,0.08)"
-        />
-        {markers.map((item) => (
-          <Marker
-            key={heritageKey(item)}
-            coordinate={{ latitude: item.lat, longitude: item.lng }}
-            pinColor={KIND_COLORS[item.kdcd]}
-            tracksViewChanges={false}
-          >
-            <Callout onPress={() => openHeritageDetail(router, item)}>
-              <View style={styles.callout}>
-                <Text numberOfLines={2} style={styles.calloutTitle}>
-                  {item.name}
-                </Text>
-                <Text style={styles.calloutText}>{`${item.kind} · ${formatDistance(item.distance)}`}</Text>
-                <Text style={styles.calloutLink}>자세히 보기 ›</Text>
-              </View>
-            </Callout>
-          </Marker>
-        ))}
-      </MapView>
+      />
     );
   } else if (nearbyItems.length === 0) {
     const nextRadius = NEARBY_RADII_KM.find((km) => km > radiusKm);
@@ -428,26 +425,63 @@ const styles = StyleSheet.create({
   },
   filters: {
     paddingHorizontal: 16,
-    paddingTop: 14,
-    paddingBottom: 4,
+    paddingTop: 12,
+    paddingBottom: 6,
+    borderBottomWidth: StyleSheet.hairlineWidth,
   },
   centerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: 10,
+  },
+  centerPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexShrink: 1,
+    borderRadius: 16,
+    paddingHorizontal: 11,
+    paddingVertical: 7,
   },
   centerText: {
+    flexShrink: 1,
+    fontSize: 14,
+    fontWeight: '600',
+    marginLeft: 5,
+    marginRight: 3,
+  },
+  refreshButton: {
+    marginLeft: 10,
+  },
+  segment: {
+    flexDirection: 'row',
+    borderRadius: 10,
+    padding: 3,
+  },
+  segmentItem: {
     flex: 1,
-    fontSize: 13,
-    fontWeight: '600',
-    marginLeft: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    paddingVertical: 7,
   },
-  linkButton: {
-    marginLeft: 12,
+  segmentOn: {
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
   },
-  linkText: {
-    fontSize: 13,
-    fontWeight: '600',
+  segmentText: {
+    fontSize: 14,
+    fontWeight: '500',
+  },
+  segmentTextOn: {
+    fontWeight: 'bold',
+  },
+  kindRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginTop: 10,
   },
   chipWrap: {
     flexDirection: 'row',
@@ -461,45 +495,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 24,
   },
-  chipRow: {
-    alignItems: 'center',
-    paddingRight: 16,
-  },
-  chipDivider: {
-    width: StyleSheet.hairlineWidth,
-    height: 20,
-    marginLeft: 4,
-    marginRight: 10,
-    marginBottom: 6,
-  },
   countText: {
     fontSize: 12,
     paddingHorizontal: 16,
     paddingTop: 10,
     paddingBottom: 8,
-  },
-  map: {
-    flex: 1,
-  },
-  callout: {
-    width: 180,
-    padding: 4,
-  },
-  calloutTitle: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#242424',
-  },
-  calloutText: {
-    fontSize: 12,
-    color: '#555555',
-    marginTop: 2,
-  },
-  calloutLink: {
-    fontSize: 12,
-    fontWeight: 'bold',
-    color: '#01929F',
-    marginTop: 4,
   },
 });
 

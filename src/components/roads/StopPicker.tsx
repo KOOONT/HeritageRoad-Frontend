@@ -1,11 +1,24 @@
-import React, { useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Modal, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import React, { useMemo, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  FlatList,
+  Image,
+  Modal,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  ViewToken,
+} from 'react-native';
 import { useTheme } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 import { KIND_COLORS } from '../common/HeritageRow';
 import StopPickerMap from './StopPickerMap';
 import { useHeritageLocations } from '../../hooks/nearby/useHeritageLocations';
+import { useThumbnailMap, withImageWidth } from '../../hooks/nearby/useThumbnails';
 import { useSaved } from '../../hooks/saved/useSaved';
 import useDebounce from '../../hooks/search/useDebounce';
 import { RoadStop } from '../../types';
@@ -21,6 +34,8 @@ type Props = {
 };
 
 const SEARCH_LIMIT = 100;
+/** 저장한 곳이 없을 때 눌러 볼 수 있는 검색어 */
+const SUGGESTIONS = ['경주', '종로구', '부여', '공주', '안동', '경북 석탑'];
 
 /**
  * 코스에 넣을 장소 고르기.
@@ -47,6 +62,13 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
     return locations.filter((item) => matchesHeritage(item, words));
   }, [locations, words]);
 
+  // 목록에서 화면에 보이는 줄의 사진만 받아 온다.
+  const [visibleKeys, setVisibleKeys] = useState<string[]>([]);
+  const onViewableItemsChanged = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
+    setVisibleKeys(viewableItems.map((token) => stopKey(token.item as RoadStop)));
+  }).current;
+  const thumbnailOf = useThumbnailMap(mode === 'list' ? visibleKeys : []);
+
   const results = useMemo(() => {
     if (!locations) return [];
     if (!trimmed) {
@@ -69,11 +91,28 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
     );
   } else if (results.length === 0) {
     empty = (
-      <Text style={[styles.emptyBox, styles.emptyText, { color: theme.colors.grey0 }]}>
-        {trimmed
-          ? '찾는 국가유산이 없어요. 국보·보물·사적 중 위치가 있는 곳만 넣을 수 있어요.'
-          : '저장(♡)한 국가유산이 없어요. 위 검색창에서 이름이나 지역으로 찾거나, 지도에서 골라 보세요.'}
-      </Text>
+      <View style={styles.emptyBox}>
+        <Icon name={trimmed ? 'search-outline' : 'heart-outline'} size={36} color={theme.colors.grey3} />
+        <Text style={[styles.emptyText, { color: theme.colors.grey0 }]}>
+          {trimmed
+            ? '찾는 국가유산이 없어요.\n국보·보물·사적 중 위치가 있는 곳만 넣을 수 있어요.'
+            : '저장(♡)한 국가유산이 아직 없어요.\n이름이나 지역으로 찾거나, 지도에서 골라 보세요.'}
+        </Text>
+        <View style={styles.suggestions}>
+          {SUGGESTIONS.map((word) => (
+            <TouchableOpacity
+              key={word}
+              accessibilityRole="button"
+              accessibilityLabel={`${word} 찾기`}
+              activeOpacity={0.8}
+              onPress={() => setQuery(word)}
+              style={[styles.suggestion, { backgroundColor: theme.colors.grey5, borderColor: theme.colors.grey4 }]}
+            >
+              <Text style={[styles.suggestionText, { color: theme.colors.black }]}>{word}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
     );
   }
 
@@ -123,6 +162,34 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
             );
           })}
         </View>
+        {selected.length > 0 && (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            style={styles.strip}
+            contentContainerStyle={styles.stripContent}
+          >
+            {selected.map((stop, index) => (
+              <TouchableOpacity
+                key={stopKey(stop)}
+                accessibilityRole="button"
+                accessibilityLabel={`코스 ${index + 1}번째 ${stop.name}, 눌러서 빼기`}
+                activeOpacity={0.8}
+                onPress={() => onToggle(stop)}
+                style={[styles.stripChip, { backgroundColor: theme.colors.grey5, borderColor: theme.colors.grey4 }]}
+              >
+                <View style={[styles.stripNumber, { backgroundColor: theme.colors.primary }]}>
+                  <Text style={styles.stripNumberText}>{index + 1}</Text>
+                </View>
+                <Text numberOfLines={1} style={[styles.stripName, { color: theme.colors.black }]}>
+                  {stop.name}
+                </Text>
+                <Icon name="close" size={14} color={theme.colors.grey0} />
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        )}
         {mode === 'map' ? (
           locations ? (
             <StopPickerMap candidates={matches} query={trimmed} selected={selected} onToggle={onToggle} />
@@ -141,31 +208,49 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
               keyExtractor={stopKey}
               keyboardShouldPersistTaps="handled"
               ListEmptyComponent={empty ? <>{empty}</> : null}
+              onViewableItemsChanged={onViewableItemsChanged}
               renderItem={({ item }) => {
-                const selected = selectedKeys.has(stopKey(item));
+                const order = selected.findIndex((stop) => stopKey(stop) === stopKey(item)) + 1;
+                const kindColor = KIND_COLORS[item.kdcd] ?? theme.colors.primary;
+                const imageUrl = thumbnailOf(stopKey(item));
                 return (
                   <TouchableOpacity
                     activeOpacity={0.7}
                     accessibilityRole="checkbox"
-                    accessibilityState={{ checked: selected }}
-                    accessibilityLabel={`${item.name}, ${item.kind}`}
+                    accessibilityState={{ checked: order > 0 }}
+                    accessibilityLabel={`${item.name}, ${item.kind}${order > 0 ? `, 코스 ${order}번째` : ''}`}
                     onPress={() => onToggle(item)}
-                    style={[styles.row, { borderColor: theme.colors.grey4 }]}
+                    style={[styles.row, order > 0 && { backgroundColor: theme.colors.grey5 }]}
                   >
+                    {imageUrl ? (
+                      <Image source={{ uri: withImageWidth(imageUrl, 160) }} style={styles.thumb} />
+                    ) : (
+                      <View style={[styles.thumb, styles.thumbEmpty, { backgroundColor: theme.colors.grey4 }]}>
+                        <Icon name="image-outline" size={18} color={theme.colors.grey3} />
+                      </View>
+                    )}
                     <View style={styles.rowBody}>
                       <Text numberOfLines={1} style={[styles.rowName, { color: theme.colors.black }]}>
                         {item.name}
                       </Text>
-                      <Text numberOfLines={1} style={[styles.rowMeta, { color: theme.colors.grey0 }]}>
-                        <Text style={{ color: KIND_COLORS[item.kdcd] ?? theme.colors.primary }}>{item.kind}</Text>
-                        {`  ${[item.city, item.district].filter(Boolean).join(' ')}`}
-                      </Text>
+                      <View style={styles.metaRow}>
+                        <View style={[styles.kindBadge, { borderColor: kindColor }]}>
+                          <Text style={[styles.kindText, { color: kindColor }]}>{item.kind}</Text>
+                        </View>
+                        <Text numberOfLines={1} style={[styles.rowMeta, { color: theme.colors.grey0 }]}>
+                          {[item.city, item.district].filter(Boolean).join(' ')}
+                        </Text>
+                      </View>
                     </View>
-                    <Icon
-                      name={selected ? 'checkmark-circle' : 'add-circle-outline'}
-                      size={26}
-                      color={selected ? theme.colors.primary : theme.colors.grey3}
-                    />
+                    {order > 0 ? (
+                      <View style={[styles.orderBadge, { backgroundColor: theme.colors.primary }]}>
+                        <Text style={styles.orderText}>{order}</Text>
+                      </View>
+                    ) : (
+                      <View style={[styles.addBadge, { borderColor: theme.colors.grey3 }]}>
+                        <Icon name="add" size={18} color={theme.colors.grey0} />
+                      </View>
+                    )}
                   </TouchableOpacity>
                 );
               }}
@@ -236,26 +321,109 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     paddingBottom: 6,
   },
+  strip: {
+    flexGrow: 0,
+    marginTop: 10,
+  },
+  stripContent: {
+    paddingHorizontal: 16,
+  },
+  stripChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    maxWidth: 180,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 16,
+    paddingLeft: 4,
+    paddingRight: 8,
+    paddingVertical: 4,
+    marginRight: 6,
+  },
+  stripNumber: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stripNumberText: {
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: 'bold',
+  },
+  stripName: {
+    flexShrink: 1,
+    fontSize: 13,
+    fontWeight: '600',
+    marginLeft: 6,
+    marginRight: 4,
+  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    paddingHorizontal: 16,
+    paddingVertical: 9,
+  },
+  thumb: {
+    width: 52,
+    height: 52,
+    borderRadius: 10,
+  },
+  thumbEmpty: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   rowBody: {
     flex: 1,
+    marginLeft: 12,
     marginRight: 12,
   },
   rowName: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '600',
   },
+  metaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 4,
+  },
+  kindBadge: {
+    borderWidth: 1,
+    borderRadius: 4,
+    paddingHorizontal: 5,
+    paddingVertical: 1,
+    marginRight: 6,
+  },
+  kindText: {
+    fontSize: 11,
+    fontWeight: 'bold',
+  },
   rowMeta: {
+    flex: 1,
+    fontSize: 12,
+  },
+  orderBadge: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  orderText: {
+    color: '#FFFFFF',
     fontSize: 13,
-    marginTop: 2,
+    fontWeight: 'bold',
+  },
+  addBadge: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   emptyBox: {
+    alignItems: 'center',
     marginTop: 40,
     paddingHorizontal: 32,
   },
@@ -263,6 +431,24 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'center',
+    marginTop: 10,
+  },
+  suggestions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    marginTop: 16,
+  },
+  suggestion: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    margin: 4,
+  },
+  suggestionText: {
+    fontSize: 13,
+    fontWeight: '600',
   },
 });
 
