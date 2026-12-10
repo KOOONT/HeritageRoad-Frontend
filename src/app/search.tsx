@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { useSelector } from 'react-redux';
 import { useTheme, SearchBar } from '@rneui/themed';
 import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
@@ -14,6 +14,8 @@ import Recommend from '../components/search/Recommend';
 import SearchResultList from '../components/search/SearchResultList';
 import useSearchHistory from '../hooks/search/useSearchHistory';
 import useDebounce from '../hooks/search/useDebounce';
+import Chip from '../components/common/Chip';
+import { PROVINCES, Province, splitProvince } from '../constants/regions';
 
 const Search = () => {
   const { theme } = useTheme();
@@ -28,20 +30,29 @@ const Search = () => {
   const apiBaseUrl = process.env.EXPO_PUBLIC_API_BASE_URL;
 
   const [searchQuery, setSearchQuery] = useState(''); // 검색어 상태
+  const [chipRegion, setChipRegion] = useState<Province | null>(null); // 칩으로 고른 시도
   const debouncedQuery = useDebounce(searchQuery, 500); // 디바운스 적용
 
+  // '경북 석탑'처럼 검색어에 시도 이름이 있으면 그 지역으로 거르고, 나머지 낱말로 이름을 찾는다.
+  const { province: typedRegion, keyword } = splitProvince(debouncedQuery);
+  const region = typedRegion ?? chipRegion;
+  const hasSearch = Boolean(keyword || region);
+
   const { isLoading, isError, isSuccess, data, fetchNextPage, isFetchingNextPage, refetch } = useInfiniteQuery({
-    queryKey: ['heritageAll', debouncedQuery],
+    queryKey: ['heritageSearch', keyword, region?.code ?? ''],
     queryFn: async ({ pageParam = 1 }): Promise<HeritageAll> => {
-      if (!debouncedQuery) return { totalCnt: 0, heritageItems: [] }; // 검색어가 없으면 빈 결과를 반환
-      
-      const response = await fetch(`${apiBaseUrl}/api/heritage-search/${pageParam}/${pageUnit}/${debouncedQuery}`);
+      if (!hasSearch) return { totalCnt: 0, heritageItems: [] }; // 검색어도 지역도 없으면 빈 결과를 반환
+
+      const params = new URLSearchParams({ page: String(pageParam), size: String(pageUnit) });
+      if (keyword) params.set('q', keyword);
+      if (region) params.set('region', region.code);
+      const response = await fetch(`${apiBaseUrl}/api/heritage-search?${params.toString()}`);
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
       return response.json();
     },
-    enabled: !!debouncedQuery, // 검색어가 있을 때만 요청을 활성화
+    enabled: hasSearch, // 검색어나 지역이 있을 때만 요청
     getNextPageParam: (lastPage, allPages) => {
       if (allPages.length < Math.ceil(lastPage.totalCnt / pageUnit)) {
         return allPages.length + 1; // 다음 페이지 번호
@@ -60,8 +71,9 @@ const Search = () => {
     }
   };
   const handleBack = () => {
-    if(debouncedQuery){
+    if (searchQuery || chipRegion) {
       setSearchQuery('');
+      setChipRegion(null);
     }else{
       router.back(); //뒤로가기
     }
@@ -91,6 +103,12 @@ const Search = () => {
   const requerySearch = (query: string) => {
     setSearchQuery(query);
   }
+  // 칩을 누르면 검색어에 적힌 시도 이름은 지우고 칩 지역으로 바꾼다. 같은 칩을 다시 누르면 지역 선택을 끈다.
+  const chooseRegion = (next: Province | null) => {
+    const typed = splitProvince(searchQuery);
+    if (typed.province) setSearchQuery(typed.keyword);
+    setChipRegion(next && region?.code === next.code ? null : next);
+  };
 
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
@@ -114,7 +132,19 @@ const Search = () => {
           onSubmitEditing={handleSubmitEditing}
         />
       </View>
-      {searchQuery? (
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.regionScroll}
+        contentContainerStyle={styles.regionRow}
+        keyboardShouldPersistTaps="handled"
+      >
+        <Chip label="전국" selected={!region} onPress={() => chooseRegion(null)} />
+        {PROVINCES.map((item) => (
+          <Chip key={item.code} label={item.name} selected={region?.code === item.code} onPress={() => chooseRegion(item)} />
+        ))}
+      </ScrollView>
+      {searchQuery || chipRegion ? (
         <SearchResultList 
           isLoading={isLoading} 
           isError={isError} 
@@ -140,6 +170,15 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
     paddingTop: 10,
+  },
+  regionScroll: {
+    flexGrow: 0,
+    width: '100%',
+  },
+  regionRow: {
+    paddingHorizontal: 12,
+    paddingTop: 2,
+    paddingBottom: 4,
   },
   barContainer: {
     flexDirection: 'row', // 아이콘과 검색창이 나란히 배치되도록 설정

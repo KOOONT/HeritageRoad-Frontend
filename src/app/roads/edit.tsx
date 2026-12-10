@@ -188,7 +188,7 @@ const RoadEdit = () => {
 
       <StopPicker
         visible={pickerVisible}
-        selectedKeys={selectedKeys}
+        selected={stops}
         onToggle={toggleStop}
         onClose={() => setPickerVisible(false)}
       />
