@@ -16,13 +16,15 @@ export type RoadAction = { icon: string; label: string; onPress: () => void; des
 type Props = {
   label: string;
   title: string;
+  /** 제목 아래 한 줄 소개 (추천 코스) */
+  description?: string;
   stops: RoadStop[];
   actions: RoadAction[];
   footer?: ReactNode;
 };
 
 /** 코스 한 개를 지도, 이름, 버튼, 장소 순서로 보여준다. 내 코스와 공유받은 코스가 같이 쓴다. */
-const RoadView = ({ label, title, stops, actions, footer }: Props) => {
+const RoadView = ({ label, title, description, stops, actions, footer }: Props) => {
   const router = useRouter();
   const { theme } = useTheme();
   const total = totalDistanceMeters(stops);
@@ -37,6 +39,11 @@ const RoadView = ({ label, title, stops, actions, footer }: Props) => {
         <Text style={[styles.title, { color: theme.colors.black }]} lineBreakStrategyIOS="hangul-word">
           {title}
         </Text>
+        {Boolean(description) && (
+          <Text style={[styles.description, { color: theme.colors.black }]} lineBreakStrategyIOS="hangul-word">
+            {description}
+          </Text>
+        )}
         <Text style={[styles.meta, { color: theme.colors.grey0 }]}>
           {stops.length > 1
             ? `${stops.length}곳 · 순서대로 이은 직선거리 ${formatDistance(total)}`
@@ -94,6 +101,11 @@ const styles = StyleSheet.create({
     lineHeight: 31,
     fontWeight: '800',
     marginTop: 4,
+  },
+  description: {
+    fontSize: 15,
+    lineHeight: 22,
+    marginTop: 6,
   },
   meta: {
     fontSize: 14,

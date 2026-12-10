@@ -152,6 +152,13 @@ const Layout = () => {
                 }}
               />
               <Stack.Screen
+                name="curated/[id]"
+                options={{
+                  ...headerOptions,
+                  title: '',
+                }}
+              />
+              <Stack.Screen
                 name="road"
                 options={{
                   ...headerOptions,
