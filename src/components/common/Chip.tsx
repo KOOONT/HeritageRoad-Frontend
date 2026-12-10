@@ -1,14 +1,16 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@rneui/themed';
 
 type Props = {
   label: string;
   selected?: boolean;
+  /** 글자 앞에 붙이는 색 점 (예: 국보 빨강) */
+  dotColor?: string;
   onPress: () => void;
 };
 
-const Chip = ({ label, selected = false, onPress }: Props) => {
+const Chip = ({ label, selected = false, dotColor, onPress }: Props) => {
   const { theme } = useTheme();
   return (
     <TouchableOpacity
@@ -23,6 +25,7 @@ const Chip = ({ label, selected = false, onPress }: Props) => {
           : { backgroundColor: theme.colors.background, borderColor: theme.colors.grey3 },
       ]}
     >
+      {dotColor && <View style={[styles.dot, { backgroundColor: selected ? '#FFFFFF' : dotColor }]} />}
       <Text style={[styles.label, { color: selected ? '#FFFFFF' : theme.colors.black }]}>{label}</Text>
     </TouchableOpacity>
   );
@@ -30,12 +33,20 @@ const Chip = ({ label, selected = false, onPress }: Props) => {
 
 const styles = StyleSheet.create({
   chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
     borderWidth: StyleSheet.hairlineWidth,
     borderRadius: 16,
     paddingHorizontal: 12,
     paddingVertical: 6,
     marginRight: 6,
     marginBottom: 6,
+  },
+  dot: {
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    marginRight: 5,
   },
   label: {
     fontSize: 13,
