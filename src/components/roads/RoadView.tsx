@@ -8,6 +8,7 @@ import RoadMap from './RoadMap';
 import RoadStopList from './RoadStopList';
 import { openHeritageDetail } from '../common/HeritageRow';
 import { STAMP_COLOR } from '../../constants/ui';
+import { useRoadGuide } from '../../hooks/guide/useRoadGuide';
 import { useVisits } from '../../hooks/visits/useVisits';
 import { RoadStop } from '../../types';
 import { formatDistance } from '../../utils/geo';
@@ -31,8 +32,25 @@ const RoadView = ({ label, title, description, stops, actions, footer }: Props) 
   const { theme } = useTheme();
   const { isVisited } = useVisits();
   const total = totalDistanceMeters(stops);
+  const { loaded: guideLoaded, start, progressOf } = useRoadGuide();
   const visitedCount = stops.filter(isVisited).length;
+  const progress = progressOf(stops);
   const openStop = (stop: RoadStop) => openHeritageDetail(router, stop);
+
+  const openGuide = () => {
+    if (progress === null) {
+      // 이미 다녀온 곳은 건너뛰고 시작한다. 모두 다녀왔으면 처음부터.
+      start(
+        title,
+        stops,
+        Math.max(
+          0,
+          stops.findIndex((stop) => !isVisited(stop)),
+        ),
+      );
+    }
+    router.push('/roads/guide');
+  };
 
   return (
     <ScrollView style={{ backgroundColor: theme.colors.grey5 }} contentContainerStyle={styles.content}>
@@ -59,6 +77,20 @@ const RoadView = ({ label, title, description, stops, actions, footer }: Props) 
               ? `${stops.length}곳을 모두 다녀왔어요!`
               : `${stops.length}곳 중 ${visitedCount}곳 방문`}
           </Text>
+        )}
+        {stops.length > 0 && (
+          <TouchableOpacity
+            accessibilityRole="button"
+            activeOpacity={0.85}
+            disabled={!guideLoaded}
+            onPress={openGuide}
+            style={[styles.guide, { backgroundColor: theme.colors.primary }]}
+          >
+            <Icon name="walk" size={20} color="#FFFFFF" />
+            <Text style={styles.guideText}>
+              {progress === null ? '코스 따라가기' : `이어서 따라가기 (${progress + 1}/${stops.length})`}
+            </Text>
+          </TouchableOpacity>
         )}
         {actions.length > 0 && (
           <View style={[styles.actions, { borderColor: theme.colors.grey4 }]}>
@@ -127,6 +159,20 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: 'bold',
     marginTop: 6,
+  },
+  guide: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 48,
+    borderRadius: 12,
+    marginTop: 16,
+  },
+  guideText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginLeft: 6,
   },
   actions: {
     flexDirection: 'row',

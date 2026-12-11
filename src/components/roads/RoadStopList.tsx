@@ -14,11 +14,13 @@ import { legDistanceMeters, stopKey } from '../../utils/road';
 
 type Props = {
   stops: RoadStop[];
-  onPressStop: (stop: RoadStop) => void;
+  onPressStop: (stop: RoadStop, index: number) => void;
+  /** 코스 따라가기: 지금 가는 장소의 순서 */
+  currentIndex?: number;
 };
 
 /** 코스의 장소를 순서대로. 장소 사이에 직선거리를 보여준다. */
-const RoadStopList = ({ stops, onPressStop }: Props) => {
+const RoadStopList = ({ stops, onPressStop, currentIndex }: Props) => {
   const { theme } = useTheme();
   const thumbnails = useThumbnails(stops.map(stopKey));
   const { isVisited } = useVisits();
@@ -41,8 +43,9 @@ const RoadStopList = ({ stops, onPressStop }: Props) => {
               activeOpacity={0.8}
               accessibilityRole="button"
               accessibilityLabel={`${index + 1}번째, ${stop.name}, ${stop.kind}${visited ? ', 방문함' : ''}`}
-              onPress={() => onPressStop(stop)}
-              style={styles.row}
+              accessibilityState={{ selected: index === currentIndex }}
+              onPress={() => onPressStop(stop, index)}
+              style={[styles.row, index === currentIndex && { backgroundColor: theme.colors.grey5 }]}
             >
               <View style={[styles.number, { backgroundColor: theme.colors.primary }]}>
                 <Text style={styles.numberText}>{index + 1}</Text>
@@ -76,6 +79,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 8,
+    paddingHorizontal: 8,
+    marginHorizontal: -8,
+    borderRadius: 10,
   },
   number: {
     width: 26,

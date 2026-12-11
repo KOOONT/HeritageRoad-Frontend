@@ -152,6 +152,13 @@ const Layout = () => {
                 }}
               />
               <Stack.Screen
+                name="roads/guide"
+                options={{
+                  ...headerOptions,
+                  title: '코스 따라가기',
+                }}
+              />
+              <Stack.Screen
                 name="roads/add"
                 options={{
                   ...headerOptions,
