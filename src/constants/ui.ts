@@ -26,6 +26,8 @@ export const COLORS = {
   text: '#333333',
   border: '#dddddd',
 };
+/** 방문 도장 색 */
+export const STAMP_COLOR = '#C8102E';
 export const PIN_COLORS = {
   default: '#02CBDD'
 }

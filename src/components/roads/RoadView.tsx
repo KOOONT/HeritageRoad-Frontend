@@ -7,6 +7,8 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import RoadMap from './RoadMap';
 import RoadStopList from './RoadStopList';
 import { openHeritageDetail } from '../common/HeritageRow';
+import { STAMP_COLOR } from '../../constants/ui';
+import { useVisits } from '../../hooks/visits/useVisits';
 import { RoadStop } from '../../types';
 import { formatDistance } from '../../utils/geo';
 import { totalDistanceMeters } from '../../utils/road';
@@ -27,7 +29,9 @@ type Props = {
 const RoadView = ({ label, title, description, stops, actions, footer }: Props) => {
   const router = useRouter();
   const { theme } = useTheme();
+  const { isVisited } = useVisits();
   const total = totalDistanceMeters(stops);
+  const visitedCount = stops.filter(isVisited).length;
   const openStop = (stop: RoadStop) => openHeritageDetail(router, stop);
 
   return (
@@ -49,6 +53,13 @@ const RoadView = ({ label, title, description, stops, actions, footer }: Props) 
             ? `${stops.length}곳 · 순서대로 이은 직선거리 ${formatDistance(total)}`
             : `${stops.length}곳`}
         </Text>
+        {visitedCount > 0 && (
+          <Text style={styles.visited}>
+            {visitedCount === stops.length
+              ? `${stops.length}곳을 모두 다녀왔어요!`
+              : `${stops.length}곳 중 ${visitedCount}곳 방문`}
+          </Text>
+        )}
         {actions.length > 0 && (
           <View style={[styles.actions, { borderColor: theme.colors.grey4 }]}>
             {actions.map((action) => {
@@ -109,6 +120,12 @@ const styles = StyleSheet.create({
   },
   meta: {
     fontSize: 14,
+    marginTop: 6,
+  },
+  visited: {
+    color: STAMP_COLOR,
+    fontSize: 14,
+    fontWeight: 'bold',
     marginTop: 6,
   },
   actions: {

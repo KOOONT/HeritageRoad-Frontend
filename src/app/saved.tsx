@@ -6,6 +6,7 @@ import { Button, useTheme } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 import { useSaved } from '../hooks/saved/useSaved';
+import { useVisits } from '../hooks/visits/useVisits';
 import HeritageRow, { openHeritageDetail } from '../components/common/HeritageRow';
 import { SavedHeritage } from '../types';
 
@@ -13,6 +14,7 @@ const Saved = () => {
   const router = useRouter();
   const { theme } = useTheme();
   const { items, loaded, remove } = useSaved();
+  const { items: visits, isVisited } = useVisits();
 
   const confirmRemove = (item: SavedHeritage) => {
     Alert.alert('저장 취소', `'${item.name}'을(를) 저장 목록에서 뺄까요?`, [
@@ -45,6 +47,7 @@ const Saved = () => {
     body = (
       <FlashList
         data={items}
+        extraData={visits}
         keyExtractor={(item) => `${item.kdcd}-${item.asno}-${item.ctcd}`}
         estimatedItemSize={97}
         ListHeaderComponent={
@@ -54,6 +57,7 @@ const Saved = () => {
           <HeritageRow
             item={item}
             imageUrl={item.imageUrl}
+            visited={isVisited(item)}
             onPress={() => openHeritageDetail(router, item)}
             right={
               <TouchableOpacity

@@ -128,6 +128,22 @@ export interface SavedState {
   items: SavedHeritage[];
   loaded: boolean;
 }
+/** 방문 도장. 휴대폰(AsyncStorage)에만 저장하고, 찍을 때의 내 위치는 남기지 않는다. */
+export interface Visit {
+  kdcd: string;
+  asno: string;
+  ctcd: string;
+  name: string;
+  kind: string;
+  city: string;
+  district: string;
+  imageUrl?: string;
+  visitedAt: number;
+}
+export interface VisitsState {
+  items: Visit[];
+  loaded: boolean;
+}
 /** 나만의 국보로드: 코스에 들어간 한 곳. 좌표 목록(HeritageLocation)과 같은 모양이다. */
 export type RoadStop = HeritageLocation;
 /** 나만의 국보로드: 사용자가 만든 코스. 휴대폰(AsyncStorage)에만 저장한다. */

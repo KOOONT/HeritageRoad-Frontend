@@ -4,6 +4,7 @@ import { useTheme } from '@rneui/themed';
 import { Router } from 'expo-router';
 
 import NetworkImage from './NetworkImage';
+import { STAMP_COLOR } from '../../constants/ui';
 
 export type HeritageRowItem = {
   kdcd: string;
@@ -41,11 +42,13 @@ type Props = {
   imageUrl?: string | null;
   /** 예: "1.2km" */
   distance?: string;
+  /** 방문 도장을 찍은 곳 */
+  visited?: boolean;
   right?: ReactNode;
   onPress: () => void;
 };
 
-const HeritageRow = ({ item, imageUrl, distance, right, onPress }: Props) => {
+const HeritageRow = ({ item, imageUrl, distance, visited, right, onPress }: Props) => {
   const { theme } = useTheme();
   const kindColor = KIND_COLORS[item.kdcd] ?? theme.colors.primary;
 
@@ -54,7 +57,7 @@ const HeritageRow = ({ item, imageUrl, distance, right, onPress }: Props) => {
       activeOpacity={0.8}
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${item.name}, ${item.kind}${distance ? `, ${distance}` : ''}`}
+      accessibilityLabel={`${item.name}, ${item.kind}${distance ? `, ${distance}` : ''}${visited ? ', 방문함' : ''}`}
       style={[styles.row, { backgroundColor: theme.colors.background }]}
     >
       <NetworkImage uri={imageUrl} style={styles.image} proxyWidth={360} />
@@ -70,8 +73,11 @@ const HeritageRow = ({ item, imageUrl, distance, right, onPress }: Props) => {
             {[item.city, item.district].filter(Boolean).join(' ')}
           </Text>
         </View>
-        {distance && (
-          <Text style={[styles.distance, { color: theme.colors.primary }]}>{distance}</Text>
+        {(distance || visited) && (
+          <Text style={[styles.distance, { color: theme.colors.primary }]}>
+            {distance}
+            {visited && <Text style={{ color: STAMP_COLOR }}>{distance ? '  ✓ 방문' : '✓ 방문'}</Text>}
+          </Text>
         )}
       </View>
       {right}

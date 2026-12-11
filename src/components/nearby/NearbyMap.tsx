@@ -9,6 +9,7 @@ import { KIND_COLORS, openHeritageDetail } from '../common/HeritageRow';
 import SaveButton from '../details/SaveButton';
 import { Cluster, floatingShadow, PhotoPin, regionForPoints, Spot, useClusters, useSpots } from '../map/photoPins';
 import { heritageKey, useThumbnailMap, withImageWidth } from '../../hooks/nearby/useThumbnails';
+import { useVisits } from '../../hooks/visits/useVisits';
 import { HeritageLocation } from '../../types';
 import { formatDistance, LatLng, regionForRadius } from '../../utils/geo';
 
@@ -25,6 +26,7 @@ type Props = {
 const NearbyMap = ({ items, center, radiusKm, showsUserLocation }: Props) => {
   const { theme } = useTheme();
   const router = useRouter();
+  const { isVisited } = useVisits();
   const mapRef = useRef<MapView>(null);
   const [initialRegion] = useState<Region>(() => regionForRadius(center, radiusKm * 1000));
   const [region, setRegion] = useState<Region>(initialRegion);
@@ -121,16 +123,18 @@ const NearbyMap = ({ items, center, radiusKm, showsUserLocation }: Props) => {
         {singles.map((spot: Spot<NearbyItem>) => {
           const lead = spot.items[0];
           const imageUrl = thumbnailOf(heritageKey(lead));
+          const visited = spot.items.every(isVisited);
           const active = activeKey !== null && spot.items.some((item) => heritageKey(item) === activeKey);
           return (
             <PhotoPin
-              key={`s:${spot.key}:${spot.items.length}:${imageUrl ? 1 : 0}:${active ? 1 : 0}`}
+              key={`s:${spot.key}:${spot.items.length}:${imageUrl ? 1 : 0}:${active ? 1 : 0}:${visited ? 1 : 0}`}
               latitude={spot.lat}
               longitude={spot.lng}
               lead={lead}
               imageUrl={imageUrl}
               count={spot.items.length}
               stacked={false}
+              visited={visited}
               ringColor={active ? theme.colors.primary : '#FFFFFF'}
               primary={theme.colors.primary}
               label={spot.items.length > 1 ? `${lead.name} 외 ${spot.items.length - 1}곳` : lead.name}

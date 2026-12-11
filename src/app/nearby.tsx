@@ -8,6 +8,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import { useHeritageLocations } from '../hooks/nearby/useHeritageLocations';
 import { useCurrentLocation } from '../hooks/nearby/useCurrentLocation';
 import { heritageKey, useThumbnails } from '../hooks/nearby/useThumbnails';
+import { useVisits } from '../hooks/visits/useVisits';
 import { distanceMeters, formatDistance, isInKorea, LatLng } from '../utils/geo';
 import { NEARBY_KINDS, NEARBY_RADII_KM, NEARBY_REGIONS } from '../constants/regions';
 import HeritageRow, { KIND_COLORS, openHeritageDetail } from '../components/common/HeritageRow';
@@ -22,6 +23,7 @@ const Nearby = () => {
   const { theme } = useTheme();
   const locations = useHeritageLocations();
   const location = useCurrentLocation();
+  const { items: visits, isVisited } = useVisits();
 
   const [mode, setMode] = useState<'list' | 'map'>('list');
   const [radiusKm, setRadiusKm] = useState(5);
@@ -316,7 +318,7 @@ const Nearby = () => {
     body = (
       <FlashList
         data={visibleItems}
-        extraData={thumbnails}
+        extraData={{ thumbnails, visits }}
         keyExtractor={heritageKey}
         estimatedItemSize={97}
         ListHeaderComponent={
@@ -329,6 +331,7 @@ const Nearby = () => {
             item={item}
             imageUrl={thumbnails[heritageKey(item)]}
             distance={formatDistance(item.distance)}
+            visited={isVisited(item)}
             onPress={() => openHeritageDetail(router, item)}
             right={<SaveButton item={{ ...item, imageUrl: thumbnails[heritageKey(item)] }} circle={false} size={22} />}
           />

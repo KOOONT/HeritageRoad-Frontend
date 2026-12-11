@@ -124,6 +124,13 @@ const Layout = () => {
                 }}
               />
               <Stack.Screen
+                name="stamps"
+                options={{
+                  ...headerOptions,
+                  title: '국보 도장첩',
+                }}
+              />
+              <Stack.Screen
                 name="roads/index"
                 options={{
                   ...headerOptions,

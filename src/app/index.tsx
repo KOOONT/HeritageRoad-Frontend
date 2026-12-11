@@ -7,11 +7,14 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import TodayRoad from '../components/home/TodayRoad';
 import TitleContainer from '../components/common/TitleContainer';
 import HeritageList from '../components/home/HeritageList';
+import MenuCard from '../components/home/MenuCard';
 import CuratedRoadCards from '../components/roads/CuratedRoadCards';
+import { useVisits } from '../hooks/visits/useVisits';
 
 const Index = () => {
   const router = useRouter();
   const { theme } = useTheme();
+  const { items: visits } = useVisits();
 
   const openSearchPage = () => {
     router.push('/search');
@@ -61,36 +64,28 @@ const Index = () => {
           </View>
         </View>
         <TodayRoad />
-        <TouchableOpacity
-          accessibilityRole="button"
-          activeOpacity={0.85}
+        <MenuCard
+          first
+          icon="navigate"
+          color={theme.colors.primary}
+          title="내 주변 국가유산"
+          text="가까운 국보·보물·사적을 거리순으로 찾아보세요"
           onPress={() => router.push('/nearby')}
-          style={[styles.nearbyCard, { backgroundColor: theme.colors.background }]}
-        >
-          <View style={[styles.nearbyIcon, { backgroundColor: theme.colors.primary }]}>
-            <Icon name="navigate" size={20} color="#FFFFFF" />
-          </View>
-          <View style={styles.nearbyBody}>
-            <Text style={[styles.nearbyTitle, { color: theme.colors.black }]}>내 주변 국가유산</Text>
-            <Text style={[styles.nearbyText, { color: theme.colors.grey0 }]}>가까운 국보·보물·사적을 거리순으로 찾아보세요</Text>
-          </View>
-          <Icon name="chevron-forward" size={20} color={theme.colors.grey3} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          accessibilityRole="button"
-          activeOpacity={0.85}
+        />
+        <MenuCard
+          icon="trail-sign"
+          color="#C8102E"
+          title="나만의 국보로드"
+          text="가고 싶은 곳을 코스로 묶어 공유해 보세요"
           onPress={() => router.push('/roads')}
-          style={[styles.nearbyCard, styles.roadCard, { backgroundColor: theme.colors.background }]}
-        >
-          <View style={[styles.nearbyIcon, { backgroundColor: '#C8102E' }]}>
-            <Icon name="trail-sign" size={19} color="#FFFFFF" />
-          </View>
-          <View style={styles.nearbyBody}>
-            <Text style={[styles.nearbyTitle, { color: theme.colors.black }]}>나만의 국보로드</Text>
-            <Text style={[styles.nearbyText, { color: theme.colors.grey0 }]}>가고 싶은 곳을 코스로 묶어 공유해 보세요</Text>
-          </View>
-          <Icon name="chevron-forward" size={20} color={theme.colors.grey3} />
-        </TouchableOpacity>
+        />
+        <MenuCard
+          icon="ribbon"
+          color="#B7791F"
+          title="국보 도장첩"
+          text={visits.length > 0 ? `지금까지 ${visits.length}곳을 다녀왔어요` : '다녀온 곳에서 방문 도장을 모아 보세요'}
+          onPress={() => router.push('/stamps')}
+        />
         <TitleContainer title='추천 국보로드' titleSize={18} />
         <CuratedRoadCards />
 
@@ -148,36 +143,6 @@ const styles = StyleSheet.create({
   actionsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  roadCard: {
-    marginTop: 10,
-  },
-  nearbyCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginHorizontal: 20,
-    marginTop: 20,
-    padding: 14,
-    borderRadius: 12,
-  },
-  nearbyIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  nearbyBody: {
-    flex: 1,
-    marginHorizontal: 12,
-  },
-  nearbyTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  nearbyText: {
-    fontSize: 13,
-    marginTop: 2,
   },
   iconButton: {
     width: 40,

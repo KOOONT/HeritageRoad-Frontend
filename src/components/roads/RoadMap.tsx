@@ -3,6 +3,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import MapView, { Marker, Polyline } from 'react-native-maps';
 import { useTheme } from '@rneui/themed';
 
+import { STAMP_COLOR } from '../../constants/ui';
+import { useVisits } from '../../hooks/visits/useVisits';
 import { RoadStop } from '../../types';
 import { stopKey } from '../../utils/road';
 
@@ -17,6 +19,7 @@ const EDGE_PADDING = { top: 48, right: 48, bottom: 48, left: 48 };
 /** 코스를 번호 마커와 선으로 보여주는 지도. 모든 장소가 화면에 들어오도록 맞춘다. */
 const RoadMap = ({ stops, height = 260, onPressStop }: Props) => {
   const { theme } = useTheme();
+  const { isVisited } = useVisits();
   const mapRef = useRef<MapView>(null);
   const coordinates = stops.map((stop) => ({ latitude: stop.lat, longitude: stop.lng }));
 
@@ -56,11 +59,11 @@ const RoadMap = ({ stops, height = 260, onPressStop }: Props) => {
           key={stopKey(stop)}
           coordinate={coordinates[index]}
           title={`${index + 1}. ${stop.name}`}
-          description={stop.kind}
+          description={isVisited(stop) ? `${stop.kind} · 방문함` : stop.kind}
           onCalloutPress={() => onPressStop?.(stop)}
           anchor={{ x: 0.5, y: 0.5 }}
         >
-          <View style={[styles.marker, { backgroundColor: theme.colors.primary }]}>
+          <View style={[styles.marker, { backgroundColor: isVisited(stop) ? STAMP_COLOR : theme.colors.primary }]}>
             <Text style={styles.markerText}>{index + 1}</Text>
           </View>
         </Marker>
