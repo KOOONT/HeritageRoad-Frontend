@@ -9,12 +9,15 @@ import TitleContainer from '../components/common/TitleContainer';
 import HeritageList from '../components/home/HeritageList';
 import MenuCard from '../components/home/MenuCard';
 import CuratedRoadCards from '../components/roads/CuratedRoadCards';
+import { useRoadGuide } from '../hooks/guide/useRoadGuide';
 import { useVisits } from '../hooks/visits/useVisits';
 
 const Index = () => {
   const router = useRouter();
   const { theme } = useTheme();
   const { items: visits } = useVisits();
+  const { active: guide } = useRoadGuide();
+  const nextStop = guide?.stops[guide.index];
 
   const openSearchPage = () => {
     router.push('/search');
@@ -64,8 +67,18 @@ const Index = () => {
           </View>
         </View>
         <TodayRoad />
+        {guide && nextStop && (
+          <MenuCard
+            first
+            icon="walk"
+            color="#2E7D32"
+            title={`따라가는 중 · ${guide.title}`}
+            text={`다음은 ${guide.index + 1}번째, ${nextStop.name}`}
+            onPress={() => router.push('/roads/guide')}
+          />
+        )}
         <MenuCard
-          first
+          first={!nextStop}
           icon="navigate"
           color={theme.colors.primary}
           title="내 주변 국가유산"

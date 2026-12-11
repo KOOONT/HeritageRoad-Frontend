@@ -21,6 +21,7 @@ Heritage Road는 한국의 국가유산을 더 쉽게 탐색하고 여행 동선
 - 가고 싶은 국가유산 저장
 - 나만의 국보로드: 코스 만들기, 지도에서 순서대로 보기, 링크로 공유
 - 추천 국보로드: 경주, 서울 궁궐, 백제 왕도 등 미리 골라 둔 여행 코스
+- 코스 따라가기: 다음 장소까지 남은 거리를 보며 순서대로 둘러보기
 - 국보 도장첩: 다녀온 곳에서 방문 도장 찍기, 종류별·지역별 기록
 - 지도 기반 위치 확인과 길찾기
 - 검색과 전체보기로 원하는 국가유산 탐색
@@ -51,14 +52,15 @@ If a reviewer needs to test the main flow:
 4. Tap the map button to view the location.
 5. Tap the heart button to save it, then open the saved list from the heart icon on the home screen.
 6. On the home screen, tap "나만의 국보로드" (My heritage road), then "첫 코스 만들기" (Create first course). Tap "장소 추가" (Add places) and pick saved sites or search by name, then tap "저장" (Save). The course is shown on a map in order. Tap "공유" (Share) to share it as a link. A shared link opens the same course in the app, or a simple web page if the app is not installed.
-7. On the home screen, tap "내 주변 국가유산" (Heritage near me). The app asks for location permission here or in step 8 (while using the app only). If permission is denied, a region can be selected instead.
+7. On the home screen, tap "내 주변 국가유산" (Heritage near me). The app asks for location permission here or in steps 8 and 9 (while using the app only). If permission is denied, a region can be selected instead.
 8. On the detail screen of a national treasure, treasure, or historic site, tap "도장 찍기" (Stamp) to record a visit. This works only within 200 m of the site (500 m for historic sites). Elsewhere, including during review in the United States, the app shows a message with the distance to the site; this is expected. To see a stamp, simulate the location 35.8347, 129.2190 and open "경주 첨성대" (Cheomseongdae). Stamps are collected in "국보 도장첩" (Stamp book) on the home screen.
+9. Open any course (for example, a card under "추천 국보로드" on the home screen) and tap "코스 따라가기" (Follow course). The screen shows the next site and the straight-line distance to it while the screen is open. From outside Korea the distance is very large; this is expected. Tap "도장 없이 다음으로" (Next without a stamp) to move through the course. Location is not used in the background.
 
 This app covers Korean national heritage sites only, so all sites are located in South Korea. When the device is outside Korea (for example, during review in the United States), the nearby screen says so and shows a list of Korean regions. Tap a region such as "서울" (Seoul) or "경주" (Gyeongju) to see the heritage sites there in a list or on the map.
 
 Courses are stored only on the device. A shared link contains the course name and the list of heritage site IDs; nothing is stored on our server. The course name is the only free text, is limited to 40 characters, and is visible only to people who receive the link (there is no public feed, browsing, or search of other users' courses).
 
-Location is used only on the device to sort heritage sites by distance and to check that the user is near a site when stamping a visit. It is never sent to our server or stored. Visit stamps (site name and date) are stored only on the device.
+Location is used only on the device to sort heritage sites by distance, to show the remaining distance while following a course, and to check that the user is near a site when stamping a visit. It is never sent to our server or stored. Visit stamps (site name and date) are stored only on the device.
 
 ## Category Recommendation
 Primary Category: Travel

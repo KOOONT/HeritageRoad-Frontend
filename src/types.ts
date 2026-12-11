@@ -154,6 +154,18 @@ export interface Road {
   createdAt: number;
   updatedAt: number;
 }
+/** 따라가는 중인 코스. 한 번에 하나만, 휴대폰(AsyncStorage)에만 저장한다. */
+export interface RoadGuide {
+  title: string;
+  /** 시작할 때의 장소. 걷다가 인터넷이 끊기거나 코스를 고쳐도 그대로 이어서 갈 수 있다. */
+  stops: RoadStop[];
+  /** 지금 가는 장소의 순서(0부터). 장소 수와 같으면 코스를 마친 것이다. */
+  index: number;
+}
+export interface GuideState {
+  active: RoadGuide | null;
+  loaded: boolean;
+}
 export interface RoadsState {
   items: Road[];
   loaded: boolean;

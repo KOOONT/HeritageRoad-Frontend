@@ -5,12 +5,15 @@ const apiBaseUrl = process.env.EXPO_PUBLIC_API_BASE_URL;
 
 export const stopKey = (stop: { kdcd: string; asno: string; ctcd: string }) => `${stop.kdcd}-${stop.asno}-${stop.ctcd}`;
 
+/** 코스의 장소 id를 순서대로 이은 값. 공유 링크를 만들거나 같은 코스인지 확인할 때 쓴다. */
+export const roadIds = (stops: RoadStop[]) => stops.map(stopKey).join(',');
+
 /**
  * 공유 링크. 코스 내용이 링크 안에 모두 들어 있어서 서버에 저장하지 않는다.
  * 앱이 있으면 유니버설 링크로 앱이 열리고(app/road.tsx), 없으면 서버의 웹 페이지가 열린다.
  */
 export const buildRoadLink = (title: string, stops: RoadStop[]) =>
-  `${apiBaseUrl}/road?t=${encodeURIComponent(title)}&ids=${encodeURIComponent(stops.map(stopKey).join(','))}`;
+  `${apiBaseUrl}/road?t=${encodeURIComponent(title)}&ids=${encodeURIComponent(roadIds(stops))}`;
 
 /** 링크의 ids 값을 코스의 장소로 바꾼다. 좌표 목록에 없는 id는 건너뛴다. */
 export const resolveStops = (ids: string | undefined, locations: HeritageLocation[] | undefined): RoadStop[] => {

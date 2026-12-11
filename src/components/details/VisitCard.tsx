@@ -1,14 +1,15 @@
-import React, { useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Animated, Linking, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useRef } from 'react';
+import { ActivityIndicator, Alert, Animated, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTheme } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 import { STAMP_COLOR } from '../../constants/ui';
+import { useStamp } from '../../hooks/visits/useStamp';
 import { useVisits } from '../../hooks/visits/useVisits';
 import { Visit } from '../../types';
 import { formatDistance, LatLng } from '../../utils/geo';
-import { checkVisit, formatVisitDate, visitRadiusMeters } from '../../utils/visit';
+import { formatVisitDate, visitRadiusMeters } from '../../utils/visit';
 
 type Props = {
   item: Omit<Visit, 'visitedAt'>;
@@ -19,39 +20,16 @@ type Props = {
 const VisitCard = ({ item, location }: Props) => {
   const { theme } = useTheme();
   const router = useRouter();
-  const { loaded, getVisit, addVisit, removeVisit } = useVisits();
-  const [checking, setChecking] = useState(false);
+  const { loaded, getVisit, removeVisit } = useVisits();
+  const { checking, stamp } = useStamp(item, location);
   const scale = useRef(new Animated.Value(1)).current;
   const visit = getVisit(item);
 
-  const stamp = async () => {
-    if (checking) return;
-    setChecking(true);
-    const check = await checkVisit(location, item.kdcd);
-    if (check.result === 'arrived') {
-      await addVisit(item);
-      // 도장을 꾹 찍는 느낌
-      scale.setValue(1.8);
-      Animated.spring(scale, { toValue: 1, friction: 5, tension: 120, useNativeDriver: true }).start();
-    }
-    setChecking(false);
-
-    if (check.result === 'far') {
-      Alert.alert(
-        '아직 조금 멀어요',
-        `지금 위치에서 약 ${formatDistance(check.distance)} 떨어져 있어요. ${formatDistance(visitRadiusMeters(item.kdcd))} 안으로 가면 도장을 찍을 수 있어요.`,
-        [{ text: '확인' }],
-      );
-    } else if (check.result === 'denied') {
-      Alert.alert('위치 권한이 필요해요', '가까이 있는지 확인할 때만 위치를 쓰고, 저장하거나 서버로 보내지 않아요.', [
-        { text: '닫기', style: 'cancel' },
-        ...(check.canAskAgain ? [] : [{ text: '설정 열기', onPress: () => Linking.openSettings() }]),
-      ]);
-    } else if (check.result === 'unavailable') {
-      Alert.alert('현재 위치를 확인하지 못했어요', '위치 서비스가 켜져 있는지 확인하고 다시 시도해 주세요.', [
-        { text: '확인' },
-      ]);
-    }
+  const onStamp = async () => {
+    if (!(await stamp())) return;
+    // 도장을 꾹 찍는 느낌
+    scale.setValue(1.8);
+    Animated.spring(scale, { toValue: 1, friction: 5, tension: 120, useNativeDriver: true }).start();
   };
 
   const confirmRemove = () => {
@@ -110,7 +88,7 @@ const VisitCard = ({ item, location }: Props) => {
         accessibilityState={{ busy: checking }}
         activeOpacity={0.8}
         disabled={checking}
-        onPress={stamp}
+        onPress={onStamp}
         style={styles.button}
       >
         {checking ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.buttonText}>도장 찍기</Text>}

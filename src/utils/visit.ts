@@ -11,6 +11,10 @@ export const visitRadiusMeters = (kdcd: string) => (kdcd === '13' ? 500 : 200);
 const MAX_ACCURACY_ALLOWANCE_M = 100;
 const LOCATE_TIMEOUT_MS = 15000;
 
+/** 반경 안에 있는지. 건물 사이에서는 GPS가 튀므로, 휴대폰이 알려준 오차만큼(최대 100m) 봐준다. */
+export const isWithin = (distance: number, accuracy: number | null | undefined, radius: number) =>
+  distance <= radius + Math.min(accuracy ?? 0, MAX_ACCURACY_ALLOWANCE_M);
+
 export type VisitCheck =
   | { result: 'arrived' }
   | { result: 'far'; distance: number }
@@ -39,9 +43,9 @@ export const checkVisit = async (target: LatLng, kdcd: string): Promise<VisitChe
     }
     const { coords } = await currentPosition();
     const distance = distanceMeters({ latitude: coords.latitude, longitude: coords.longitude }, target);
-    // 건물 사이에서는 GPS가 튀므로, 휴대폰이 알려준 오차만큼(최대 100m) 봐준다.
-    const allowance = Math.min(coords.accuracy ?? 0, MAX_ACCURACY_ALLOWANCE_M);
-    return distance <= visitRadiusMeters(kdcd) + allowance ? { result: 'arrived' } : { result: 'far', distance };
+    return isWithin(distance, coords.accuracy, visitRadiusMeters(kdcd))
+      ? { result: 'arrived' }
+      : { result: 'far', distance };
   } catch {
     return { result: 'unavailable' };
   }
