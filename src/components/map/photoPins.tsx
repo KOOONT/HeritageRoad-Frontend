@@ -4,6 +4,7 @@ import { Marker, Region } from 'react-native-maps';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 import { KIND_COLORS } from '../common/HeritageRow';
+import { STAMP_COLOR } from '../../constants/ui';
 import { withImageWidth } from '../../hooks/nearby/useThumbnails';
 import { HeritageLocation } from '../../types';
 
@@ -120,6 +121,8 @@ type PhotoPinProps = {
   /** 고른 핀은 테두리 색을 바꾸고 조금 크게 그린다. */
   ringColor: string;
   primary: string;
+  /** 방문 도장을 찍은 곳이면 체크를 붙인다. */
+  visited?: boolean;
   label: string;
   onPress: () => void;
 };
@@ -134,6 +137,7 @@ export const PhotoPin = ({
   stacked,
   ringColor,
   primary,
+  visited = false,
   label,
   onPress,
 }: PhotoPinProps) => {
@@ -167,6 +171,11 @@ export const PhotoPin = ({
           )}
         </View>
         <View style={[styles.pinTail, { borderTopColor: ringColor }]} />
+        {visited && (
+          <View style={styles.visitedBadge}>
+            <Icon name="checkmark" size={13} color="#FFFFFF" />
+          </View>
+        )}
         {count > 1 && (
           <View style={[styles.countBadge, { backgroundColor: stacked ? primary : '#242424' }]}>
             <Text style={styles.badgeText}>{count > 999 ? '999+' : count}</Text>
@@ -270,6 +279,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 4,
+  },
+  visitedBadge: {
+    position: 'absolute',
+    top: 36,
+    right: 3,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
+    backgroundColor: STAMP_COLOR,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   badgeText: {
     color: '#FFFFFF',

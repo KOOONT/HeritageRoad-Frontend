@@ -5,7 +5,9 @@ import Icon from 'react-native-vector-icons/Ionicons';
 
 import NetworkImage from '../common/NetworkImage';
 import { KIND_COLORS } from '../common/HeritageRow';
+import { STAMP_COLOR } from '../../constants/ui';
 import { useThumbnails } from '../../hooks/nearby/useThumbnails';
+import { useVisits } from '../../hooks/visits/useVisits';
 import { RoadStop } from '../../types';
 import { formatDistance } from '../../utils/geo';
 import { legDistanceMeters, stopKey } from '../../utils/road';
@@ -19,12 +21,14 @@ type Props = {
 const RoadStopList = ({ stops, onPressStop }: Props) => {
   const { theme } = useTheme();
   const thumbnails = useThumbnails(stops.map(stopKey));
+  const { isVisited } = useVisits();
 
   return (
     <View>
       {stops.map((stop, index) => {
         const leg = legDistanceMeters(stops, index);
         const kindColor = KIND_COLORS[stop.kdcd] ?? theme.colors.primary;
+        const visited = isVisited(stop);
         return (
           <View key={stopKey(stop)}>
             {leg !== null && (
@@ -36,7 +40,7 @@ const RoadStopList = ({ stops, onPressStop }: Props) => {
             <TouchableOpacity
               activeOpacity={0.8}
               accessibilityRole="button"
-              accessibilityLabel={`${index + 1}번째, ${stop.name}, ${stop.kind}`}
+              accessibilityLabel={`${index + 1}번째, ${stop.name}, ${stop.kind}${visited ? ', 방문함' : ''}`}
               onPress={() => onPressStop(stop)}
               style={styles.row}
             >
@@ -53,6 +57,11 @@ const RoadStopList = ({ stops, onPressStop }: Props) => {
                   {`  ${[stop.city, stop.district].filter(Boolean).join(' ')}`}
                 </Text>
               </View>
+              {visited && (
+                <View style={styles.visited}>
+                  <Text style={styles.visitedText}>방문</Text>
+                </View>
+              )}
               <Icon name="chevron-forward" size={18} color={theme.colors.grey3} />
             </TouchableOpacity>
           </View>
@@ -99,6 +108,22 @@ const styles = StyleSheet.create({
   meta: {
     fontSize: 13,
     marginTop: 3,
+  },
+  visited: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    borderWidth: 2,
+    borderColor: STAMP_COLOR,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 6,
+    transform: [{ rotate: '-10deg' }],
+  },
+  visitedText: {
+    color: STAMP_COLOR,
+    fontSize: 11,
+    fontWeight: '900',
   },
   leg: {
     flexDirection: 'row',

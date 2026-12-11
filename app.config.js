@@ -7,7 +7,7 @@ export default {
     slug: "heritage-road",
     description: "가까운 국보·보물·사적을 찾고 가고 싶은 곳을 저장할 수 있는 국가유산 여행 앱입니다.",
     sdkVersion: "51.0.0",
-    version: "1.2.0",
+    version: "1.3.0",
     orientation: "portrait",
     icon: "./assets/icon.png",
     splash: {
@@ -61,7 +61,7 @@ export default {
       }],
       // 앱을 쓰는 동안에만 위치를 사용한다. (백그라운드 위치 없음)
       ["expo-location", {
-        locationWhenInUsePermission: "현재 위치에서 가까운 국가유산을 거리순으로 보여주기 위해 위치를 사용합니다. 위치는 기기 안에서만 쓰이고 서버로 전송되지 않습니다.",
+        locationWhenInUsePermission: "현재 위치에서 가까운 국가유산을 거리순으로 보여주고, 방문한 곳에 도장을 찍을 때 가까이 있는지 확인하기 위해 위치를 사용합니다. 위치는 기기 안에서만 쓰이고 서버로 전송되지 않습니다.",
         isIosBackgroundLocationEnabled: false,
         isAndroidBackgroundLocationEnabled: false,
       }],

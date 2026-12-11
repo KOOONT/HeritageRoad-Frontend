@@ -11,12 +11,13 @@ import { setSelectedData } from '../../redux/slices/mapSlice';
 import Images from '../../components/details/Images';
 import SaveButton from '../../components/details/SaveButton';
 import TextSizeControl from '../../components/details/TextSizeControl';
+import VisitCard from '../../components/details/VisitCard';
 import { KIND_COLORS } from '../../components/common/HeritageRow';
 import { useTextScale } from '../../hooks/settings/useTextScale';
 import { openKakaoDirections } from '../../utils/directions';
+import { VISIT_KINDS } from '../../utils/visit';
 
 const APP_STORE_URL = 'https://apps.apple.com/app/id6785554395';
-const ROAD_KINDS = ['11', '12', '13']; // 국보, 보물, 사적
 const COLLAPSED_PARAGRAPHS = 2;
 
 /** "19850108" → "1985년 1월 8일" */
@@ -68,7 +69,8 @@ const Details = () => {
   const apiBaseUrl = process.env.EXPO_PUBLIC_API_BASE_URL;
 
   const { isPending, isError, isSuccess, data } = useQuery({
-    queryKey: ['details', id],
+    // 지정번호(id)는 종목마다 겹친다. (국보 1호 숭례문, 보물 1호 흥인지문)
+    queryKey: ['details', kdcd, id, ctcd],
     queryFn: async (): Promise<HeritageDetails> => {
       const response = await fetch(`${apiBaseUrl}/api/heritage-detail/${id}/${kdcd}/${ctcd}`);
       if (!response.ok) {
@@ -83,28 +85,30 @@ const Details = () => {
 
   useEffect(() => {
     navigation.setOptions({ title: name });
-  }, []);
+  }, [name]);
+
+  // 저장(♡)과 방문 도장에 남기는 정보
+  const summary = data && {
+    // 목록·주변 화면과 같은 키가 되도록 이동할 때 받은 코드를 우선 쓴다.
+    kdcd: kdcd || data.ccbaKdcd,
+    asno: id || data.ccbaAsno,
+    ctcd: ctcd || data.ccbaCtcd,
+    name: data.ccbaMnm1 || name,
+    kind: data.ccmaName,
+    city: data.ccbaCtcdNm,
+    district: data.ccsiName,
+    imageUrl: data.images?.[0]?.imageUrl ?? data.imageUrl ?? undefined,
+  };
 
   useEffect(() => {
-    if (!isSuccess) return;
+    if (!isSuccess || !summary) return;
     if (hasLocation) {
       dispatch(setSelectedData(data));
     }
-    const saveItem = {
-      // 목록·주변 화면과 같은 키가 되도록 이동할 때 받은 코드를 우선 쓴다.
-      kdcd: kdcd || data.ccbaKdcd,
-      asno: id || data.ccbaAsno,
-      ctcd: ctcd || data.ccbaCtcd,
-      name: data.ccbaMnm1 || name,
-      kind: data.ccmaName,
-      city: data.ccbaCtcdNm,
-      district: data.ccsiName,
-      imageUrl: data.images?.[0]?.imageUrl ?? data.imageUrl ?? undefined,
-    };
     navigation.setOptions({
-      headerRight: () => <SaveButton item={saveItem} circle={false} size={24} />,
+      headerRight: () => <SaveButton item={summary} circle={false} size={24} />,
     });
-  }, [isSuccess]);
+  }, [data]);
 
   if (isPending) {
     return (
@@ -117,13 +121,16 @@ const Details = () => {
     );
   }
 
-  if (isError || !data) {
+  if (isError || !data || !summary) {
     return (
       <View style={[styles.errorContainer, { backgroundColor: theme.colors.background }]}>
         <Text style={[styles.errorText, { color: theme.colors.black }]}>국가유산 상세 정보를 불러오지 못했습니다.</Text>
       </View>
     );
   }
+
+  // 좌표 목록에 있는 국보·보물·사적만 코스에 담거나 도장을 찍을 수 있다.
+  const isRoadPlace = hasLocation && VISIT_KINDS.includes(summary.kdcd);
 
   const detailImages = data.images?.length
     ? data.images
@@ -179,8 +186,8 @@ const Details = () => {
           },
         ]
       : []),
-    // 코스에는 좌표 목록에 있는 국보·보물·사적만 넣을 수 있다. (공유 링크도 그 목록으로 장소를 찾는다)
-    ...(hasLocation && ROAD_KINDS.includes(kdcd || data.ccbaKdcd)
+    // 공유 링크도 좌표 목록으로 장소를 찾는다.
+    ...(isRoadPlace
       ? [
           {
             icon: 'trail-sign-outline',
@@ -189,7 +196,7 @@ const Details = () => {
               router.push({
                 pathname: '/roads/add',
                 params: {
-                  key: `${kdcd || data.ccbaKdcd}-${id || data.ccbaAsno}-${ctcd || data.ccbaCtcd}`,
+                  key: `${summary.kdcd}-${summary.asno}-${summary.ctcd}`,
                   name: data.ccbaMnm1,
                 },
               }),
@@ -249,6 +256,13 @@ const Details = () => {
             ))}
           </View>
         </View>
+
+        {isRoadPlace && (
+          <VisitCard
+            item={summary}
+            location={{ latitude: Number(data.latitude), longitude: Number(data.longitude) }}
+          />
+        )}
 
         {/* 기본 정보 */}
         {infoRows.length > 0 && (
