@@ -1,9 +1,10 @@
 import React, { useLayoutEffect } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, FlatList, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useNavigation, useRouter } from 'expo-router';
 import { Button, useTheme } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 
+import CuratedRoadCards from '../../components/roads/CuratedRoadCards';
 import { useRoads } from '../../hooks/roads/useRoads';
 import { formatDistance } from '../../utils/geo';
 import { totalDistanceMeters } from '../../utils/road';
@@ -40,18 +41,31 @@ const Roads = () => {
     );
   }
 
+  const curated = (
+    <View style={styles.curated}>
+      <Text style={[styles.curatedTitle, { color: theme.colors.black }]}>추천 국보로드</Text>
+      <Text style={[styles.curatedText, { color: theme.colors.grey0 }]}>
+        마음에 드는 코스를 내 코스로 저장하고 고쳐 써 보세요.
+      </Text>
+      <CuratedRoadCards inset={12} />
+    </View>
+  );
+
   if (items.length === 0) {
     return (
-      <View style={[styles.center, { backgroundColor: theme.colors.grey5 }]}>
-        <Icon name="trail-sign-outline" size={44} color={theme.colors.grey3} />
-        <Text style={[styles.emptyTitle, { color: theme.colors.black }]}>아직 만든 코스가 없어요</Text>
-        <Text style={[styles.emptyText, { color: theme.colors.grey0 }]}>
-          {'가고 싶은 국보·보물·사적을 순서대로 묶어\n나만의 여행 코스를 만들고 친구에게 공유해 보세요.'}
-        </Text>
-        <Button containerStyle={styles.button} onPress={createRoad}>
-          첫 코스 만들기
-        </Button>
-      </View>
+      <ScrollView style={{ backgroundColor: theme.colors.grey5 }} contentContainerStyle={styles.emptyScroll}>
+        <View style={styles.empty}>
+          <Icon name="trail-sign-outline" size={44} color={theme.colors.grey3} />
+          <Text style={[styles.emptyTitle, { color: theme.colors.black }]}>아직 만든 코스가 없어요</Text>
+          <Text style={[styles.emptyText, { color: theme.colors.grey0 }]}>
+            {'가고 싶은 국보·보물·사적을 순서대로 묶어\n나만의 여행 코스를 만들고 친구에게 공유해 보세요.'}
+          </Text>
+          <Button containerStyle={styles.button} onPress={createRoad}>
+            첫 코스 만들기
+          </Button>
+        </View>
+        {curated}
+      </ScrollView>
     );
   }
 
@@ -61,6 +75,7 @@ const Roads = () => {
       contentContainerStyle={styles.list}
       data={items}
       keyExtractor={(item) => item.id}
+      ListFooterComponent={<View style={styles.footer}>{curated}</View>}
       renderItem={({ item }) => {
         const names = item.stops.map((stop) => stop.name);
         const preview = names.slice(0, 3).join(' → ') + (names.length > 3 ? ' …' : '');
@@ -102,6 +117,33 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 24,
+  },
+  emptyScroll: {
+    paddingBottom: 32,
+  },
+  empty: {
+    alignItems: 'center',
+    paddingHorizontal: 24,
+    paddingTop: 48,
+    paddingBottom: 12,
+  },
+  curated: {
+    marginTop: 20,
+  },
+  curatedTitle: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    marginHorizontal: 12,
+  },
+  curatedText: {
+    fontSize: 13,
+    marginTop: 3,
+    marginBottom: 12,
+    marginHorizontal: 12,
+  },
+  footer: {
+    marginHorizontal: -12,
+    paddingBottom: 20,
   },
   emptyTitle: {
     fontSize: 17,

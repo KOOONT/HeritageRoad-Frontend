@@ -7,6 +7,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import TodayRoad from '../components/home/TodayRoad';
 import TitleContainer from '../components/common/TitleContainer';
 import HeritageList from '../components/home/HeritageList';
+import CuratedRoadCards from '../components/roads/CuratedRoadCards';
 
 const Index = () => {
   const router = useRouter();
@@ -90,6 +91,9 @@ const Index = () => {
           </View>
           <Icon name="chevron-forward" size={20} color={theme.colors.grey3} />
         </TouchableOpacity>
+        <TitleContainer title='추천 국보로드' titleSize={18} />
+        <CuratedRoadCards />
+
         <TitleContainer 
           title='국보 여행 추천' 
           titleSize={18} 
