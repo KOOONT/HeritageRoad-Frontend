@@ -41,6 +41,9 @@ const Eras = () => {
   const items = data?.pages.flatMap((page) => page.heritageItems) ?? [];
   const total = data?.pages[0]?.totalCnt;
   const kindLabel = ERA_KINDS.find((item) => item.code === kind)?.label ?? '';
+  // 받침에 맞춰 '국보나 보물을', '보물이나 사적을'처럼 쓴다. (국보만 받침이 없다)
+  const [first, second] = ERA_KINDS.filter((item) => item.code !== kind).map((item) => item.label);
+  const otherKinds = `${first}${first === '국보' ? '나' : '이나'} ${second}${second === '국보' ? '를' : '을'}`;
   const periodLabel = era.periods.length > 1 ? era.periods.find((item) => item.code === period)?.label : era.name;
 
   const scrollTop = () => listRef.current?.scrollToOffset({ offset: 0, animated: false });
@@ -77,7 +80,7 @@ const Eras = () => {
       <View style={[styles.intro, { backgroundColor: theme.colors.grey5 }]}>
         <View style={[styles.introBand, { backgroundColor: era.color }]} />
         <Text style={[styles.eraName, { color: theme.colors.black }]}>{era.name}</Text>
-        <Text style={[styles.eraYears, { color: era.color }]}>{era.years}</Text>
+        <Text style={[styles.eraYears, { color: theme.colors.black }]}>{era.years}</Text>
         <Text lineBreakStrategyIOS="hangul-word" style={[styles.eraSummary, { color: theme.colors.grey0 }]}>
           {era.summary}
         </Text>
@@ -130,7 +133,7 @@ const Eras = () => {
     empty = (
       <View style={styles.state}>
         <Text style={[styles.stateText, { color: theme.colors.grey0 }]}>
-          {`이 시대의 ${kindLabel}${kindLabel === '국보' ? '는' : '은'} 아직 없어요.\n다른 종목을 골라 보세요.`}
+          {`${periodLabel} ${kindLabel}${kindLabel === '국보' ? '는' : '은'} 목록에 없어요.\n${otherKinds} 골라 보세요.`}
         </Text>
       </View>
     );
@@ -172,7 +175,7 @@ const styles = StyleSheet.create({
   },
   eraTabs: {
     paddingHorizontal: 16,
-    paddingTop: 12,
+    paddingTop: 16,
     paddingBottom: 6,
   },
   intro: {

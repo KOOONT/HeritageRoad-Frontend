@@ -37,7 +37,7 @@ export const ERAS: Era[] = [
     id: 'three-kingdoms',
     name: '삼국시대',
     short: '삼국',
-    years: '기원전 1세기 ~ 7세기',
+    years: '기원전 1세기 ~ 676',
     summary: '고구려·백제·신라와 가야가 함께 있던 때예요. 성과 왕릉, 절터가 많이 남았어요.',
     color: '#6A4C93',
     periods: [
