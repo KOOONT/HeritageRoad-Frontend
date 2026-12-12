@@ -166,6 +166,13 @@ const Layout = () => {
                 }}
               />
               <Stack.Screen
+                name="eras"
+                options={{
+                  ...headerOptions,
+                  title: '시대별 둘러보기',
+                }}
+              />
+              <Stack.Screen
                 name="curated/[id]"
                 options={{
                   ...headerOptions,

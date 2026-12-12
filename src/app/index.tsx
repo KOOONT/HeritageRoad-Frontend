@@ -9,6 +9,7 @@ import TitleContainer from '../components/common/TitleContainer';
 import HeritageList from '../components/home/HeritageList';
 import MenuCard from '../components/home/MenuCard';
 import CuratedRoadCards from '../components/roads/CuratedRoadCards';
+import EraCards from '../components/home/EraCards';
 import { useRoadGuide } from '../hooks/guide/useRoadGuide';
 import { useVisits } from '../hooks/visits/useVisits';
 
@@ -101,6 +102,8 @@ const Index = () => {
         />
         <TitleContainer title='추천 국보로드' titleSize={18} />
         <CuratedRoadCards />
+        <TitleContainer title='시대별 둘러보기' titleSize={18} />
+        <EraCards />
 
         <TitleContainer 
           title='국보 여행 추천' 
