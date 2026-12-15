@@ -142,6 +142,7 @@ const Today = () => {
             disabled={!loaded || permission === null}
             onValueChange={toggle}
             trackColor={{ true: theme.colors.primary }}
+            style={styles.switch}
           />
         </View>
 
@@ -261,6 +262,10 @@ const styles = StyleSheet.create({
   },
   switchBody: {
     flex: 1,
+    marginRight: 12,
+  },
+  // iOS 26부터 스위치가 RN이 잡아 둔 자리(51pt)보다 넓게 그려진다.
+  switch: {
     marginRight: 12,
   },
   switchTitle: {

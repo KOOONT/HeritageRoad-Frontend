@@ -71,6 +71,9 @@ const Info = () => {
             위치 권한을 허용하지 않아도 지역을 직접 골라 국가유산을 둘러볼 수 있습니다. 지도는 플랫폼의 기본 지도
             기능(iOS에서는 Apple Maps)을 사용합니다.
           </Text>
+          <Text style={[styles.body, { color: theme.colors.black }]}>
+            '오늘의 국보' 알림은 사용자가 켰을 때만 휴대폰 안에서 예약되며, 알림을 위해 서버로 보내는 정보는 없습니다.
+          </Text>
           <TouchableOpacity
             accessibilityRole="link"
             activeOpacity={0.7}
