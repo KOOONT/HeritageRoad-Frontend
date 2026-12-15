@@ -9,12 +9,15 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import { HeritageDetails } from '../../types';
 import { setSelectedData } from '../../redux/slices/mapSlice';
 import Images from '../../components/details/Images';
+import NarrationBar from '../../components/details/NarrationBar';
 import SaveButton from '../../components/details/SaveButton';
 import TextSizeControl from '../../components/details/TextSizeControl';
 import VisitCard from '../../components/details/VisitCard';
 import { KIND_COLORS } from '../../components/common/HeritageRow';
+import { useNarration } from '../../hooks/narration/useNarration';
 import { useTextScale } from '../../hooks/settings/useTextScale';
 import { openKakaoDirections } from '../../utils/directions';
+import { toParagraphs } from '../../utils/narration';
 import { VISIT_KINDS } from '../../utils/visit';
 
 const APP_STORE_URL = 'https://apps.apple.com/app/id6785554395';
@@ -28,27 +31,6 @@ const formatDate = (raw?: string) => {
   const day = Number(raw.substring(6, 8));
   if (!month || !day) return `${year}년`;
   return `${year}년 ${month}월 ${day}일`;
-};
-
-/** 소개 글이 한 덩어리로 와서 읽기 힘들기 때문에, 문장을 모아 문단으로 나눈다. */
-const toParagraphs = (content?: string) => {
-  if (!content) return [];
-  const sentences = content
-    .replace(/\s+/g, ' ')
-    .trim()
-    .replace(/다\. /g, '다.\n')
-    .split('\n');
-  const paragraphs: string[] = [];
-  let current = '';
-  sentences.forEach((sentence) => {
-    current = current ? `${current} ${sentence}` : sentence;
-    if (current.length >= 160) {
-      paragraphs.push(current);
-      current = '';
-    }
-  });
-  if (current) paragraphs.push(current);
-  return paragraphs;
 };
 
 const Details = () => {
@@ -82,6 +64,14 @@ const Details = () => {
 
   const hasLocation = Boolean(data) && Number(data?.latitude) !== 0 && Number(data?.longitude) !== 0;
   const paragraphs = useMemo(() => toParagraphs(data?.content), [data?.content]);
+  const sentences = useMemo(() => paragraphs.flat(), [paragraphs]);
+  const narration = useNarration(sentences);
+  const narrating = narration.status === 'playing' || narration.status === 'paused';
+
+  const startNarration = () => {
+    setExpanded(true); // 읽는 문장이 접힌 곳에 있으면 보이지 않는다.
+    narration.play();
+  };
 
   useEffect(() => {
     navigation.setOptions({ title: name });
@@ -155,6 +145,9 @@ const Details = () => {
 
   const visibleParagraphs = expanded ? paragraphs : paragraphs.slice(0, COLLAPSED_PARAGRAPHS);
   const canExpand = paragraphs.length > COLLAPSED_PARAGRAPHS;
+  // 문단마다 첫 문장이 전체에서 몇 번째인지
+  const sentenceOffset = (paragraphIndex: number) =>
+    paragraphs.slice(0, paragraphIndex).reduce((sum, paragraph) => sum + paragraph.length, 0);
 
   const openMap = () => {
     router.push({
@@ -225,11 +218,15 @@ const Details = () => {
               </View>
             )}
           </View>
-          <Text style={[styles.name, { color: theme.colors.black, fontSize: 25 * textScale, lineHeight: 33 * textScale }]}>
+          <Text
+            style={[styles.name, { color: theme.colors.black, fontSize: 25 * textScale, lineHeight: 33 * textScale }]}
+          >
             {data.ccbaMnm1}
           </Text>
           {Boolean(data.ccbaMnm2) && (
-            <Text style={[styles.subName, { color: theme.colors.grey0, fontSize: 14 * textScale }]}>{data.ccbaMnm2}</Text>
+            <Text style={[styles.subName, { color: theme.colors.grey0, fontSize: 14 * textScale }]}>
+              {data.ccbaMnm2}
+            </Text>
           )}
           {Boolean(region) && (
             <View style={styles.regionRow}>
@@ -258,10 +255,7 @@ const Details = () => {
         </View>
 
         {isRoadPlace && (
-          <VisitCard
-            item={summary}
-            location={{ latitude: Number(data.latitude), longitude: Number(data.longitude) }}
-          />
+          <VisitCard item={summary} location={{ latitude: Number(data.latitude), longitude: Number(data.longitude) }} />
         )}
 
         {/* 기본 정보 */}
@@ -277,11 +271,16 @@ const Details = () => {
                 ]}
               >
                 <Icon name={row.icon} size={18} color={theme.colors.grey0} style={styles.infoIcon} />
-                <Text style={[styles.infoLabel, { color: theme.colors.grey0, fontSize: 14 * textScale }]}>{row.label}</Text>
+                <Text style={[styles.infoLabel, { color: theme.colors.grey0, fontSize: 14 * textScale }]}>
+                  {row.label}
+                </Text>
                 <Text
                   selectable
                   lineBreakStrategyIOS="hangul-word"
-                  style={[styles.infoValue, { color: theme.colors.black, fontSize: 15 * textScale, lineHeight: 22 * textScale }]}
+                  style={[
+                    styles.infoValue,
+                    { color: theme.colors.black, fontSize: 15 * textScale, lineHeight: 22 * textScale },
+                  ]}
                 >
                   {row.value}
                 </Text>
@@ -297,6 +296,14 @@ const Details = () => {
               <Text style={[styles.sectionTitle, styles.sectionTitleInline, { color: theme.colors.black }]}>소개</Text>
               <TextSizeControl />
             </View>
+            <NarrationBar
+              status={narration.status}
+              rate={narration.rate}
+              onPlay={startNarration}
+              onPause={narration.pause}
+              onReset={narration.reset}
+              onChangeRate={narration.changeRate}
+            />
             {visibleParagraphs.map((paragraph, index) => (
               <Text
                 key={index}
@@ -307,7 +314,15 @@ const Details = () => {
                   { color: theme.colors.black, fontSize: bodySize, lineHeight: Math.round(bodySize * 1.7) },
                 ]}
               >
-                {paragraph}
+                {paragraph.map((sentence, sentenceIndex) => {
+                  const current = narrating && sentenceOffset(index) + sentenceIndex === narration.index;
+                  return (
+                    <React.Fragment key={sentenceIndex}>
+                      {sentenceIndex > 0 && ' '}
+                      <Text style={current && styles.currentSentence}>{sentence}</Text>
+                    </React.Fragment>
+                  );
+                })}
               </Text>
             ))}
             {canExpand && (
@@ -317,7 +332,9 @@ const Details = () => {
                 style={[styles.moreButton, { borderColor: theme.colors.grey4 }]}
                 onPress={() => setExpanded(!expanded)}
               >
-                <Text style={[styles.moreText, { color: theme.colors.primary }]}>{expanded ? '접기' : '소개 전체 보기'}</Text>
+                <Text style={[styles.moreText, { color: theme.colors.primary }]}>
+                  {expanded ? '접기' : '소개 전체 보기'}
+                </Text>
                 <Icon name={expanded ? 'chevron-up' : 'chevron-down'} size={16} color={theme.colors.primary} />
               </TouchableOpacity>
             )}
@@ -434,6 +451,9 @@ const styles = StyleSheet.create({
   },
   paragraph: {
     marginBottom: 14,
+  },
+  currentSentence: {
+    backgroundColor: 'rgba(2, 203, 221, 0.28)',
   },
   moreButton: {
     flexDirection: 'row',
