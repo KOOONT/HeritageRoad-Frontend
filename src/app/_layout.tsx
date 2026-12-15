@@ -8,6 +8,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { store } from '../redux/store';
 import { customTheme } from '../constants/ui';
+import DailyNotifications from '../components/today/DailyNotifications';
 
 export const unstable_settings = {
   initialRouteName: 'index',
@@ -124,6 +125,13 @@ const Layout = () => {
                 }}
               />
               <Stack.Screen
+                name="today"
+                options={{
+                  ...headerOptions,
+                  title: '오늘의 국보',
+                }}
+              />
+              <Stack.Screen
                 name="stamps"
                 options={{
                   ...headerOptions,
@@ -193,7 +201,8 @@ const Layout = () => {
                   headerShown: false,
                 }}
               />
-            </Stack> 
+            </Stack>
+            <DailyNotifications />
           </GestureHandlerRootView>
         </SafeAreaView>
       </ThemeProvider>
