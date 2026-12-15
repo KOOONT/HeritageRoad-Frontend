@@ -11,13 +11,17 @@ import MenuCard from '../components/home/MenuCard';
 import CuratedRoadCards from '../components/roads/CuratedRoadCards';
 import EraCards from '../components/home/EraCards';
 import { useRoadGuide } from '../hooks/guide/useRoadGuide';
+import { useToday } from '../hooks/today/useToday';
 import { useVisits } from '../hooks/visits/useVisits';
+import { treasureOfDay } from '../utils/todayHeritage';
 
 const Index = () => {
   const router = useRouter();
   const { theme } = useTheme();
   const { items: visits } = useVisits();
   const { active: guide } = useRoadGuide();
+  const { day, order } = useToday();
+  const todayTreasure = treasureOfDay(order, day);
   const nextStop = guide?.stops[guide.index];
 
   const openSearchPage = () => {
@@ -80,6 +84,13 @@ const Index = () => {
         )}
         <MenuCard
           first={!nextStop}
+          icon="sunny"
+          color="#0B609D"
+          title="오늘의 국보"
+          text={todayTreasure ? todayTreasure.name : '하루에 하나씩 국보를 만나 보세요'}
+          onPress={() => router.push('/today')}
+        />
+        <MenuCard
           icon="navigate"
           color={theme.colors.primary}
           title="내 주변 국가유산"

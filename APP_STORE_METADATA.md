@@ -24,6 +24,7 @@ Heritage Road는 한국의 국가유산을 더 쉽게 탐색하고 여행 동선
 - 코스 따라가기: 다음 장소까지 남은 거리를 보며 순서대로 둘러보기
 - 국보 도장첩: 다녀온 곳에서 방문 도장 찍기, 종류별·지역별 기록
 - 시대별 둘러보기: 선사시대부터 근대까지 시대별 국보·보물·사적 보기
+- 오늘의 국보: 하루에 하나씩 만나는 국보와 매일 알림
 - 지도 기반 위치 확인과 길찾기
 - 검색과 전체보기로 원하는 국가유산 탐색
 
@@ -56,6 +57,7 @@ If a reviewer needs to test the main flow:
 7. On the home screen, tap "내 주변 국가유산" (Heritage near me). The app asks for location permission here or in steps 8 and 9 (while using the app only). If permission is denied, a region can be selected instead.
 8. On the detail screen of a national treasure, treasure, or historic site, tap "도장 찍기" (Stamp) to record a visit. This works only within 200 m of the site (500 m for historic sites). Elsewhere, including during review in the United States, the app shows a message with the distance to the site; this is expected. To see a stamp, simulate the location 35.8347, 129.2190 and open "경주 첨성대" (Cheomseongdae). Stamps are collected in "국보 도장첩" (Stamp book) on the home screen.
 9. Open any course (for example, a card under "추천 국보로드" on the home screen) and tap "코스 따라가기" (Follow course). The screen shows the next site and the straight-line distance to it while the screen is open. From outside Korea the distance is very large; this is expected. Tap "도장 없이 다음으로" (Next without a stamp) to move through the course. Location is not used in the background.
+10. On the home screen, tap "오늘의 국보" (Treasure of the day), then turn on "매일 알림 받기" (Daily notification). The app asks for notification permission only here. Notifications are scheduled locally on the device, once a day at the time the user picks; the app does not use push notifications.
 
 This app covers Korean national heritage sites only, so all sites are located in South Korea. When the device is outside Korea (for example, during review in the United States), the nearby screen says so and shows a list of Korean regions. Tap a region such as "서울" (Seoul) or "경주" (Gyeongju) to see the heritage sites there in a list or on the map.
 

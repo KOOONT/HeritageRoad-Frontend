@@ -1,5 +1,17 @@
+const { withEntitlementsPlist } = require("expo/config-plugins");
+
 const easProjectId = process.env.EXPO_PROJECT_ID ?? "49fc3654-e353-4499-887a-244cb11e11ff";
 const updatesUrl = process.env.EXPO_UPDATES_URL ?? `https://u.expo.dev/${easProjectId}`;
+
+/**
+ * '오늘의 국보' 알림은 휴대폰 안에서만 예약하고 서버 푸시는 쓰지 않는다.
+ * expo-notifications가 자동으로 넣는 푸시 권한(aps-environment)을 빼서, 쓰지 않는 기능을 앱에 선언하지 않는다.
+ */
+const withoutPushEntitlement = (config) =>
+  withEntitlementsPlist(config, (modConfig) => {
+    delete modConfig.modResults["aps-environment"];
+    return modConfig;
+  });
 
 export default {
   expo: {
@@ -65,6 +77,7 @@ export default {
         isIosBackgroundLocationEnabled: false,
         isAndroidBackgroundLocationEnabled: false,
       }],
+      withoutPushEntitlement,
     ],
     platforms: [
       "ios",
