@@ -181,6 +181,13 @@ const Layout = () => {
                 }}
               />
               <Stack.Screen
+                name="stories/[id]"
+                options={{
+                  ...headerOptions,
+                  title: '숨은 이야기',
+                }}
+              />
+              <Stack.Screen
                 name="curated/[id]"
                 options={{
                   ...headerOptions,

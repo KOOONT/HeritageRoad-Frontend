@@ -13,6 +13,7 @@ import NarrationBar from '../../components/details/NarrationBar';
 import SaveButton from '../../components/details/SaveButton';
 import TextSizeControl from '../../components/details/TextSizeControl';
 import VisitCard from '../../components/details/VisitCard';
+import PlaceStories from '../../components/stories/PlaceStories';
 import { KIND_COLORS } from '../../components/common/HeritageRow';
 import { useNarration } from '../../hooks/narration/useNarration';
 import { useTextScale } from '../../hooks/settings/useTextScale';
@@ -258,6 +259,8 @@ const Details = () => {
           <VisitCard item={summary} location={{ latitude: Number(data.latitude), longitude: Number(data.longitude) }} />
         )}
 
+        <PlaceStories placeId={`${summary.kdcd}-${summary.asno}-${summary.ctcd}`} style={styles.stories} />
+
         {/* 기본 정보 */}
         {infoRows.length > 0 && (
           <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
@@ -360,6 +363,10 @@ const styles = StyleSheet.create({
     marginTop: 12,
     borderRadius: 14,
     padding: 18,
+  },
+  stories: {
+    marginHorizontal: 12,
+    marginTop: 12,
   },
   headerCard: {
     paddingBottom: 6,

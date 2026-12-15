@@ -17,6 +17,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import Chip from '../components/common/Chip';
 import HeritageRow, { KIND_COLORS, openHeritageDetail } from '../components/common/HeritageRow';
 import NetworkImage from '../components/common/NetworkImage';
+import PlaceStories from '../components/stories/PlaceStories';
 import { heritageKey, useThumbnails } from '../hooks/nearby/useThumbnails';
 import { DAILY_HOURS, useDailySettings } from '../hooks/today/useDailySettings';
 import { useToday } from '../hooks/today/useToday';
@@ -123,10 +124,12 @@ const Today = () => {
             <Text style={[styles.region, { color: theme.colors.black }]}>{region}</Text>
           </View>
           <View style={[styles.readButton, { backgroundColor: theme.colors.primary }]}>
-            <Text style={styles.readText}>이야기 읽기</Text>
+            <Text style={styles.readText}>자세히 보기</Text>
           </View>
         </View>
       </TouchableOpacity>
+
+      <PlaceStories placeId={heritageKey(today)} style={styles.stories} />
 
       <View style={[styles.card, styles.padded, { backgroundColor: theme.colors.background }]}>
         <View style={styles.switchRow}>
@@ -214,6 +217,10 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     borderRadius: 14,
     overflow: 'hidden',
+  },
+  stories: {
+    marginHorizontal: 16,
+    marginBottom: 12,
   },
   padded: {
     padding: 16,

@@ -10,6 +10,7 @@ import HeritageList from '../components/home/HeritageList';
 import MenuCard from '../components/home/MenuCard';
 import CuratedRoadCards from '../components/roads/CuratedRoadCards';
 import EraCards from '../components/home/EraCards';
+import StoryCards from '../components/stories/StoryCards';
 import { useRoadGuide } from '../hooks/guide/useRoadGuide';
 import { useToday } from '../hooks/today/useToday';
 import { useVisits } from '../hooks/visits/useVisits';
@@ -111,6 +112,8 @@ const Index = () => {
           text={visits.length > 0 ? `지금까지 ${visits.length}곳을 다녀왔어요` : '다녀온 곳에서 방문 도장을 모아 보세요'}
           onPress={() => router.push('/stamps')}
         />
+        <TitleContainer title='숨은 이야기' titleSize={18} />
+        <StoryCards />
         <TitleContainer title='추천 국보로드' titleSize={18} />
         <CuratedRoadCards />
         <TitleContainer title='시대별 둘러보기' titleSize={18} />

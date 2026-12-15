@@ -20,6 +20,7 @@ Heritage Road는 한국의 국가유산을 더 쉽게 탐색하고 여행 동선
 - 내 주변 국가유산: 거리순 목록과 지도, 반경·종류 필터
 - 가고 싶은 국가유산 저장
 - 나만의 국보로드: 코스 만들기, 지도에서 순서대로 보기, 링크로 공유
+- 숨은 이야기: 선덕여왕, 정조, 이순신 등 여러 국가유산에 얽힌 사람들의 이야기
 - 추천 국보로드: 경주, 서울 궁궐, 백제 왕도 등 미리 골라 둔 여행 코스
 - 코스 따라가기: 다음 장소까지 남은 거리를 보며 순서대로 둘러보기
 - 국보 도장첩: 다녀온 곳에서 방문 도장 찍기, 종류별·지역별 기록
@@ -60,6 +61,7 @@ If a reviewer needs to test the main flow:
 9. Open any course (for example, a card under "추천 국보로드" on the home screen) and tap "코스 따라가기" (Follow course). The screen shows the next site and the straight-line distance to it while the screen is open. From outside Korea the distance is very large; this is expected. Tap "도장 없이 다음으로" (Next without a stamp) to move through the course. Location is not used in the background.
 10. On the home screen, tap "오늘의 국보" (Treasure of the day), then turn on "매일 알림 받기" (Daily notification). The app asks for notification permission only here. Notifications are scheduled locally on the device, once a day at the time the user picks; the app does not use push notifications.
 11. On any detail screen, scroll to "소개" (About) and tap "해설 듣기" (Listen). The description is read aloud in Korean with the device's built-in voice. Playback stops when the user leaves the screen or the app.
+12. On the home screen, swipe the cards under "숨은 이야기" (Hidden stories) and tap one. Swipe or tap "다음" (Next) to read it scene by scene. The last page links to related stories and the sites in the story, and "내 코스로 담기" (Save as my course) saves those sites as a course on the device.
 
 This app covers Korean national heritage sites only, so all sites are located in South Korea. When the device is outside Korea (for example, during review in the United States), the nearby screen says so and shows a list of Korean regions. Tap a region such as "서울" (Seoul) or "경주" (Gyeongju) to see the heritage sites there in a list or on the map.
 
