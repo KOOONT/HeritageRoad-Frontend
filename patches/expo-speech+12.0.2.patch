@@ -1,0 +1,52 @@
+diff --git a/node_modules/expo-speech/ios/SpeechModule.swift b/node_modules/expo-speech/ios/SpeechModule.swift
+index e3086e3..227f7e2 100644
+--- a/node_modules/expo-speech/ios/SpeechModule.swift
++++ b/node_modules/expo-speech/ios/SpeechModule.swift
+@@ -49,6 +49,7 @@ public final class SpeechModule: Module, SpeechResultHadler {
+         utterance.rate = Float(rate) * AVSpeechUtteranceDefaultSpeechRate
+       }
+ 
++      activateAudioSession()
+       synthesizer.speak(utterance)
+     }
+ 
+@@ -84,6 +85,23 @@ public final class SpeechModule: Module, SpeechResultHadler {
+     }
+   }
+ 
++  // Narration is started by the user, so play it even when the ring switch is on silent,
++  // and lower other audio only while speaking.
++  private func activateAudioSession() {
++    let session = AVAudioSession.sharedInstance()
++    try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
++    try? session.setActive(true)
++  }
++
++  private func deactivateAudioSessionIfIdle() {
++    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
++      guard let self, !self.synthesizer.isSpeaking else {
++        return
++      }
++      try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
++    }
++  }
++
+   func didStart(utterance: AVSpeechUtterance) {
+     guard let utterance = utterance as? ExpoSpeechUtterance else {
+       return
+@@ -111,6 +129,7 @@ public final class SpeechModule: Module, SpeechResultHadler {
+     sendEvent(SPEAKING_STOPPED, [
+       "id": utterance.id
+     ])
++    deactivateAudioSessionIfIdle()
+   }
+ 
+   func didFinish(utterance: AVSpeechUtterance) {
+@@ -120,6 +139,7 @@ public final class SpeechModule: Module, SpeechResultHadler {
+     sendEvent(SPEAKING_DONE, [
+       "id": utterance.id
+     ])
++    deactivateAudioSessionIfIdle()
+   }
+ }
+ 
