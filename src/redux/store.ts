@@ -7,6 +7,7 @@ import roadsReducer from './slices/roadsSlice'
 import visitsReducer from './slices/visitsSlice'
 import guideReducer from './slices/guideSlice'
 import dailyReducer from './slices/dailySlice'
+import questsReducer from './slices/questsSlice'
 
 export const store = configureStore({
   reducer: {
@@ -18,6 +19,7 @@ export const store = configureStore({
     visits: visitsReducer,
     guide: guideReducer,
     daily: dailyReducer,
+    quests: questsReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

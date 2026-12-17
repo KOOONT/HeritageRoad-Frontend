@@ -170,3 +170,30 @@ export interface RoadsState {
   items: Road[];
   loaded: boolean;
 }
+/** 이야기 속으로: 장소를 찾아가며 하기 / 집에서 하기 */
+export type QuestMode = 'walk' | 'home';
+/** 이야기 속으로: 하는 중인 이야기. 휴대폰(AsyncStorage)에만 저장한다. */
+export interface QuestProgress {
+  mode: QuestMode;
+  chapter: number;
+  /** 장 안에서의 순서(0부터). -1이면 그 장소로 가는 중이다. */
+  step: number;
+  /** 미션에서 고른 답. 키는 questStepKey */
+  picks: Record<string, number>;
+}
+/** 이야기 속으로: 마친 이야기의 기념 도장. 휴대폰(AsyncStorage)에만 저장한다. */
+export interface QuestDone {
+  mode: QuestMode;
+  /** 도장에 새긴 이름 */
+  name: string;
+  /** 실제 주인공과 같은 선택을 한 수 */
+  matched: number;
+  completedAt: number;
+}
+export interface QuestRecords {
+  progress: Record<string, QuestProgress>;
+  done: Record<string, QuestDone>;
+}
+export interface QuestsState extends QuestRecords {
+  loaded: boolean;
+}

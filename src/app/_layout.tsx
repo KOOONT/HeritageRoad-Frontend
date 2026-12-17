@@ -188,6 +188,13 @@ const Layout = () => {
                 }}
               />
               <Stack.Screen
+                name="quests/[id]"
+                options={{
+                  ...headerOptions,
+                  title: '이야기 속으로',
+                }}
+              />
+              <Stack.Screen
                 name="curated/[id]"
                 options={{
                   ...headerOptions,

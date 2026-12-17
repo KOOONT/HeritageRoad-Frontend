@@ -4,7 +4,9 @@ import { useRouter } from 'expo-router';
 import { Button, useTheme } from '@rneui/themed';
 
 import StoryLinkRow from './StoryLinkRow';
+import QuestBanner from '../quests/QuestBanner';
 import HeritageRow, { openHeritageDetail } from '../common/HeritageRow';
+import { questOfStory } from '../../constants/quests';
 import { findStory, Story } from '../../constants/stories';
 import { useThumbnails } from '../../hooks/nearby/useThumbnails';
 import { useRoads } from '../../hooks/roads/useRoads';
@@ -26,6 +28,7 @@ const StoryEndPage = ({ story, places }: Props) => {
   const thumbnails = useThumbnails(story.places);
   const [savedId, setSavedId] = useState<string>();
   const saved = getRoad(savedId);
+  const quest = questOfStory(story.id);
 
   const onPressRoad = () => {
     const road = saved ?? saveRoad({ title: story.title, stops: places });
@@ -39,6 +42,13 @@ const StoryEndPage = ({ story, places }: Props) => {
       style={{ backgroundColor: theme.colors.grey5 }}
       contentContainerStyle={styles.content}
     >
+      {quest && (
+        <>
+          <Text style={[styles.heading, { color: theme.colors.black }]}>주인공이 되어 보세요</Text>
+          <QuestBanner quest={quest} style={styles.quest} />
+        </>
+      )}
+
       <Text style={[styles.heading, { color: theme.colors.black }]}>이어지는 이야기</Text>
       <View style={[styles.links, { backgroundColor: theme.colors.background }]}>
         {story.links.map((link) => {
@@ -102,6 +112,9 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     marginTop: 20,
     marginBottom: 10,
+  },
+  quest: {
+    marginHorizontal: 16,
   },
   links: {
     marginHorizontal: 16,
