@@ -73,11 +73,16 @@ const HeritageList = ({queryKey, url}: {queryKey: string, url: string}) => {
       <NetworkImage uri={item.imageUrl} style={styles.image} proxyWidth={360} />
       <Text 
         numberOfLines={1} ellipsizeMode="tail"
+        maxFontSizeMultiplier={CARD_TEXT_SCALE}
         style={[styles.ccbaMnm1, {color: theme.colors.black}]}
       >
         {item.ccbaMnm1}
       </Text>
-      <Text style={[styles.ccbaCtcdNm, {color: theme.colors.grey0}]}>
+      <Text
+        numberOfLines={1}
+        maxFontSizeMultiplier={CARD_TEXT_SCALE}
+        style={[styles.ccbaCtcdNm, {color: theme.colors.grey0}]}
+      >
         {`${item.ccbaCtcdNm} ${item.ccsiName}`}
       </Text>
     </TouchableOpacity>
@@ -102,6 +107,9 @@ const HeritageList = ({queryKey, url}: {queryKey: string, url: string}) => {
     )
   )
 }
+
+/** 카드 높이가 정해져 있어서, 글자는 이만큼까지만 키운다. */
+const CARD_TEXT_SCALE = 1.4;
 
 const styles = StyleSheet.create({
   listContainer: {

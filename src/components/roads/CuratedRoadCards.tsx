@@ -11,6 +11,8 @@ import { useThumbnailMap, withImageWidth } from '../../hooks/nearby/useThumbnail
 
 const CARD_WIDTH = 248;
 const CARD_GAP = 12;
+/** 카드 크기가 정해져 있어서, 글자는 이만큼까지만 키운다. */
+const CARD_TEXT_SCALE = 1.4;
 const COVER_IDS = CURATED_ROADS.map((road) => road.cover);
 
 /** 추천 국보로드 카드를 가로로 넘겨 본다. 홈과 나만의 국보로드 화면이 같이 쓴다. */
@@ -50,17 +52,18 @@ const CuratedRoadCards = ({ inset = 20 }: { inset?: number }) => {
               <LinearGradient colors={['transparent', 'rgba(0,0,0,0.55)']} style={styles.shade} />
               <View style={styles.region}>
                 <Icon name="location" size={11} color="#FFFFFF" />
-                <Text style={styles.regionText}>{road.region}</Text>
+                <Text numberOfLines={1} maxFontSizeMultiplier={CARD_TEXT_SCALE} style={styles.regionText}>{road.region}</Text>
               </View>
-              <Text style={styles.coverMeta}>{`${road.stops.length}곳 · ${road.travel}`}</Text>
+              <Text numberOfLines={1} maxFontSizeMultiplier={CARD_TEXT_SCALE} style={styles.coverMeta}>{`${road.stops.length}곳 · ${road.travel}`}</Text>
             </NetworkImage>
             <View style={styles.body}>
-              <Text numberOfLines={1} style={[styles.title, { color: theme.colors.black }]}>
+              <Text numberOfLines={1} maxFontSizeMultiplier={CARD_TEXT_SCALE} style={[styles.title, { color: theme.colors.black }]}>
                 {road.title}
               </Text>
               <Text
                 numberOfLines={2}
                 lineBreakStrategyIOS="hangul-word"
+                maxFontSizeMultiplier={CARD_TEXT_SCALE}
                 style={[styles.summary, { color: theme.colors.grey0 }]}
               >
                 {road.summary}

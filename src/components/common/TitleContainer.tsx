@@ -14,10 +14,16 @@ const TitleContainer = ({title, titleSize, sideButton, buttonPress}: TitleContai
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.title, {color: theme.colors.black, fontSize: titleSize}]}>{title}</Text>
+      <Text
+        accessibilityRole="header"
+        lineBreakStrategyIOS="hangul-word"
+        style={[styles.title, {color: theme.colors.black, fontSize: titleSize}]}>{title}
+      </Text>
       {sideButton && (
-        <TouchableOpacity 
+        <TouchableOpacity
+          accessibilityRole="button"
           onPress={buttonPress}
+          style={styles.sideButton}
           activeOpacity={0.7}
         >
           <Text style={[styles.clearText, { color: theme.colors.grey0 }]}>
@@ -40,7 +46,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20
   },
   title: {
+    flexShrink: 1,
     fontWeight: 'bold',
+  },
+  sideButton: {
+    marginLeft: 12,
   },
   clearText: {
     fontSize: 14,
