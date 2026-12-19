@@ -61,7 +61,7 @@ const QuestFinish = ({ quest, result, onRestart }: Props) => {
           onPress={() => onRestart(result.mode === 'home' ? 'walk' : 'home')}
           style={styles.again}
         >
-          <Text style={[styles.againText, { color: theme.colors.primary }]}>
+          <Text lineBreakStrategyIOS="hangul-word" style={[styles.againText, { color: theme.colors.primary }]}>
             {result.mode === 'home' ? `이번에는 ${quest.region}에서 걸어 보기` : '집에서 다시 해 보기'}
           </Text>
         </TouchableOpacity>
@@ -138,6 +138,7 @@ const styles = StyleSheet.create({
   },
   againText: {
     fontSize: 15,
+    textAlign: 'center',
     fontWeight: '700',
   },
   heading: {

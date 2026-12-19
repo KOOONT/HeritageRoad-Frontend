@@ -34,12 +34,16 @@ const QuestBanner = ({ quest, style }: { quest: Quest; style?: StyleProp<ViewSty
           style={StyleSheet.absoluteFill}
         />
         <View style={styles.body}>
-          <Text style={styles.meta}>{`${quest.region} · ${quest.chapters.length}곳`}</Text>
-          <Text lineBreakStrategyIOS="hangul-word" style={styles.title}>
+          <Text maxFontSizeMultiplier={CARD_TEXT_SCALE} style={styles.meta}>{`${quest.region} · ${quest.chapters.length}곳`}</Text>
+          <Text
+            lineBreakStrategyIOS="hangul-word"
+            maxFontSizeMultiplier={CARD_TEXT_SCALE}
+            style={styles.title}
+          >
             {`당신은 ${quest.role}입니다`}
           </Text>
           <View style={styles.action}>
-            <Text numberOfLines={1} style={styles.actionText}>
+            <Text numberOfLines={1} maxFontSizeMultiplier={CARD_TEXT_SCALE} style={styles.actionText}>
               {action}
             </Text>
             <Icon name="chevron-forward" size={16} color="#FFFFFF" />
@@ -49,6 +53,9 @@ const QuestBanner = ({ quest, style }: { quest: Quest; style?: StyleProp<ViewSty
     </TouchableOpacity>
   );
 };
+
+/** 카드 높이가 정해져 있어서, 글자는 이만큼까지만 키운다. */
+const CARD_TEXT_SCALE = 1.4;
 
 const styles = StyleSheet.create({
   card: {
