@@ -10,8 +10,11 @@ import HeritageList from '../components/home/HeritageList';
 import MenuCard from '../components/home/MenuCard';
 import CuratedRoadCards from '../components/roads/CuratedRoadCards';
 import EraCards from '../components/home/EraCards';
+import QuestBanner from '../components/quests/QuestBanner';
 import StoryCards from '../components/stories/StoryCards';
+import { QUESTS } from '../constants/quests';
 import { useRoadGuide } from '../hooks/guide/useRoadGuide';
+import { useQuests } from '../hooks/quests/useQuests';
 import { useToday } from '../hooks/today/useToday';
 import { useVisits } from '../hooks/visits/useVisits';
 import { treasureOfDay } from '../utils/todayHeritage';
@@ -24,6 +27,10 @@ const Index = () => {
   const { day, order } = useToday();
   const todayTreasure = treasureOfDay(order, day);
   const nextStop = guide?.stops[guide.index];
+  const { progress } = useQuests();
+  // 걸으며 하는 이야기만 위쪽에 보여준다. 밖에서 휴대폰을 꺼냈을 때 바로 이어갈 수 있게 하려는 것이다.
+  const walking = QUESTS.find((quest) => progress[quest.id]?.mode === 'walk');
+  const walkingChapter = walking?.chapters[progress[walking.id].chapter];
 
   const openSearchPage = () => {
     router.push('/search');
@@ -89,8 +96,22 @@ const Index = () => {
             onPress={() => router.push('/roads/guide')}
           />
         )}
+        {walking && (
+          <MenuCard
+            first={!nextStop}
+            icon="book"
+            color="#6A3FA0"
+            title={`이야기 이어서 하기 · ${walking.title}`}
+            text={
+              walkingChapter
+                ? `${progress[walking.id].chapter + 1}번째 장소, ${walkingChapter.stop.name}`
+                : '마지막 장면만 남았어요'
+            }
+            onPress={() => router.push({ pathname: '/quests/[id]', params: { id: walking.id } })}
+          />
+        )}
         <MenuCard
-          first={!nextStop}
+          first={!nextStop && !walking}
           icon="sunny"
           color="#0B609D"
           title="오늘의 국보"
@@ -118,6 +139,10 @@ const Index = () => {
           text={visits.length > 0 ? `지금까지 ${visits.length}곳을 다녀왔어요` : '다녀온 곳에서 방문 도장을 모아 보세요'}
           onPress={() => router.push('/stamps')}
         />
+        <TitleContainer title='이야기 속으로' titleSize={18} />
+        {QUESTS.map((quest) => (
+          <QuestBanner key={quest.id} quest={quest} style={styles.quest} />
+        ))}
         <TitleContainer title='숨은 이야기' titleSize={18} />
         <StoryCards />
         <TitleContainer title='추천 국보로드' titleSize={18} />
@@ -176,6 +201,9 @@ const styles = StyleSheet.create({
   actionsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  quest: {
+    marginHorizontal: 20,
   },
   iconButton: {
     width: 40,

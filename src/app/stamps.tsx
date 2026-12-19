@@ -6,10 +6,13 @@ import Icon from 'react-native-vector-icons/Ionicons';
 
 import { KIND_COLORS, openHeritageDetail } from '../components/common/HeritageRow';
 import NetworkImage from '../components/common/NetworkImage';
+import QuestStamp from '../components/quests/QuestStamp';
+import { QUESTS } from '../constants/quests';
 import { provinceOfCode } from '../constants/regions';
 import { STAMP_COLOR } from '../constants/ui';
 import { useHeritageLocations } from '../hooks/nearby/useHeritageLocations';
 import { heritageKey } from '../hooks/nearby/useThumbnails';
+import { useQuests } from '../hooks/quests/useQuests';
 import { useVisits } from '../hooks/visits/useVisits';
 import { Visit } from '../types';
 import { formatVisitDate } from '../utils/visit';
@@ -26,7 +29,9 @@ const Stamps = () => {
   const router = useRouter();
   const { theme } = useTheme();
   const { items, loaded } = useVisits();
+  const { done, loaded: questsLoaded } = useQuests();
   const { data: locations } = useHeritageLocations();
+  const finished = QUESTS.filter((quest) => done[quest.id]);
 
   // 전체 수는 도장을 찍을 수 있는 곳(좌표가 있는 국가유산)만 센다.
   const kinds = useMemo(
@@ -49,13 +54,13 @@ const Stamps = () => {
   }, [items]);
 
   let body: React.ReactNode;
-  if (!loaded) {
+  if (!loaded || !questsLoaded) {
     body = (
       <View style={styles.center}>
         <ActivityIndicator color={theme.colors.primary} />
       </View>
     );
-  } else if (items.length === 0) {
+  } else if (items.length === 0 && finished.length === 0) {
     body = (
       <View style={styles.center}>
         <View style={[styles.emptyStamp, { borderColor: theme.colors.grey3 }]}>
@@ -106,15 +111,40 @@ const Stamps = () => {
               </Text>
             </View>
           ))}
-          <View style={[styles.regions, { borderColor: theme.colors.grey4 }]}>
-            {regions.map(([name, count]) => (
-              <View key={name} style={[styles.region, { backgroundColor: theme.colors.grey5 }]}>
-                <Text style={[styles.regionText, { color: theme.colors.black }]}>{`${name} ${count}`}</Text>
-              </View>
-            ))}
-          </View>
+          {regions.length > 0 && (
+            <View style={[styles.regions, { borderColor: theme.colors.grey4 }]}>
+              {regions.map(([name, count]) => (
+                <View key={name} style={[styles.region, { backgroundColor: theme.colors.grey5 }]}>
+                  <Text style={[styles.regionText, { color: theme.colors.black }]}>{`${name} ${count}`}</Text>
+                </View>
+              ))}
+            </View>
+          )}
         </View>
-        <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>모은 도장</Text>
+        {finished.length > 0 && (
+          <>
+            <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>이야기 기념 도장</Text>
+            <View style={[styles.card, styles.quests, { backgroundColor: theme.colors.background }]}>
+              {finished.map((quest) => (
+                <TouchableOpacity
+                  key={quest.id}
+                  accessibilityRole="button"
+                  activeOpacity={0.8}
+                  onPress={() => router.push({ pathname: '/quests/[id]', params: { id: quest.id } })}
+                  style={styles.quest}
+                >
+                  <QuestStamp title={quest.title} name={done[quest.id].name} size={130} />
+                  <Text style={[styles.date, styles.questDate, { color: theme.colors.grey0 }]}>
+                    {formatVisitDate(done[quest.id].completedAt)}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </>
+        )}
+        {items.length > 0 && (
+          <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>모은 도장</Text>
+        )}
       </>
     );
 
@@ -256,6 +286,20 @@ const styles = StyleSheet.create({
     marginTop: 22,
     marginBottom: 8,
     marginLeft: 4,
+  },
+  quests: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    marginTop: 0,
+  },
+  quest: {
+    alignItems: 'center',
+    marginHorizontal: 10,
+    marginVertical: 8,
+  },
+  questDate: {
+    marginTop: 10,
   },
   cell: {
     width: `${100 / COLUMNS}%`,

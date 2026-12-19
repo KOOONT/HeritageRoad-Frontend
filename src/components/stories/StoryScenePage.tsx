@@ -4,15 +4,11 @@ import { useRouter } from 'expo-router';
 import { useTheme } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 
+import BasisLabel from './BasisLabel';
 import { openHeritageDetail } from '../common/HeritageRow';
 import NetworkImage from '../common/NetworkImage';
-import { StoryBasis, StoryScene } from '../../constants/stories';
+import { StoryScene } from '../../constants/stories';
 import { RoadStop } from '../../types';
-
-const BASIS: Record<StoryBasis, { label: string; icon: string; color: string; darkColor: string }> = {
-  record: { label: '기록에 남은 이야기', icon: 'document-text-outline', color: '#2E7D32', darkColor: '#66BB6A' },
-  legend: { label: '전해 오는 이야기', icon: 'chatbubble-ellipses-outline', color: '#B7791F', darkColor: '#E0A84A' },
-};
 
 type Props = {
   scene: StoryScene;
@@ -26,8 +22,6 @@ const StoryScenePage = ({ scene, place, textScale }: Props) => {
   const router = useRouter();
   const { theme } = useTheme();
   const { height } = useWindowDimensions();
-  const basis = BASIS[scene.basis];
-  const basisColor = theme.mode === 'dark' ? basis.darkColor : basis.color;
   const size = 18 * textScale;
 
   return (
@@ -72,10 +66,7 @@ const StoryScenePage = ({ scene, place, textScale }: Props) => {
             {paragraph}
           </Text>
         ))}
-        <View style={styles.basis}>
-          <Icon name={basis.icon} size={15} color={basisColor} />
-          <Text style={[styles.basisText, { color: basisColor }]}>{basis.label}</Text>
-        </View>
+        <BasisLabel basis={scene.basis} style={styles.basis} />
         {scene.look && (
           <View style={[styles.look, { backgroundColor: theme.colors.grey5 }]}>
             <Text style={[styles.lookTitle, { color: theme.colors.black }]}>눈여겨보세요</Text>
@@ -123,14 +114,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   basis: {
-    flexDirection: 'row',
-    alignItems: 'center',
     marginTop: 16,
-  },
-  basisText: {
-    fontSize: 13,
-    fontWeight: '600',
-    marginLeft: 5,
   },
   look: {
     borderRadius: 12,
