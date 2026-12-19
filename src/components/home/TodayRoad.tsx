@@ -71,8 +71,16 @@ const TodayRoad = () => {
       <View style={styles.imageContainer}>
         <NetworkImage uri={item.imageUrl} style={styles.image} proxyWidth={640}>
           <View style={styles.overlay}>
-            <Text style={styles.ccbaMnm1} numberOfLines={1} ellipsizeMode="tail">{item.ccbaMnm1}</Text>
-            <Text style={styles.ccbaCtcdNm}>
+            <Text
+              style={styles.ccbaMnm1}
+              numberOfLines={2}
+              ellipsizeMode="tail"
+              lineBreakStrategyIOS="hangul-word"
+              maxFontSizeMultiplier={1.6}
+            >
+              {item.ccbaMnm1}
+            </Text>
+            <Text style={styles.ccbaCtcdNm} numberOfLines={2} maxFontSizeMultiplier={1.6}>
               {[item.ccbaCtcdNm, item.ccsiName].filter(Boolean).join(' ')}
               {item.ccmaName ? `·${item.ccmaName}` : ''}
             </Text>
@@ -132,27 +140,24 @@ const styles = StyleSheet.create({
     width: 250,
     height: 320
   },
+  // 이름과 지역을 아래에서부터 차례로 쌓는다. 글자가 커져도 두 줄이 겹치지 않는다.
   overlay: {
     ...StyleSheet.absoluteFillObject, // 이미지 전체를 덮는 오버레이
-    backgroundColor: 'rgba(0, 0, 0, 0.4)'
+    backgroundColor: 'rgba(0, 0, 0, 0.4)',
+    justifyContent: 'flex-end',
+    paddingHorizontal: 10,
+    paddingBottom: 15,
   },
   ccbaMnm1: {
-    position: 'absolute',
-    bottom: 27,
-    padding: 10,
     color: 'white',
     fontSize: 20,
     fontWeight: 'bold',
-    flexWrap: 'wrap'
   },
   ccbaCtcdNm: {
-    position: 'absolute',
-    bottom: 5,
-    padding: 10,
     color: 'white',
     fontSize: 14,
     fontWeight: 'bold',
-    marginTop: 8,
+    marginTop: 4,
   },
 });
 

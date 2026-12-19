@@ -27,8 +27,8 @@ const MenuCard = ({ icon, color, title, text, onPress, first = false }: Props) =
         <Icon name={icon} size={20} color="#FFFFFF" />
       </View>
       <View style={styles.body}>
-        <Text style={[styles.title, { color: theme.colors.black }]}>{title}</Text>
-        <Text style={[styles.text, { color: theme.colors.grey0 }]}>{text}</Text>
+        <Text lineBreakStrategyIOS="hangul-word" style={[styles.title, { color: theme.colors.black }]}>{title}</Text>
+        <Text lineBreakStrategyIOS="hangul-word" style={[styles.text, { color: theme.colors.grey0 }]}>{text}</Text>
       </View>
       <Icon name="chevron-forward" size={20} color={theme.colors.grey3} />
     </TouchableOpacity>

@@ -6,6 +6,8 @@ import { useTheme } from '@rneui/themed';
 import { ERAS } from '../../constants/eras';
 
 const CARD_WIDTH = 112;
+/** 카드 폭이 정해져 있어서, 글자는 이만큼까지만 키운다. */
+const CARD_TEXT_SCALE = 1.4;
 
 /** 홈의 시대별 둘러보기: 선사시대부터 근대까지 시대 순으로 놓은 카드 */
 const EraCards = () => {
@@ -28,13 +30,14 @@ const EraCards = () => {
           ]}
         >
           <View style={[styles.band, { backgroundColor: era.color }]} />
-          <Text style={[styles.order, { color: theme.colors.grey0 }]}>{String(index + 1).padStart(2, '0')}</Text>
-          <Text numberOfLines={1} style={[styles.name, { color: theme.colors.black }]}>
+          <Text maxFontSizeMultiplier={CARD_TEXT_SCALE} style={[styles.order, { color: theme.colors.grey0 }]}>{String(index + 1).padStart(2, '0')}</Text>
+          <Text numberOfLines={1} maxFontSizeMultiplier={CARD_TEXT_SCALE} style={[styles.name, { color: theme.colors.black }]}>
             {era.short}
           </Text>
           <Text
             numberOfLines={2}
             lineBreakStrategyIOS="hangul-word"
+            maxFontSizeMultiplier={CARD_TEXT_SCALE}
             style={[styles.years, { color: theme.colors.grey0 }]}
           >
             {era.years}

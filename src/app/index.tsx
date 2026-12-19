@@ -41,7 +41,13 @@ const Index = () => {
     <View style={[styles.container, { backgroundColor: theme.colors.grey5 }]}>
       <ScrollView style={styles.scrollContainer}>
         <View style={styles.titleContainer}>
-          <Text style={[styles.title, {color: theme.colors.black, fontSize: 20}]}>오늘의 로드</Text>
+          <Text
+            accessibilityRole="header"
+            maxFontSizeMultiplier={1.6}
+            style={[styles.title, {color: theme.colors.black, fontSize: 20}]}
+          >
+            오늘의 로드
+          </Text>
           <View style={styles.actionsContainer}>
             <TouchableOpacity
               accessibilityRole="button"
@@ -151,13 +157,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingVertical: 20,
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start',
   },
   scrollContainer: {
     flex: 1,
-    minWidth: 160, 
-    minHeight: 210
   },
   titleContainer: {
     width: '100%',
@@ -168,6 +170,7 @@ const styles = StyleSheet.create({
     marginBottom: 15
   },
   title: {
+    flexShrink: 1,
     fontWeight: 'bold',
   },
   actionsContainer: {
