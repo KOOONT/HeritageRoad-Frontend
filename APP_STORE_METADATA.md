@@ -33,43 +33,45 @@ Heritage Road는 한국의 국가유산을 더 쉽게 탐색하고 여행 동선
 
 Heritage Road는 공공데이터를 기반으로 국가유산 정보를 제공합니다. 일부 이미지와 위치 정보는 제공 기관의 데이터 상태에 따라 표시 여부가 달라질 수 있습니다. 현재 위치는 기기 안에서 거리 계산에만 쓰이며 서버로 전송되지 않습니다.
 
+## What's New (1.3.0)
+• 이야기 속으로: 선덕여왕이 되어 경주를 걸으며 수수께끼를 풀고 기념 도장을 받아 보세요. 집에서도 할 수 있어요.
+• 국보 도장첩: 직접 찾아간 곳에서 방문 도장을 찍어 모아 보세요.
+• 코스 따라가기: 다음 장소까지 남은 거리를 보며 순서대로 둘러보세요.
+• 오늘의 국보: 하루에 하나씩, 원하는 시간에 알림으로 만나 보세요.
+• 해설 듣기: 국가유산 소개를 소리로 들어 보세요.
+• 큰 글자 설정에서 홈 화면이 겹치거나 잘리던 문제를 고쳤어요.
+
 ## Keywords
 국가유산,문화유산,국보,보물,사적,여행,관광,지도,내주변,heritage
 
 ## Support URL
-https://heritageload.store
+https://api.heritageload.store/support.html
 
 ## Marketing URL
-https://heritageload.store
+(비워 두기: https://heritageload.store 는 인증서가 맞지 않아 열리지 않음)
 
 ## Privacy Policy URL
 https://api.heritageload.store/privacy.html
 
 ## Review Notes
-Heritage Road is an informational travel app that helps users explore Korean national heritage sites and find the ones near them.
+Heritage Road is an informational travel app for exploring Korean national heritage sites. No login, no account, no paid content. It shows public heritage data and opens external map navigation only when the user taps the directions button.
 
-No login is required. The app does not include paid content or account creation. The app displays public heritage and tourism data from public data sources and opens external map navigation only when the user taps the directions button.
+All sites are in South Korea. Outside Korea (for example, during review in the United States), distances are very large and visit stamps cannot be collected; this is expected.
 
-If a reviewer needs to test the main flow:
-1. Open the app.
-2. Select a heritage item from the home screen.
-3. Open the detail screen.
-4. Tap the map button to view the location.
-5. Tap the heart button to save it, then open the saved list from the heart icon on the home screen.
-6. On the home screen, tap "나만의 국보로드" (My heritage road), then "첫 코스 만들기" (Create first course). Tap "장소 추가" (Add places) and pick saved sites or search by name, then tap "저장" (Save). The course is shown on a map in order. Tap "공유" (Share) to share it as a link. A shared link opens the same course in the app, or a simple web page if the app is not installed.
-7. On the home screen, tap "내 주변 국가유산" (Heritage near me). The app asks for location permission here or in steps 8, 9 and 13 (while using the app only). If permission is denied, a region can be selected instead.
-8. On the detail screen of a national treasure, treasure, or historic site, tap "도장 찍기" (Stamp) to record a visit. This works only within 200 m of the site (500 m for historic sites). Elsewhere, including during review in the United States, the app shows a message with the distance to the site; this is expected. To see a stamp, simulate the location 35.8347, 129.2190 and open "경주 첨성대" (Cheomseongdae). Stamps are collected in "국보 도장첩" (Stamp book) on the home screen.
-9. Open any course (for example, a card under "추천 국보로드" on the home screen) and tap "코스 따라가기" (Follow course). The screen shows the next site and the straight-line distance to it while the screen is open. From outside Korea the distance is very large; this is expected. Tap "도장 없이 다음으로" (Next without a stamp) to move through the course. Location is not used in the background.
-10. On the home screen, tap "오늘의 국보" (Treasure of the day), then turn on "매일 알림 받기" (Daily notification). The app asks for notification permission only here. Notifications are scheduled locally on the device, once a day at the time the user picks; the app does not use push notifications.
-11. On any detail screen, scroll to "소개" (About) and tap "해설 듣기" (Listen). The description is read aloud in Korean with the device's built-in voice. Playback stops when the user leaves the screen or the app.
-12. On the home screen, swipe the cards under "숨은 이야기" (Hidden stories) and tap one. Swipe or tap "다음" (Next) to read it scene by scene. The last page links to related stories and the sites in the story, and "내 코스로 담기" (Save as my course) saves those sites as a course on the device.
-13. On the home screen, tap the card under "이야기 속으로" (Into the story), then "집에서 하기" (Play at home). The user plays Queen Seondeok of Silla through four sites in Gyeongju, answers quizzes, makes choices, and receives a commemorative stamp at the end. No location is needed in this mode. "경주에서 걸으며 하기" (Walk in Gyeongju) opens each chapter when the user arrives within 200 m of the site. Elsewhere, tap "도착 확인 없이 이야기 열기" (Open without arrival check) to continue; this is expected during review.
+NEW IN 1.3.0
+1. Visit stamps: on a site's detail screen, tap "도장 찍기" (Stamp). It works only within 200 m of the site (500 m for historic sites); elsewhere a message shows the distance. To see a stamp, simulate location 35.8347, 129.2190 and open "경주 첨성대" (Cheomseongdae). Stamps are collected in "국보 도장첩" (Stamp book) on the home screen.
+2. Follow a course: open a card under "추천 국보로드" on the home screen and tap "코스 따라가기" (Follow course). It shows the straight-line distance to the next site while the screen is open. "도장 없이 다음으로" (Next without a stamp) moves on.
+3. Treasure of the day: on the home screen, tap "오늘의 국보", then turn on "매일 알림 받기" (Daily notification). Notification permission is asked only here. Notifications are scheduled locally on the device; no push notifications.
+4. Listen: on a detail screen, scroll to "소개" (About) and tap "해설 듣기" (Listen). The text is read aloud in Korean with the device's built-in voice and stops when the user leaves the screen or the app.
+5. Into the story: tap the card under "이야기 속으로" on the home screen, then "집에서 하기" (Play at home). The user plays Queen Seondeok of Silla through four sites in Gyeongju with quizzes and choices, and gets a commemorative stamp. No location is needed. "경주에서 걸으며 하기" (Walk in Gyeongju) opens each chapter within 200 m of the site; elsewhere tap "도착 확인 없이 이야기 열기" (Open without arrival check).
 
-This app covers Korean national heritage sites only, so all sites are located in South Korea. When the device is outside Korea (for example, during review in the United States), the nearby screen says so and shows a list of Korean regions. Tap a region such as "서울" (Seoul) or "경주" (Gyeongju) to see the heritage sites there in a list or on the map.
+OTHER FEATURES
+- "내 주변 국가유산" (Heritage near me): sites by distance. If location is denied or the device is outside Korea, pick a region such as "서울" (Seoul).
+- "나만의 국보로드" (My heritage road): tap "첫 코스 만들기" (Create first course), "장소 추가" (Add places), then "저장" (Save). "공유" (Share) sends a link that opens the course in the app or on a simple web page.
+- "숨은 이야기" (Hidden stories): short stories read scene by scene.
 
-Courses are stored only on the device. A shared link contains the course name and the list of heritage site IDs; nothing is stored on our server. The course name is the only free text, is limited to 40 characters, and is visible only to people who receive the link (there is no public feed, browsing, or search of other users' courses).
-
-Location is used only on the device to sort heritage sites by distance, to show the remaining distance while following a course or walking a story, and to check that the user is near a site when stamping a visit or opening a story chapter. It is never sent to our server or stored. Visit stamps (site name and date), story progress, and commemorative stamps are stored only on the device.
+PRIVACY
+Location is requested only while using the app, for nearby sites, following a course, walking a story, and stamping a visit. It is used on the device only, never stored or sent to our server, and never used in the background. Courses, stamps, and story progress are stored only on the device. A shared link contains only the course name (up to 40 characters) and site IDs, visible only to people who receive it. There is no public feed or search of user content.
 
 ## Category Recommendation
 Primary Category: Travel
