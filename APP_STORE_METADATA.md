@@ -21,6 +21,7 @@ Heritage Road는 한국의 국가유산을 더 쉽게 탐색하고 여행 동선
 - 가고 싶은 국가유산 저장
 - 나만의 국보로드: 코스 만들기, 지도에서 순서대로 보기, 링크로 공유
 - 이야기 속으로: 선덕여왕이 되어 경주 4곳을 걸으며 수수께끼를 풀고 기념 도장 받기 (집에서도 가능)
+- 이번 주 미션: 매주 바뀌는 미션 3개, 2개만 마쳐도 주간 도장 받기
 - 숨은 이야기: 선덕여왕, 정조, 이순신 등 여러 국가유산에 얽힌 사람들의 이야기
 - 추천 국보로드: 경주, 서울 궁궐, 백제 왕도 등 미리 골라 둔 여행 코스
 - 코스 따라가기: 다음 장소까지 남은 거리를 보며 순서대로 둘러보기
@@ -35,6 +36,7 @@ Heritage Road는 공공데이터를 기반으로 국가유산 정보를 제공�
 
 ## What's New (1.3.0)
 • 이야기 속으로: 선덕여왕이 되어 경주를 걸으며 수수께끼를 풀고 기념 도장을 받아 보세요. 집에서도 할 수 있어요.
+• 이번 주 미션: 매주 월요일에 새 미션 3개가 열려요. 2개만 마쳐도 주간 도장을 받아요.
 • 국보 도장첩: 직접 찾아간 곳에서 방문 도장을 찍어 모아 보세요.
 • 코스 따라가기: 다음 장소까지 남은 거리를 보며 순서대로 둘러보세요.
 • 오늘의 국보: 하루에 하나씩, 원하는 시간에 알림으로 만나 보세요.
@@ -64,6 +66,7 @@ NEW IN 1.3.0
 3. Treasure of the day: on the home screen, tap "오늘의 국보", then turn on "매일 알림 받기" (Daily notification). Notification permission is asked only here. Notifications are scheduled locally on the device; no push notifications.
 4. Listen: on a detail screen, scroll to "소개" (About) and tap "해설 듣기" (Listen). The text is read aloud in Korean with the device's built-in voice and stops when the user leaves the screen or the app.
 5. Into the story: tap the card under "이야기 속으로" on the home screen, then "집에서 하기" (Play at home). The user plays Queen Seondeok of Silla through four sites in Gyeongju with quizzes and choices, and gets a commemorative stamp. No location is needed. "경주에서 걸으며 하기" (Walk in Gyeongju) opens each chapter within 200 m of the site; elsewhere tap "도착 확인 없이 이야기 열기" (Open without arrival check).
+6. Weekly missions: tap "이번 주 미션" on the home screen. Three missions change every Monday: open three sites of the week's theme, save three sites in the week's region with the heart button, and collect one visit stamp. Finishing any two gives a weekly stamp, so it can be completed without visiting a site.
 
 OTHER FEATURES
 - "내 주변 국가유산" (Heritage near me): sites by distance. If location is denied or the device is outside Korea, pick a region such as "서울" (Seoul).
@@ -71,7 +74,7 @@ OTHER FEATURES
 - "숨은 이야기" (Hidden stories): short stories read scene by scene.
 
 PRIVACY
-Location is requested only while using the app, for nearby sites, following a course, walking a story, and stamping a visit. It is used on the device only, never stored or sent to our server, and never used in the background. Courses, stamps, and story progress are stored only on the device. A shared link contains only the course name (up to 40 characters) and site IDs, visible only to people who receive it. There is no public feed or search of user content.
+Location is requested only while using the app, for nearby sites, following a course, walking a story, and stamping a visit. It is used on the device only, never stored or sent to our server, and never used in the background. Courses, stamps, story progress, and mission progress are stored only on the device. A shared link contains only the course name (up to 40 characters) and site IDs, visible only to people who receive it. There is no public feed or search of user content.
 
 ## Category Recommendation
 Primary Category: Travel

@@ -13,6 +13,7 @@ import NarrationBar from '../../components/details/NarrationBar';
 import SaveButton from '../../components/details/SaveButton';
 import TextSizeControl from '../../components/details/TextSizeControl';
 import VisitCard from '../../components/details/VisitCard';
+import MissionNote from '../../components/missions/MissionNote';
 import PlaceStories from '../../components/stories/PlaceStories';
 import { KIND_COLORS } from '../../components/common/HeritageRow';
 import { useNarration } from '../../hooks/narration/useNarration';
@@ -258,6 +259,8 @@ const Details = () => {
         {isRoadPlace && (
           <VisitCard item={summary} location={{ latitude: Number(data.latitude), longitude: Number(data.longitude) }} />
         )}
+
+        {isRoadPlace && <MissionNote item={summary} />}
 
         <PlaceStories placeId={`${summary.kdcd}-${summary.asno}-${summary.ctcd}`} style={styles.stories} />
 

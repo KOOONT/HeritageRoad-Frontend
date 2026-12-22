@@ -9,12 +9,15 @@ import NetworkImage from '../components/common/NetworkImage';
 import QuestStamp from '../components/quests/QuestStamp';
 import { QUESTS } from '../constants/quests';
 import { provinceOfCode } from '../constants/regions';
+import { MISSION_IDS, STAMP_MISSIONS } from '../constants/missions';
 import { STAMP_COLOR } from '../constants/ui';
 import { useHeritageLocations } from '../hooks/nearby/useHeritageLocations';
 import { heritageKey } from '../hooks/nearby/useThumbnails';
+import { useMissionRecords } from '../hooks/missions/useMissionRecords';
 import { useQuests } from '../hooks/quests/useQuests';
 import { useVisits } from '../hooks/visits/useVisits';
 import { Visit } from '../types';
+import { formatWeek, yearOfWeek } from '../utils/missions';
 import { formatVisitDate } from '../utils/visit';
 
 const KINDS = [
@@ -30,8 +33,12 @@ const Stamps = () => {
   const { theme } = useTheme();
   const { items, loaded } = useVisits();
   const { done, loaded: questsLoaded } = useQuests();
+  const { weeks, loaded: missionsLoaded } = useMissionRecords();
   const { data: locations } = useHeritageLocations();
   const finished = QUESTS.filter((quest) => done[quest.id]);
+  const missionWeeks = Object.entries(weeks)
+    .filter(([, record]) => record.done.length >= STAMP_MISSIONS)
+    .sort(([a], [b]) => Number(b) - Number(a));
 
   // 전체 수는 도장을 찍을 수 있는 곳(좌표가 있는 국가유산)만 센다.
   const kinds = useMemo(
@@ -54,13 +61,13 @@ const Stamps = () => {
   }, [items]);
 
   let body: React.ReactNode;
-  if (!loaded || !questsLoaded) {
+  if (!loaded || !questsLoaded || !missionsLoaded) {
     body = (
       <View style={styles.center}>
         <ActivityIndicator color={theme.colors.primary} />
       </View>
     );
-  } else if (items.length === 0 && finished.length === 0) {
+  } else if (items.length === 0 && finished.length === 0 && missionWeeks.length === 0) {
     body = (
       <View style={styles.center}>
         <View style={[styles.emptyStamp, { borderColor: theme.colors.grey3 }]}>
@@ -138,6 +145,21 @@ const Stamps = () => {
                     {formatVisitDate(done[quest.id].completedAt)}
                   </Text>
                 </TouchableOpacity>
+              ))}
+            </View>
+          </>
+        )}
+        {missionWeeks.length > 0 && (
+          <>
+            <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>주간 미션 도장</Text>
+            <View style={[styles.card, styles.quests, { backgroundColor: theme.colors.background }]}>
+              {missionWeeks.map(([week, record]) => (
+                <View key={week} style={styles.quest}>
+                  <QuestStamp title={formatWeek(Number(week))} name={record.name} size={130} />
+                  <Text style={[styles.date, styles.questDate, { color: theme.colors.grey0 }]}>
+                    {`${yearOfWeek(Number(week))}년 · ${record.done.length >= MISSION_IDS.length ? '모두 완료' : `${record.done.length}개 완료`}`}
+                  </Text>
+                </View>
               ))}
             </View>
           </>

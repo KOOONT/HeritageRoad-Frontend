@@ -197,3 +197,17 @@ export interface QuestRecords {
 export interface QuestsState extends QuestRecords {
   loaded: boolean;
 }
+/** 이번 주 미션: 한 주의 기록. 휴대폰(AsyncStorage)에만 저장한다. */
+export interface MissionWeek {
+  /** 이번 주 주제로 살펴본 곳(heritageKey). 주가 지나면 지운다. */
+  viewed: string[];
+  /** 마친 미션. 한 번 마치면 저장을 취소하거나 도장을 지워도 그대로 둔다. */
+  done: string[];
+  /** 주간 도장에 새기는 이름 */
+  name: string;
+}
+export interface MissionsState {
+  /** 키는 주 번호(weekOfDay) */
+  weeks: Record<string, MissionWeek>;
+  loaded: boolean;
+}
