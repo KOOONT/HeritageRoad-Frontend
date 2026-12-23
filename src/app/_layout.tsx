@@ -9,6 +9,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { store } from '../redux/store';
 import { customTheme } from '../constants/ui';
 import DailyNotifications from '../components/today/DailyNotifications';
+import MissionTracker from '../components/missions/MissionTracker';
 
 export const unstable_settings = {
   initialRouteName: 'index',
@@ -132,6 +133,13 @@ const Layout = () => {
                 }}
               />
               <Stack.Screen
+                name="missions"
+                options={{
+                  ...headerOptions,
+                  title: '이번 주 미션',
+                }}
+              />
+              <Stack.Screen
                 name="stamps"
                 options={{
                   ...headerOptions,
@@ -217,6 +225,7 @@ const Layout = () => {
               />
             </Stack>
             <DailyNotifications />
+            <MissionTracker />
           </GestureHandlerRootView>
         </SafeAreaView>
       </ThemeProvider>

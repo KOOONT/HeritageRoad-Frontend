@@ -14,6 +14,7 @@ import QuestBanner from '../components/quests/QuestBanner';
 import StoryCards from '../components/stories/StoryCards';
 import { QUESTS } from '../constants/quests';
 import { useRoadGuide } from '../hooks/guide/useRoadGuide';
+import { useMissions } from '../hooks/missions/useMissions';
 import { useQuests } from '../hooks/quests/useQuests';
 import { useToday } from '../hooks/today/useToday';
 import { useVisits } from '../hooks/visits/useVisits';
@@ -28,6 +29,7 @@ const Index = () => {
   const todayTreasure = treasureOfDay(order, day);
   const nextStop = guide?.stops[guide.index];
   const { progress } = useQuests();
+  const { theme: missionTheme, missions, doneCount } = useMissions();
   // 걸으며 하는 이야기만 위쪽에 보여준다. 밖에서 휴대폰을 꺼냈을 때 바로 이어갈 수 있게 하려는 것이다.
   const walking = QUESTS.find((quest) => progress[quest.id]?.mode === 'walk');
   const walkingChapter = walking?.chapters[progress[walking.id].chapter];
@@ -117,6 +119,19 @@ const Index = () => {
           title="오늘의 국보"
           text={todayTreasure ? todayTreasure.name : '하루에 하나씩 국보를 만나 보세요'}
           onPress={() => router.push('/today')}
+        />
+        <MenuCard
+          icon="flag"
+          color="#5C6BC0"
+          title="이번 주 미션"
+          text={
+            doneCount === missions.length
+              ? '이번 주 미션을 모두 마쳤어요'
+              : doneCount > 0
+                ? `${missions.length}개 중 ${doneCount}개를 마쳤어요`
+                : missionTheme.title
+          }
+          onPress={() => router.push('/missions')}
         />
         <MenuCard
           icon="navigate"

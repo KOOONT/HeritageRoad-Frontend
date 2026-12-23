@@ -22,7 +22,7 @@ export const formatDay = (dayNumber: number) => {
 };
 
 // FNV-1a. 지역·번호 순서대로 나오지 않게 국보를 섞는 데 쓴다.
-const hash = (value: string) => {
+export const hash = (value: string) => {
   let result = 0x811c9dc5;
   for (let i = 0; i < value.length; i += 1) {
     result ^= value.charCodeAt(i);
