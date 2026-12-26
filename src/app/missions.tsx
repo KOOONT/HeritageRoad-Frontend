@@ -16,6 +16,7 @@ import { useSaved } from '../hooks/saved/useSaved';
 import { useVisits } from '../hooks/visits/useVisits';
 import { HeritageLocation } from '../types';
 import { firstDayOfWeek, formatWeek, isInWeek, shuffleForWeek } from '../utils/missions';
+import { isVisitPlace } from '../utils/visit';
 
 const PAGE = 5;
 
@@ -86,7 +87,7 @@ const Missions = () => {
   const provincePlaces = useMemo(() => {
     const before = new Set(saved.filter((item) => !isInWeek(item.savedAt, week)).map(heritageKey));
     return shuffleForWeek(
-      (data?.items ?? []).filter((item) => isInProvince(item) && !before.has(heritageKey(item))),
+      (data?.items ?? []).filter((item) => isInProvince(item) && isVisitPlace(item) && !before.has(heritageKey(item))),
       week,
     );
   }, [data, saved, isInProvince, week]);
@@ -194,7 +195,7 @@ const Missions = () => {
       <MissionCard
         {...stamp}
         title="밖에서 방문 도장 찍기"
-        text="어디든 좋아요. 국보·보물·사적 가까이에서 상세 화면의 ‘도장 찍기’를 눌러 보세요."
+        text="어디든 좋아요. 국가유산 가까이에서 상세 화면의 ‘도장 찍기’를 눌러 보세요."
       >
         <TouchableOpacity
           accessibilityRole="button"

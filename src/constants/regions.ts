@@ -15,12 +15,16 @@ export const NEARBY_REGIONS = [
 
 export const NEARBY_RADII_KM = [1, 5, 10, 30];
 
-export const NEARBY_KINDS = [
-  { code: 'all', label: '전체' },
+/** 좌표 목록에 있는 종목 (국가유산청 종목 코드) */
+export const HERITAGE_KINDS = [
   { code: '11', label: '국보' },
   { code: '12', label: '보물' },
   { code: '13', label: '사적' },
+  { code: '15', label: '명승' },
+  { code: '16', label: '천연기념물' },
 ];
+
+export const NEARBY_KINDS = [{ code: 'all', label: '전체' }, ...HERITAGE_KINDS];
 
 /**
  * 시도. code는 국가유산청 검색에 쓰는 대표 코드이고, codes는 좌표 목록(ctcd)에 섞여 나오는 옛·새 코드다.

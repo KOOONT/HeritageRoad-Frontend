@@ -24,7 +24,7 @@ const GRID_ROWS = 6; // 화면을 이만큼 칸으로 나눠, 한 칸에 핀 하
 const GRID_COLS = 4;
 const PIN_SIZE = 48;
 const PIN_IMAGE_WIDTH = 160;
-const KIND_ORDER: Record<string, number> = { '11': 0, '12': 1, '13': 2 };
+const KIND_ORDER: Record<string, number> = { '11': 0, '12': 1, '13': 2, '15': 3, '16': 4 };
 
 export const KOREA: Region = { latitude: 36.3, longitude: 127.8, latitudeDelta: 5.6, longitudeDelta: 5.0 };
 
@@ -55,7 +55,7 @@ export const regionForPoints = (points: { lat: number; lng: number }[], minDelta
 export const byKind = (a: HeritageLocation, b: HeritageLocation) =>
   (KIND_ORDER[a.kdcd] ?? 9) - (KIND_ORDER[b.kdcd] ?? 9);
 
-/** 같은 자리끼리 묶는다. 대표 사진은 국보 → 보물 → 사적 순으로 고른다. */
+/** 같은 자리끼리 묶는다. 대표 사진은 국보 → 보물 → 사적 → 명승 → 천연기념물 순으로 고른다. */
 export const useSpots = <T extends HeritageLocation>(items: T[]) =>
   useMemo(() => {
     const map = new Map<string, Spot<T>>();
@@ -102,7 +102,7 @@ export const useClusters = <T extends HeritageLocation>(spots: Spot<T>[], region
         lng: cellSpots.reduce((sum, spot) => sum + spot.lng * spot.items.length, 0) / total,
         spots: cellSpots,
         count: total,
-        // 대표 사진: 가장 많이 모인 자리에서, 국보 → 보물 → 사적 순
+        // 대표 사진: 가장 많이 모인 자리에서, 국보부터 종목 순
         lead: [...cellSpots].sort((a, b) => b.items.length - a.items.length || byKind(a.items[0], b.items[0]))[0]
           .items[0],
       });

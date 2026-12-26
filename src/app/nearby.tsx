@@ -17,6 +17,7 @@ import SaveButton from '../components/details/SaveButton';
 import Chip from '../components/common/Chip';
 
 const PAGE_SIZE = 30;
+const FILTER_PADDING = 16;
 
 const Nearby = () => {
   const router = useRouter();
@@ -137,7 +138,7 @@ const Nearby = () => {
                   ? '위치 권한이 꺼져 있어요. 설정에서 위치 접근을 허용하거나, 아래에서 지역을 골라 주세요.'
                   : location.status === 'unavailable'
                     ? '현재 위치를 가져오지 못했어요. 위치 서비스가 켜져 있는지 확인하거나, 아래에서 지역을 골라 주세요.'
-                    : '가까운 국보·보물·사적을\n거리순으로 보여드려요.'}
+                    : '국보부터 천연기념물까지\n가까운 순으로 보여드려요.'}
               </Text>
               <Text style={[styles.privacyText, { color: theme.colors.grey0 }]}>
                 {'위치는 휴대폰 안에서 거리 계산에만 쓰고\n서버로 보내지 않아요.'}
@@ -238,7 +239,12 @@ const Nearby = () => {
               );
             })}
           </View>
-          <View style={styles.kindRow}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.kindScroll}
+            contentContainerStyle={styles.kindRow}
+          >
             {NEARBY_KINDS.map((item) => (
               <Chip
                 key={item.code}
@@ -248,7 +254,7 @@ const Nearby = () => {
                 onPress={() => changeKind(item.code)}
               />
             ))}
-          </View>
+          </ScrollView>
         </>
       )}
     </View>
@@ -427,7 +433,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   filters: {
-    paddingHorizontal: 16,
+    paddingHorizontal: FILTER_PADDING,
     paddingTop: 12,
     paddingBottom: 6,
     borderBottomWidth: StyleSheet.hairlineWidth,
@@ -481,10 +487,13 @@ const styles = StyleSheet.create({
   segmentTextOn: {
     fontWeight: 'bold',
   },
-  kindRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+  // 화면 가장자리까지 넘어가게 좌우 여백을 안쪽에 둔다.
+  kindScroll: {
+    marginHorizontal: -FILTER_PADDING,
     marginTop: 10,
+  },
+  kindRow: {
+    paddingHorizontal: FILTER_PADDING,
   },
   chipWrap: {
     flexDirection: 'row',

@@ -1,12 +1,23 @@
 import * as Location from 'expo-location';
 
+import { HERITAGE_KINDS } from '../constants/regions';
 import { distanceMeters, LatLng } from './geo';
 
-/** 도장을 찍을 수 있는 종목: 국보, 보물, 사적 */
-export const VISIT_KINDS = ['11', '12', '13'];
+const NATURAL_MONUMENT = '16';
+const VISIT_KINDS = HERITAGE_KINDS.map((kind) => kind.code);
+/** 천연기념물 중 동물이나 동물이 사는 곳. 사람이 찾아가면 방해가 되고, 막혀 있는 곳도 많다. */
+const WILDLIFE = /번식지|서식지|산양$|어름치$|오계$|제주마$|삽살개$/;
 
-/** 궁궐·산성 같은 사적은 넓은데 좌표는 한 점뿐이라서 더 멀리서도 인정한다. */
-export const visitRadiusMeters = (kdcd: string) => (kdcd === '13' ? 500 : 200);
+export const isWildlife = (item: { kdcd: string; name: string }) =>
+  item.kdcd === NATURAL_MONUMENT && WILDLIFE.test(item.name);
+
+/** 도장을 찍거나 코스에 담을 수 있는 곳 */
+export const isVisitPlace = (item: { kdcd: string; name: string }) =>
+  VISIT_KINDS.includes(item.kdcd) && !isWildlife(item);
+
+/** 궁궐·산성·계곡·숲은 넓은데 좌표는 한 점뿐이라서 더 멀리서도 인정한다. */
+const WIDE_RADIUS_M: Record<string, number> = { '13': 500, '15': 1000, '16': 500 };
+export const visitRadiusMeters = (kdcd: string) => WIDE_RADIUS_M[kdcd] ?? 200;
 
 const MAX_ACCURACY_ALLOWANCE_M = 100;
 const LOCATE_TIMEOUT_MS = 15000;

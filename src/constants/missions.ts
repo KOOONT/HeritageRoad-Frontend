@@ -14,6 +14,13 @@ export type MissionTheme = {
   exclude?: RegExp;
 };
 
+/**
+ * 2027년 1월 11일 주. 자연유산 주제 여섯 개는 이때부터 차례로 나오고, 그 뒤로 모든 주제가 돌아간다.
+ * 업데이트한 주에 하고 있던 미션이 바뀌지 않게, 그 전에는 처음 열한 개만 쓴다.
+ */
+const NATURE_SINCE = 2976;
+const THEMES_BEFORE_NATURE = 11;
+
 // 순서가 곧 매주 나오는 순서다. 중간에 끼워 넣으면 그 주 주제가 바뀌므로 새 주제는 맨 뒤에 붙인다.
 export const MISSION_THEMES: MissionTheme[] = [
   {
@@ -118,7 +125,67 @@ export const MISSION_THEMES: MissionTheme[] = [
     kinds: ['11', '12'],
     match: /당간/,
   },
+  {
+    id: 'old-tree',
+    name: '오래된 나무',
+    title: '오래된 나무 3그루 만나기',
+    about: '오래 살았거나 특별한 이야기가 있는 나무는 천연기념물로 지정해 보호해요.',
+    look: '몇 살쯤 됐는지, 전해 오는 이야기가 있는지 소개 글에서 찾아보세요.',
+    kinds: ['16'],
+    match: /(나무|백송|왕버들|반송|곰솔)(\(.*\))?$/,
+  },
+  {
+    id: 'valley',
+    name: '계곡과 폭포',
+    title: '이름난 계곡과 폭포 3곳 보기',
+    about: '경치가 뛰어난 곳은 명승으로 지정해 보호해요.',
+    look: '바위와 물길에 옛사람이 붙인 이름이 있는지 찾아보세요.',
+    kinds: ['15'],
+    match: /계곡|폭포|구곡/,
+  },
+  {
+    id: 'dinosaur',
+    name: '공룡 화석',
+    title: '공룡이 남긴 흔적 3곳 찾기',
+    about: '우리나라 남해안에는 공룡 발자국과 알 화석이 많이 남아 있어요.',
+    look: '발자국인지 알인지, 어떤 공룡이 남긴 것인지 찾아보세요.',
+    kinds: ['16'],
+    match: /공룡/,
+  },
+  {
+    id: 'garden',
+    name: '옛 정원',
+    title: '옛 정원 3곳 둘러보기',
+    about: '자연을 그대로 살려 꾸민 옛 정원을 원림이라고 해요.',
+    look: '정자가 어디에 있고, 그 앞으로 무엇이 보이는지 사진에서 찾아보세요.',
+    kinds: ['15'],
+    match: /원림$/,
+  },
+  {
+    id: 'cave',
+    name: '동굴',
+    title: '땅속 동굴 3곳 살펴보기',
+    about: '석회암이 물에 녹아 생긴 동굴도 있고, 용암이 흐르며 만든 동굴도 있어요.',
+    look: '어떻게 생긴 동굴인지, 안에 어떤 모양이 있는지 찾아보세요.',
+    kinds: ['16'],
+    match: /굴$/,
+  },
+  {
+    id: 'forest',
+    name: '오래된 숲',
+    title: '오래된 숲 3곳 둘러보기',
+    about: '저절로 자란 숲도 있고, 바람이나 물을 막으려고 사람이 가꾼 숲도 있어요.',
+    look: '어떤 나무가 모여 있는지, 누가 왜 가꾸었는지 찾아보세요.',
+    kinds: ['16'],
+    match: /(숲|수림)$/,
+  },
 ];
+
+/** 그 주의 주제. week는 utils/missions의 weekOfDay */
+export const themeOfWeek = (week: number) =>
+  week < NATURE_SINCE
+    ? MISSION_THEMES[week % THEMES_BEFORE_NATURE]
+    : MISSION_THEMES[(week - NATURE_SINCE + THEMES_BEFORE_NATURE) % MISSION_THEMES.length];
 
 /** 이번 주 지역. 국가유산이 너무 적은 대전·세종은 뺀다. 값은 PROVINCES의 code. */
 export const MISSION_PROVINCES = ['34', '37', '31', '35', '11', '38', '33', '36', '32', '22', '21', '23', '50', '26'];

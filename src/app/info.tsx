@@ -53,7 +53,7 @@ const Info = () => {
         <View style={[styles.section, { backgroundColor: theme.colors.background }]}>
           <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>Heritage Road</Text>
           <Text style={[styles.body, { color: theme.colors.black }]}>
-            Heritage Road는 국보·보물·사적 등 국가유산 정보를 공공데이터로 정리해 보여주고, 가까운
+            Heritage Road는 국보·보물·사적·명승·천연기념물 등 국가유산 정보를 공공데이터로 정리해 보여주고, 가까운
             국가유산을 찾아 저장할 수 있는 앱입니다.
           </Text>
         </View>

@@ -20,7 +20,7 @@ import { useNarration } from '../../hooks/narration/useNarration';
 import { useTextScale } from '../../hooks/settings/useTextScale';
 import { openKakaoDirections } from '../../utils/directions';
 import { toParagraphs } from '../../utils/narration';
-import { VISIT_KINDS } from '../../utils/visit';
+import { isVisitPlace, isWildlife } from '../../utils/visit';
 
 const APP_STORE_URL = 'https://apps.apple.com/app/id6785554395';
 const COLLAPSED_PARAGRAPHS = 2;
@@ -121,8 +121,10 @@ const Details = () => {
     );
   }
 
-  // 좌표 목록에 있는 국보·보물·사적만 코스에 담거나 도장을 찍을 수 있다.
-  const isRoadPlace = hasLocation && VISIT_KINDS.includes(summary.kdcd);
+  // 좌표 목록에 있고 찾아가도 되는 곳만 코스에 담거나 도장을 찍을 수 있다.
+  const isRoadPlace = hasLocation && isVisitPlace(summary);
+
+  const wildlife = isWildlife(summary);
 
   const detailImages = data.images?.length
     ? data.images
@@ -174,6 +176,10 @@ const Details = () => {
     ...(hasLocation
       ? [
           { icon: 'map-outline', label: '지도', onPress: openMap },
+        ]
+      : []),
+    ...(hasLocation && !wildlife
+      ? [
           {
             icon: 'navigate-outline',
             label: '길찾기',
@@ -258,6 +264,15 @@ const Details = () => {
 
         {isRoadPlace && (
           <VisitCard item={summary} location={{ latitude: Number(data.latitude), longitude: Number(data.longitude) }} />
+        )}
+
+        {wildlife && (
+          <View style={[styles.wildlife, { backgroundColor: theme.colors.background }]}>
+            <Icon name="paw-outline" size={20} color={theme.colors.primary} />
+            <Text lineBreakStrategyIOS="hangul-word" style={[styles.wildlifeText, { color: theme.colors.black }]}>
+              동물이 사는 곳이에요. 직접 찾아가기보다 사진과 소개로 만나 주세요.
+            </Text>
+          </View>
         )}
 
         {isRoadPlace && <MissionNote item={summary} />}
@@ -354,6 +369,21 @@ const Details = () => {
 };
 
 const styles = StyleSheet.create({
+  wildlife: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 12,
+    marginTop: 12,
+    borderRadius: 14,
+    paddingHorizontal: 18,
+    paddingVertical: 14,
+  },
+  wildlifeText: {
+    flex: 1,
+    marginLeft: 10,
+    fontSize: 14,
+    lineHeight: 20,
+  },
   container: {
     flex: 1,
     width: '100%',

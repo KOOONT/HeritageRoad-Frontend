@@ -24,6 +24,7 @@ import useDebounce from '../../hooks/search/useDebounce';
 import { RoadStop } from '../../types';
 import { matchesHeritage, searchWords } from '../../utils/heritageSearch';
 import { stopKey } from '../../utils/road';
+import { isVisitPlace } from '../../utils/visit';
 
 type Props = {
   visible: boolean;
@@ -39,7 +40,7 @@ const SUGGESTIONS = ['경주', '종로구', '부여', '공주', '안동', '경�
 
 /**
  * 코스에 넣을 장소 고르기.
- * - 목록: 검색어가 없으면 저장(♡)한 국가유산을, 있으면 이름·지역으로 국보·보물·사적 전체에서 찾는다.
+ * - 목록: 검색어가 없으면 저장(♡)한 국가유산을, 있으면 이름·지역으로 전체에서 찾는다.
  * - 지도: 사진 핀을 눌러 고른다. 검색어를 넣으면 찾은 곳으로 지도가 옮겨 간다.
  */
 const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
@@ -50,7 +51,7 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
   const { data, isPending, isError, refetch } = useHeritageLocations();
   const { items: savedItems } = useSaved();
 
-  const locations = data?.items;
+  const locations = useMemo(() => data?.items.filter(isVisitPlace), [data]);
   const selectedKeys = useMemo(() => new Set(selected.map(stopKey)), [selected]);
   const words = useMemo(() => searchWords(debouncedQuery), [debouncedQuery]);
   const trimmed = words.join(' ');
@@ -95,7 +96,7 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
         <Icon name={trimmed ? 'search-outline' : 'heart-outline'} size={36} color={theme.colors.grey3} />
         <Text style={[styles.emptyText, { color: theme.colors.grey0 }]}>
           {trimmed
-            ? '찾는 국가유산이 없어요.\n국보·보물·사적 중 위치가 있는 곳만 넣을 수 있어요.'
+            ? '찾는 국가유산이 없어요.\n위치가 있고 찾아갈 수 있는 곳만 넣을 수 있어요.'
             : '저장(♡)한 국가유산이 아직 없어요.\n이름이나 지역으로 찾거나, 지도에서 골라 보세요.'}
         </Text>
         <View style={styles.suggestions}>

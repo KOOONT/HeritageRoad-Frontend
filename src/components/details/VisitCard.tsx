@@ -79,7 +79,8 @@ const VisitCard = ({ item, location }: Props) => {
       <View style={styles.body}>
         <Text style={[styles.title, { color: theme.colors.black }]}>지금 여기 계신가요?</Text>
         <Text style={[styles.text, { color: theme.colors.grey0 }]}>
-          {`${formatDistance(visitRadiusMeters(item.kdcd))} 안에서 방문 도장을 찍어요`}
+          {`${formatDistance(visitRadiusMeters(item.kdcd)).replace('.0', '')} 안에서 방문 도장을 찍어요`}
+          {item.kdcd === '16' && '\n들어갈 수 없는 곳도 있으니 먼저 확인해 주세요'}
         </Text>
       </View>
       <TouchableOpacity
