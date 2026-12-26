@@ -8,7 +8,7 @@ import { KIND_COLORS, openHeritageDetail } from '../components/common/HeritageRo
 import NetworkImage from '../components/common/NetworkImage';
 import QuestStamp from '../components/quests/QuestStamp';
 import { QUESTS } from '../constants/quests';
-import { provinceOfCode } from '../constants/regions';
+import { HERITAGE_KINDS, provinceOfCode } from '../constants/regions';
 import { MISSION_IDS, STAMP_MISSIONS } from '../constants/missions';
 import { STAMP_COLOR } from '../constants/ui';
 import { useHeritageLocations } from '../hooks/nearby/useHeritageLocations';
@@ -18,13 +18,8 @@ import { useQuests } from '../hooks/quests/useQuests';
 import { useVisits } from '../hooks/visits/useVisits';
 import { Visit } from '../types';
 import { formatWeek, yearOfWeek } from '../utils/missions';
-import { formatVisitDate } from '../utils/visit';
+import { formatVisitDate, isVisitPlace } from '../utils/visit';
 
-const KINDS = [
-  { code: '11', label: '국보' },
-  { code: '12', label: '보물' },
-  { code: '13', label: '사적' },
-];
 const COLUMNS = 3;
 
 /** 국보 도장첩: 방문 도장과 종류별·지역별 진행률 */
@@ -43,10 +38,10 @@ const Stamps = () => {
   // 전체 수는 도장을 찍을 수 있는 곳(좌표가 있는 국가유산)만 센다.
   const kinds = useMemo(
     () =>
-      KINDS.map((kind) => ({
+      HERITAGE_KINDS.map((kind) => ({
         ...kind,
         visited: items.filter((visit) => visit.kdcd === kind.code).length,
-        total: locations?.items.filter((item) => item.kdcd === kind.code).length ?? 0,
+        total: locations?.items.filter((item) => item.kdcd === kind.code && isVisitPlace(item)).length ?? 0,
       })),
     [items, locations],
   );
@@ -75,7 +70,7 @@ const Stamps = () => {
         </View>
         <Text style={[styles.emptyTitle, { color: theme.colors.black }]}>첫 도장을 찍어 보세요</Text>
         <Text style={[styles.emptyText, { color: theme.colors.grey0 }]}>
-          {"국보·보물·사적 가까이에서 상세 화면의\n'도장 찍기'를 누르면 여기에 모여요."}
+          {"국가유산 가까이에서 상세 화면의\n'도장 찍기'를 누르면 여기에 모여요."}
         </Text>
         <Button containerStyle={styles.button} onPress={() => router.replace('/nearby')}>
           내 주변 국가유산 보기
@@ -254,18 +249,22 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     marginBottom: 10,
   },
+  // 글자를 아주 크게 하면 숫자가 다음 줄로 내려간다.
   kindRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     paddingVertical: 6,
   },
+  // 가장 긴 '천연기념물'이 들어가는 너비로 막대 시작 위치를 맞춘다.
   kindLabel: {
-    width: 36,
+    minWidth: 70,
     fontSize: 14,
     fontWeight: 'bold',
   },
   track: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: 40,
     height: 8,
     borderRadius: 4,
     overflow: 'hidden',

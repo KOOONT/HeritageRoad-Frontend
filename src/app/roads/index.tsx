@@ -58,7 +58,7 @@ const Roads = () => {
           <Icon name="trail-sign-outline" size={44} color={theme.colors.grey3} />
           <Text style={[styles.emptyTitle, { color: theme.colors.black }]}>아직 만든 코스가 없어요</Text>
           <Text style={[styles.emptyText, { color: theme.colors.grey0 }]}>
-            {'가고 싶은 국보·보물·사적을 순서대로 묶어\n나만의 여행 코스를 만들고 친구에게 공유해 보세요.'}
+            {'가고 싶은 국가유산을 순서대로 묶어\n나만의 여행 코스를 만들고 친구에게 공유해 보세요.'}
           </Text>
           <Button containerStyle={styles.button} onPress={createRoad}>
             첫 코스 만들기

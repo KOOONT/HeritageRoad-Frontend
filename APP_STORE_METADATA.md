@@ -7,15 +7,15 @@ Heritage Road
 국가유산 문화 여행 가이드
 
 ## Promotional Text
-가까운 국보·보물·사적을 찾고, 가고 싶은 곳을 코스로 묶어 친구에게 공유해 보세요.
+가까운 국보부터 명승·천연기념물까지 찾고, 가고 싶은 곳을 코스로 묶어 친구에게 공유해 보세요.
 
 ## Description
 Heritage Road는 한국의 국가유산을 더 쉽게 탐색하고 여행 동선으로 이어갈 수 있도록 만든 문화 여행 앱입니다.
 
-국보, 보물, 사적 정보를 한눈에 확인하고, 상세 화면에서 대표 이미지와 기본 정보를 살펴볼 수 있습니다. '내 주변 국가유산'에서는 현재 위치에서 가까운 국가유산을 거리순 목록과 지도로 보여주고, 마음에 드는 곳은 저장해 두었다가 다시 볼 수 있습니다. '나만의 국보로드'로 가고 싶은 곳을 순서대로 묶어 여행 코스를 만들고, 링크로 친구에게 공유할 수 있습니다. 직접 찾아간 곳에서는 방문 도장을 찍어 '국보 도장첩'에 모을 수 있습니다.
+국보, 보물, 사적, 명승, 천연기념물 정보를 한눈에 확인하고, 상세 화면에서 대표 이미지와 기본 정보를 살펴볼 수 있습니다. '내 주변 국가유산'에서는 현재 위치에서 가까운 국가유산을 거리순 목록과 지도로 보여주고, 마음에 드는 곳은 저장해 두었다가 다시 볼 수 있습니다. '나만의 국보로드'로 가고 싶은 곳을 순서대로 묶어 여행 코스를 만들고, 링크로 친구에게 공유할 수 있습니다. 직접 찾아간 곳에서는 방문 도장을 찍어 '국보 도장첩'에 모을 수 있습니다.
 
 주요 기능:
-- 국보, 보물, 사적 추천 목록 제공
+- 국보, 보물, 사적, 명승, 천연기념물 추천 목록 제공
 - 국가유산 상세 정보와 이미지 갤러리 제공
 - 내 주변 국가유산: 거리순 목록과 지도, 반경·종류 필터
 - 가고 싶은 국가유산 저장
@@ -37,6 +37,7 @@ Heritage Road는 공공데이터를 기반으로 국가유산 정보를 제공�
 ## What's New (1.3.0)
 • 이야기 속으로: 선덕여왕이 되어 경주를 걸으며 수수께끼를 풀고 기념 도장을 받아 보세요. 집에서도 할 수 있어요.
 • 이번 주 미션: 매주 월요일에 새 미션 3개가 열려요. 2개만 마쳐도 주간 도장을 받아요.
+• 명승과 천연기념물: 이름난 계곡과 폭포, 오래된 나무와 동굴까지 약 490곳을 새로 만나 보세요.
 • 국보 도장첩: 직접 찾아간 곳에서 방문 도장을 찍어 모아 보세요.
 • 코스 따라가기: 다음 장소까지 남은 거리를 보며 순서대로 둘러보세요.
 • 오늘의 국보: 하루에 하나씩, 원하는 시간에 알림으로 만나 보세요.
@@ -44,7 +45,7 @@ Heritage Road는 공공데이터를 기반으로 국가유산 정보를 제공�
 • 큰 글자 설정에서 홈 화면이 겹치거나 잘리던 문제를 고쳤어요.
 
 ## Keywords
-국가유산,문화유산,국보,보물,사적,여행,관광,지도,내주변,heritage
+국가유산,문화유산,국보,보물,사적,명승,천연기념물,여행,관광,지도,내주변
 
 ## Support URL
 https://api.heritageload.store/support.html
@@ -61,12 +62,13 @@ Heritage Road is an informational travel app for exploring Korean national herit
 All sites are in South Korea. Outside Korea (for example, during review in the United States), distances are very large and visit stamps cannot be collected; this is expected.
 
 NEW IN 1.3.0
-1. Visit stamps: on a site's detail screen, tap "도장 찍기" (Stamp). It works only within 200 m of the site (500 m for historic sites); elsewhere a message shows the distance. To see a stamp, simulate location 35.8347, 129.2190 and open "경주 첨성대" (Cheomseongdae). Stamps are collected in "국보 도장첩" (Stamp book) on the home screen.
+1. Visit stamps: on a site's detail screen, tap "도장 찍기" (Stamp). It works only within 200 m of the site (500 m for historic sites and natural monuments, 1 km for scenic sites); elsewhere a message shows the distance. To see a stamp, simulate location 35.8347, 129.2190 and open "경주 첨성대" (Cheomseongdae). Stamps are collected in "국보 도장첩" (Stamp book) on the home screen.
 2. Follow a course: open a card under "추천 국보로드" on the home screen and tap "코스 따라가기" (Follow course). It shows the straight-line distance to the next site while the screen is open. "도장 없이 다음으로" (Next without a stamp) moves on.
 3. Treasure of the day: on the home screen, tap "오늘의 국보", then turn on "매일 알림 받기" (Daily notification). Notification permission is asked only here. Notifications are scheduled locally on the device; no push notifications.
 4. Listen: on a detail screen, scroll to "소개" (About) and tap "해설 듣기" (Listen). The text is read aloud in Korean with the device's built-in voice and stops when the user leaves the screen or the app.
 5. Into the story: tap the card under "이야기 속으로" on the home screen, then "집에서 하기" (Play at home). The user plays Queen Seondeok of Silla through four sites in Gyeongju with quizzes and choices, and gets a commemorative stamp. No location is needed. "경주에서 걸으며 하기" (Walk in Gyeongju) opens each chapter within 200 m of the site; elsewhere tap "도착 확인 없이 이야기 열기" (Open without arrival check).
 6. Weekly missions: tap "이번 주 미션" on the home screen. Three missions change every Monday: open three sites of the week's theme, save three sites in the week's region with the heart button, and collect one visit stamp. Finishing any two gives a weekly stamp, so it can be completed without visiting a site.
+7. Scenic sites (명승) and natural monuments (천연기념물) are added to the lists, map, courses, and stamps. Wildlife habitats have no stamp, directions, or course button, to protect the animals.
 
 OTHER FEATURES
 - "내 주변 국가유산" (Heritage near me): sites by distance. If location is denied or the device is outside Korea, pick a region such as "서울" (Seoul).

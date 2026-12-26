@@ -137,7 +137,7 @@ const Index = () => {
           icon="navigate"
           color={theme.colors.primary}
           title="내 주변 국가유산"
-          text="가까운 국보·보물·사적을 거리순으로 찾아보세요"
+          text="국보부터 천연기념물까지 거리순으로 찾아보세요"
           onPress={() => router.push('/nearby')}
         />
         <MenuCard
@@ -188,6 +188,22 @@ const Index = () => {
           buttonPress={() => router.push('/viewAll/13?title=사적 여행 전체보기')}
         />
         <HeritageList queryKey='historic' url='api/home-random-historic-list' />
+
+        <TitleContainer
+          title='명승 여행 추천'
+          titleSize={18}
+          sideButton='전체보기'
+          buttonPress={() => router.push('/viewAll/15?title=명승 여행 전체보기')}
+        />
+        <HeritageList queryKey='scenic' url='api/home-random-scenic-list' />
+
+        <TitleContainer
+          title='천연기념물 만나기'
+          titleSize={18}
+          sideButton='전체보기'
+          buttonPress={() => router.push('/viewAll/16?title=천연기념물 전체보기')}
+        />
+        <HeritageList queryKey='natural' url='api/home-random-natural-list' />
       </ScrollView>
     </View>
   );

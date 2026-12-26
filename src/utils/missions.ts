@@ -1,4 +1,4 @@
-import { MISSION_PROVINCES, MISSION_THEMES } from '../constants/missions';
+import { MISSION_PROVINCES, themeOfWeek } from '../constants/missions';
 import { PROVINCES } from '../constants/regions';
 import { heritageKey } from '../hooks/nearby/useThumbnails';
 import { HeritageLocation } from '../types';
@@ -30,7 +30,7 @@ export const yearOfWeek = (week: number) => dateOfDay(firstDayOfWeek(week)).getF
 export const missionsOfWeek = (week: number) => {
   const code = MISSION_PROVINCES[week % MISSION_PROVINCES.length];
   return {
-    theme: MISSION_THEMES[week % MISSION_THEMES.length],
+    theme: themeOfWeek(week),
     province: PROVINCES.find((province) => province.code === code)!,
   };
 };
