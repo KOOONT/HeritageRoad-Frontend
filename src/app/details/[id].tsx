@@ -20,6 +20,7 @@ import { useNarration } from '../../hooks/narration/useNarration';
 import { useTextScale } from '../../hooks/settings/useTextScale';
 import { openKakaoDirections } from '../../utils/directions';
 import { toParagraphs } from '../../utils/narration';
+import { formatRegion } from '../../utils/region';
 import { isVisitPlace, isWildlife } from '../../utils/visit';
 
 const APP_STORE_URL = 'https://apps.apple.com/app/id6785554395';
@@ -134,7 +135,7 @@ const Details = () => {
 
   const kindColor = KIND_COLORS[data.ccbaKdcd] ?? theme.colors.primary;
   const kindLabel = data.crltsnoNm ? `${data.ccmaName} 제${data.crltsnoNm}호` : data.ccmaName;
-  const region = [data.ccbaCtcdNm, data.ccsiName].filter(Boolean).join(' ');
+  const region = formatRegion(data.ccbaCtcdNm, data.ccsiName);
   const category = [data.gcodeName, data.bcodeName, data.mcodeName, data.scodeName].filter(Boolean).join(' · ');
   const designatedAt = formatDate(data.ccbaAsdt);
 
