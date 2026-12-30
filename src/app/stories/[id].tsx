@@ -134,7 +134,7 @@ const StoryScreen = () => {
   return (
     <View style={[styles.center, { backgroundColor: theme.colors.grey5 }]}>
       <Text style={[styles.message, { color: theme.colors.black }]}>이야기를 찾을 수 없어요.</Text>
-      <Button type="clear" onPress={() => router.replace('/')}>
+      <Button type="clear" onPress={() => router.navigate('/')}>
         홈으로
       </Button>
     </View>

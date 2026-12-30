@@ -67,7 +67,7 @@ const RoadGuideScreen = () => {
   const { stops, index, title } = guide;
   const leave = () => {
     if (router.canGoBack()) router.back();
-    else router.replace('/');
+    else router.navigate('/');
     finish();
   };
   const confirmStop = () => {

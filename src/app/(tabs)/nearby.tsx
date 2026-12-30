@@ -5,16 +5,16 @@ import { FlashList } from '@shopify/flash-list';
 import { Button, useTheme } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 
-import { useHeritageLocations } from '../hooks/nearby/useHeritageLocations';
-import { useCurrentLocation } from '../hooks/nearby/useCurrentLocation';
-import { heritageKey, useThumbnails } from '../hooks/nearby/useThumbnails';
-import { useVisits } from '../hooks/visits/useVisits';
-import { distanceMeters, formatDistance, isInKorea, LatLng } from '../utils/geo';
-import { NEARBY_KINDS, NEARBY_RADII_KM, NEARBY_REGIONS } from '../constants/regions';
-import HeritageRow, { KIND_COLORS, openHeritageDetail } from '../components/common/HeritageRow';
-import NearbyMap, { NearbyItem } from '../components/nearby/NearbyMap';
-import SaveButton from '../components/details/SaveButton';
-import Chip from '../components/common/Chip';
+import { useHeritageLocations } from '../../hooks/nearby/useHeritageLocations';
+import { useCurrentLocation } from '../../hooks/nearby/useCurrentLocation';
+import { heritageKey, useThumbnails } from '../../hooks/nearby/useThumbnails';
+import { useVisits } from '../../hooks/visits/useVisits';
+import { distanceMeters, formatDistance, isInKorea, LatLng } from '../../utils/geo';
+import { NEARBY_KINDS, NEARBY_RADII_KM, NEARBY_REGIONS } from '../../constants/regions';
+import HeritageRow, { KIND_COLORS, openHeritageDetail } from '../../components/common/HeritageRow';
+import NearbyMap, { NearbyItem } from '../../components/nearby/NearbyMap';
+import SaveButton from '../../components/details/SaveButton';
+import Chip from '../../components/common/Chip';
 
 const PAGE_SIZE = 30;
 const FILTER_PADDING = 16;
@@ -227,6 +227,7 @@ const Nearby = () => {
                   style={[styles.segmentItem, on && [styles.segmentOn, { backgroundColor: theme.colors.background }]]}
                 >
                   <Text
+                    maxFontSizeMultiplier={1.6}
                     style={[
                       styles.segmentText,
                       { color: on ? theme.colors.primary : theme.colors.grey0 },

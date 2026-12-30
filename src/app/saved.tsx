@@ -38,7 +38,7 @@ const Saved = () => {
         <Text style={[styles.emptyText, { color: theme.colors.grey0 }]}>
           상세 화면이나 내 주변 목록에서 ♡를 누르면 여기에 모여요.
         </Text>
-        <Button containerStyle={styles.button} onPress={() => router.replace('/nearby')}>
+        <Button containerStyle={styles.button} onPress={() => router.navigate('/nearby')}>
           내 주변 국가유산 보기
         </Button>
       </View>
