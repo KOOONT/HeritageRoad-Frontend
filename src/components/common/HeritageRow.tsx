@@ -1,5 +1,6 @@
 import React, { ReactNode } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { formatRegion } from '../../utils/region';
 import { useTheme } from '@rneui/themed';
 import { Router } from 'expo-router';
 
@@ -72,7 +73,7 @@ const HeritageRow = ({ item, imageUrl, distance, visited, right, onPress }: Prop
             <Text style={[styles.kindText, { color: kindColor }]}>{item.kind}</Text>
           </View>
           <Text numberOfLines={1} style={[styles.region, { color: theme.colors.grey0 }]}>
-            {[item.city, item.district].filter(Boolean).join(' ')}
+            {formatRegion(item.city, item.district)}
           </Text>
         </View>
         {(distance || visited) && (

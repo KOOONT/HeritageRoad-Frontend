@@ -200,7 +200,7 @@ const Missions = () => {
         <TouchableOpacity
           accessibilityRole="button"
           activeOpacity={0.7}
-          onPress={() => router.push('/nearby')}
+          onPress={() => router.navigate('/nearby')}
           style={styles.more}
         >
           <Icon name="navigate" size={16} color={colors.colors.primary} />

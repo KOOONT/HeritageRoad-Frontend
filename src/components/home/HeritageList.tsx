@@ -7,6 +7,7 @@ import { useRouter } from 'expo-router'
 import { HeritageItem } from '../../types'
 import NetworkImage from '../common/NetworkImage'
 import { prefetchImageUrls } from '../../utils/imagePrefetch'
+import { formatRegion } from '../../utils/region'
 
 const HeritageList = ({queryKey, url}: {queryKey: string, url: string}) => {
   const { theme } = useTheme();
@@ -83,7 +84,7 @@ const HeritageList = ({queryKey, url}: {queryKey: string, url: string}) => {
         maxFontSizeMultiplier={CARD_TEXT_SCALE}
         style={[styles.ccbaCtcdNm, {color: theme.colors.grey0}]}
       >
-        {`${item.ccbaCtcdNm} ${item.ccsiName}`}
+        {formatRegion(item.ccbaCtcdNm, item.ccsiName)}
       </Text>
     </TouchableOpacity>
   );

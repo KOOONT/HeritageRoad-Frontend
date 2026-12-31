@@ -41,7 +41,7 @@ const SharedRoad = () => {
             다시 시도
           </Button>
         )}
-        <Button type="clear" onPress={() => router.replace('/')}>
+        <Button type="clear" onPress={() => router.navigate('/')}>
           홈으로
         </Button>
       </View>

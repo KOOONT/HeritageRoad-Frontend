@@ -72,7 +72,7 @@ const Stamps = () => {
         <Text style={[styles.emptyText, { color: theme.colors.grey0 }]}>
           {"국가유산 가까이에서 상세 화면의\n'도장 찍기'를 누르면 여기에 모여요."}
         </Text>
-        <Button containerStyle={styles.button} onPress={() => router.replace('/nearby')}>
+        <Button containerStyle={styles.button} onPress={() => router.navigate('/nearby')}>
           내 주변 국가유산 보기
         </Button>
       </View>

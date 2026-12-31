@@ -9,7 +9,7 @@ const CARD_WIDTH = 112;
 /** 카드 폭이 정해져 있어서, 글자는 이만큼까지만 키운다. */
 const CARD_TEXT_SCALE = 1.4;
 
-/** 홈의 시대별 둘러보기: 선사시대부터 근대까지 시대 순으로 놓은 카드 */
+/** 둘러보기의 시대별 둘러보기: 선사시대부터 근대까지 시대 순으로 놓은 카드 */
 const EraCards = () => {
   const router = useRouter();
   const { theme } = useTheme();

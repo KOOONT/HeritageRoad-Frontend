@@ -5,6 +5,7 @@ import { useTheme } from '@rneui/themed';
 import { useRouter } from 'expo-router';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import NetworkImage from '../common/NetworkImage';
+import { formatRegion } from '../../utils/region';
 
 const ResultItem = ({ item, showCode } : { item: HeritageItem, showCode: boolean }) => {
   const { theme } = useTheme();
@@ -25,7 +26,7 @@ const ResultItem = ({ item, showCode } : { item: HeritageItem, showCode: boolean
         <View style={styles.textContainer}>
           <Text style={[styles.title, {color: theme.colors.black}]}>{item.ccbaMnm1}</Text>
           <Text style={[styles.subtitle, { color: theme.colors.grey0 }]}>
-            {`${item.ccbaCtcdNm}${item.ccsiName ? ` ${item.ccsiName}` : ''}${showCode ? `, ${item.ccmaName}` : ''}`}
+            {`${formatRegion(item.ccbaCtcdNm, item.ccsiName)}${showCode ? `, ${item.ccmaName}` : ''}`}
           </Text>
         </View>
       </View>

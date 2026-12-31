@@ -12,7 +12,7 @@ type Props = {
   first?: boolean;
 };
 
-/** 홈에서 주요 기능으로 들어가는 카드 */
+/** 홈과 내 기록에서 주요 기능으로 들어가는 카드 */
 const MenuCard = ({ icon, color, title, text, onPress, first = false }: Props) => {
   const { theme } = useTheme();
 

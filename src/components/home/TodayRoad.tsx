@@ -8,6 +8,9 @@ import { HeritageItem } from '../../types'
 import NetworkImage from '../common/NetworkImage'
 import { prefetchImageUrls } from '../../utils/imagePrefetch'
 
+/** 홈 첫 화면에 오늘 할 일과 이야기까지 보이도록 정한 높이 */
+const CARD_HEIGHT = 260;
+
 const TodayRoad = () => {
   const { theme } = useTheme();
 
@@ -45,19 +48,19 @@ const TodayRoad = () => {
       <Skeleton
         animation="pulse"
         width={250}
-        height={320}
+        height={CARD_HEIGHT}
         style={{marginLeft: 20, marginRight: 10}}
       />
       <Skeleton
         animation="pulse"
         width={250}
-        height={320}
+        height={CARD_HEIGHT}
         style={{marginRight: 10}}
       />
       <Skeleton
         animation="pulse"
         width={250}
-        height={320}
+        height={CARD_HEIGHT}
       />
     </View>
   )
@@ -117,7 +120,7 @@ const styles = StyleSheet.create({
     flex: 1,
     width: '100%',
     minWidth: 250,
-    height: 320
+    height: CARD_HEIGHT
   },
   listContainer: {
     paddingHorizontal: 20
@@ -128,17 +131,17 @@ const styles = StyleSheet.create({
   },
   itemContainer: { 
     width: 250, 
-    height: 320,
+    height: CARD_HEIGHT,
     marginRight: 10,
   },
   imageContainer: {
     position: 'relative',
     width: 250,
-    height: 320
+    height: CARD_HEIGHT
   },
   image: {
     width: 250,
-    height: 320
+    height: CARD_HEIGHT
   },
   // 이름과 지역을 아래에서부터 차례로 쌓는다. 글자가 커져도 두 줄이 겹치지 않는다.
   overlay: {

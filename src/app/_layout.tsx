@@ -12,7 +12,7 @@ import DailyNotifications from '../components/today/DailyNotifications';
 import MissionTracker from '../components/missions/MissionTracker';
 
 export const unstable_settings = {
-  initialRouteName: 'index',
+  initialRouteName: '(tabs)',
 };
 
 // Create a client
@@ -67,27 +67,20 @@ const Layout = () => {
         >
           <GestureHandlerRootView style={{ flex: 1 }}>
             <Stack>
-              {/* Tabs */}
-              <Stack.Screen 
-                name="index"
-                options={{ 
+              {/* 아래쪽 탭이 있는 화면 */}
+              <Stack.Screen
+                name="(tabs)"
+                options={{
                   title: '홈',
-                  headerShown: false 
+                  headerShown: false,
                 }}
               />
               {/* 상세 페이지 */}
               <Stack.Screen
                 name="details/[id]"  
-                options={{ 
-                  headerShown: true,
-                  headerStyle: {
-                    backgroundColor: themeMode === 'dark' ? 'black' : 'white'
-                  },
-                  headerTitleStyle: {
-                    color: themeMode === 'dark' ? 'white' : 'black'
-                  },
-                  headerTintColor: themeMode === 'dark' ? 'white' : 'black',
-                  title: '' 
+                options={{
+                  ...headerOptions,
+                  title: '',
                 }}
               />
               <Stack.Screen
@@ -109,13 +102,6 @@ const Layout = () => {
                 options={{
                   headerShown: false,
                   title: '앱 정보',
-                }}
-              />
-              <Stack.Screen
-                name="nearby"
-                options={{
-                  ...headerOptions,
-                  title: '내 주변 국가유산',
                 }}
               />
               <Stack.Screen
