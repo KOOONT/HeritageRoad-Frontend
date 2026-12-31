@@ -9,6 +9,7 @@ import { STORAGE_KEYS } from '../../constants/storageKeys';
 import { setMissionWeeks } from '../../redux/slices/missionsSlice';
 import { setProfile } from '../../redux/slices/profileSlice';
 import { setQuests } from '../../redux/slices/questsSlice';
+import { setQuizDays } from '../../redux/slices/quizSlice';
 import { setRoads } from '../../redux/slices/roadsSlice';
 import { setSavedItems } from '../../redux/slices/savedSlice';
 import { setVisits } from '../../redux/slices/visitsSlice';
@@ -38,6 +39,7 @@ const readRecords = async (): Promise<Records> => {
     roads: read(STORAGE_KEYS.roads, []),
     quests: { progress: {}, done: {}, ...read<Partial<Records['quests']>>(STORAGE_KEYS.quests, {}) },
     missions: read(STORAGE_KEYS.missions, {}),
+    quiz: read(STORAGE_KEYS.quiz, {}),
   };
 };
 
@@ -115,6 +117,7 @@ export const useBackup = () => {
         [STORAGE_KEYS.roads, JSON.stringify(merged.roads)],
         [STORAGE_KEYS.quests, JSON.stringify(merged.quests)],
         [STORAGE_KEYS.missions, JSON.stringify(merged.missions)],
+        [STORAGE_KEYS.quiz, JSON.stringify(merged.quiz)],
       ]);
       forgetRecords();
       dispatch(setProfile(merged.profile));
@@ -123,6 +126,7 @@ export const useBackup = () => {
       dispatch(setRoads(merged.roads));
       dispatch(setQuests(merged.quests));
       dispatch(setMissionWeeks(merged.missions));
+      dispatch(setQuizDays(merged.quiz));
     });
 
   return { busy, exportBackup, openBackup, restoreBackup };

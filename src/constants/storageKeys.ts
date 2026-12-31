@@ -6,4 +6,5 @@ export const STORAGE_KEYS = {
   roads: 'roads:v1',
   quests: 'quests:v1',
   missions: 'missions:v1',
+  quiz: 'quiz:v1',
 } as const;

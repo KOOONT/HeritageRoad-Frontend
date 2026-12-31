@@ -508,6 +508,209 @@ const content: Record<string, string> = {
   '한국민족문화대백과사전 「화성행궁」, 「수원 서북공심돈」':
     'Encyclopedia of Korean Culture, "Hwaseong Temporary Palace," "Seobukgongsimdon in Suwon"',
 
+  // 이야기 속으로: 이순신의 바다
+  '이순신의 바다': 'The Sea of Yi Sun-sin',
+  '바다를 지킨 장수': 'the commander who guarded the sea',
+  '거북선을 띄우고, 출전을 결정하고, 함께 싸운 사람들의 마음을 만나 보세요.':
+    'Launch the turtle ship, decide whether to sail, and meet the hearts of those who fought beside you.',
+  여수: 'Yeosu',
+  '거북선을 준비하던 곳': 'Where the Turtle Ship Was Readied',
+  '바닷가라서 물가의 돌이 미끄러울 수 있어요. 둑 가장자리에서는 조심해 주세요.':
+    'This is the seaside, so the stones by the water can be slippery. Please take care at the edge of the seawall.',
+  '당신은 바다를 맡은 장수예요': 'You Command the Sea',
+  '1591년, 당신은 전라좌수사가 되어 여수로 왔어요. 전라도 동쪽 바다를 지키는 수군의 대장이에요.':
+    'It is 1591, and you have come to Yeosu as Left Naval Commander of Jeolla. You lead the navy that guards the eastern waters of Jeolla Province.',
+  '곧 일본이 쳐들어올지도 몰라요. 이곳 선소는 싸울 배를 만들고 고치는 곳이에요.':
+    'Japan may invade soon. This shipyard, called Seonso, is where warships are built and repaired.',
+  '전쟁이 나기 전, 무엇을 할까요?': 'What will you do before war comes?',
+  '바다는 아직 잔잔해요. 괜히 겁을 준다며 못마땅해하는 사람도 있어요.':
+    'The sea is still calm. Some people grumble that you are scaring everyone for nothing.',
+  '소문이 확실해질 때까지 기다린다': 'Wait until the rumors are certain',
+  '병사들은 한숨 돌렸어요. 하지만 당신은 밤마다 바다 쪽을 바라보게 돼요.':
+    'Your soldiers get some rest. But every night you find yourself looking out to sea.',
+  '무기와 배, 성을 하나씩 살핀다': 'Inspect the weapons, ships and walls one by one',
+  '깨진 갑옷과 무너진 도랑이 자꾸 나와요. 지금 찾아서 다행이에요.':
+    'You keep finding broken armor and collapsed ditches. It is a good thing you found them now.',
+  '백성들을 멀리 피하게 한다': 'Send the people far away',
+  '사람들은 안전해졌어요. 그런데 배를 만들고 식량을 모을 손이 부족해졌어요.':
+    'The people are safe. But now there are too few hands to build ships and gather food.',
+  '1592년 봄의 『난중일기』에는 활과 갑옷을 점검하고, 성 둘레의 도랑을 고치고, 적의 배를 막으려고 바다에 쇠사슬을 건너 매던 날들이 적혀 있어요.':
+    'In the spring of 1592, his War Diary (Nanjung Ilgi) records days spent checking bows and armor, repairing the ditch around the fortress and stretching iron chains across the water to block enemy ships.',
+  '전쟁 바로 전날, 거북선에서 무엇을 했을까요?': 'What did you do on the turtle ship the day before the war?',
+  '1592년 음력 4월 12일, 맑은 날이었어요. 당신은 아침을 먹고 거북선에 올랐어요.':
+    'The 12th day of the fourth lunar month, 1592, was a clear day. After breakfast you boarded the turtle ship.',
+  '대포를 쏘아 봤다': 'Fired its cannons',
+  '낚시 대회를 열었다': 'Held a fishing contest',
+  '배에 색을 칠했다': 'Painted the ship',
+  '그날 바다에는 큰 소리가 울려 퍼졌어요.': 'A great noise rang out over the sea that day.',
+  '이순신은 거북선에서 지자포와 현자포라는 대포를 쏘아 봤어요. 이튿날인 4월 13일, 일본군의 배가 부산 앞바다에 나타났어요.':
+    "Yi Sun-sin test-fired the turtle ship's cannons, called jija and hyeonja. The very next day, the 13th, Japanese ships appeared off Busan.",
+  '거북선은 모두 세 곳에서 만들었는데, 이곳 선소도 그중 하나로 알려져 있어요.':
+    'Turtle ships were built at three shipyards, and this one is known as one of them.',
+  '돌사람 벅수는 무슨 말을 하고 있을까요?': 'What is the stone figure saying?',
+  '선소로 들어가는 길에는 벅수라고 부르는 돌사람이 서 있어요.':
+    'On the way into the shipyard stands a stone figure called a beoksu.',
+  '"어서 오세요"': '"Welcome!"',
+  '"여기부터는 들어오지 마세요"': '"Do not go any farther"',
+  '"배를 고쳐 드려요"': '"Ships repaired here"',
+  '이곳은 군사 비밀이 많은 곳이었어요.': 'This place was full of military secrets.',
+  '벅수는 보통 사람이 드나들지 못하게 알리는 표시였어요. 지금으로 치면 출입 금지 표지판이에요.':
+    'The beoksu told ordinary people to keep out. Today it would be a "No Entry" sign.',
+  '배를 넣어 두던 굴강은 어떤 모양일까요?': 'What shape is the dock where ships were kept?',
+  '바닷가에서 돌로 쌓은 둑을 찾아보세요. 둑이 바닷물을 감싸고 있어요.':
+    'Look for the stone seawall on the shore. It wraps around the seawater.',
+  '네모난 모양': 'Square',
+  '세모난 모양': 'Triangular',
+  '둥근 모양': 'Round',
+  '두 팔로 무언가를 껴안는 모습을 떠올려 보세요.': 'Imagine two arms hugging something.',
+  '둥글게 감싼 모양이에요. 굴강은 배를 만들고 고치던 작은 항구예요.':
+    'It curves around in a circle. This small harbor, called a gulgang, is where ships were built and repaired.',
+  '먼바다에서 보면 이곳은 육지처럼 보였어요. 앞에 있는 섬들도 가려 줘서, 배를 숨기기에 좋았어요.':
+    'From the open sea this spot looked like dry land. The islands in front hid it too, so it was a good place to conceal ships.',
+  '바다로 나갈까, 지킬까': 'To Sail or to Stay',
+  '앞 장소에서 7km쯤 떨어져 있어요. 버스나 택시를 타 주세요. 문을 여는 시간도 미리 확인해 주세요.':
+    'It is about 7 km from the last stop, so please take a bus or taxi. Check the opening hours in advance too.',
+  '모두 모인 날': 'The Day Everyone Gathered',
+  '1592년 음력 5월 1일, 당신의 수군이 여수 앞바다에 모두 모였어요. 당신은 진해루라는 누각에 앉아 장수들을 불렀어요.':
+    'On the first day of the fifth lunar month, 1592, your whole fleet has gathered off Yeosu. You sit in a pavilion called Jinhaeru and summon your officers.',
+  '진해루는 뒤에 불타서 사라졌어요. 지금 그 자리에는 진남관이 서 있어요.':
+    'Jinhaeru later burned down. Jinnamgwan Hall now stands on its site.',
+  '경상도 바다로 나갈까요?': 'Will you sail to the waters of Gyeongsang?',
+  '경상도에서 도와 달라는 소식이 왔어요. 많은 장수가 우리 바다를 지키기에도 벅차다고 말해요.':
+    'Gyeongsang Province is asking for help. Many of your officers say it is hard enough to defend your own waters.',
+  '그런데 정운과 송희립은 눈물을 흘리며 나가서 싸우자고 해요.':
+    'But Jeong Un and Song Hui-rip, in tears, urge you to go out and fight.',
+  '우리 바다만 단단히 지킨다': 'Hold your own waters firmly',
+  '많은 장수가 고개를 끄덕여요. 하지만 경상도가 무너지면 다음은 이곳이에요.':
+    'Many officers nod. But if Gyeongsang falls, this place is next.',
+  '함께 나가서 싸운다': 'Sail out and fight together',
+  '정운이 눈물을 닦고 벌떡 일어나요. 이제 낯선 바다로 가야 해요.':
+    'Jeong Un wipes his tears and jumps to his feet. Now you must enter unfamiliar waters.',
+  '다른 수군이 올 때까지 기다린다': 'Wait for another fleet to arrive',
+  '배가 많아지면 든든하겠어요. 그런데 적은 벌써 서울 가까이 갔다고 해요.':
+    'More ships would be reassuring. But the enemy, they say, is already close to Seoul.',
+  '정운과 송희립은 적을 치는 데 우리 도와 남의 도가 따로 없다고 했어요. 『선조수정실록』에는 이순신이 이 말을 듣고 크게 기뻐했다고 적혀 있어요.':
+    'Jeong Un and Song Hui-rip said that in fighting the enemy there is no "our province" and "their province." The Revised Annals of King Seonjo say Yi Sun-sin was overjoyed to hear it.',
+  '이순신은 5월 4일 바다로 나갔고, 사흘 뒤 거제 옥포에서 첫 승리를 거뒀어요.':
+    'Yi set sail on the 4th day of the fifth lunar month, and three days later won his first victory at Okpo, Geoje.',
+  "'진남'은 무슨 뜻일까요?": 'What does "Jinnam" mean?',
+  '전쟁이 끝난 이듬해인 1599년, 불탄 진해루 자리에 새 건물을 짓고 진남관이라는 이름을 붙였어요.':
+    'In 1599, the year after the war ended, a new hall was built where Jinhaeru had burned down. It was named Jinnamgwan.',
+  '남쪽 바다가 잘 보인다': 'A fine view of the southern sea',
+  '남쪽의 적을 눌러 나라를 지킨다': 'Subduing enemies from the south to protect the country',
+  '남쪽에서 온 손님을 맞는다': 'Welcoming guests from the south',
+  '긴 전쟁을 막 끝낸 사람들의 바람이 담겨 있어요.': 'It holds the wish of people who had just come through a long war.',
+  '남쪽의 적을 눌러 나라를 평안하게 한다는 뜻이에요.':
+    'It means subduing enemies from the south and bringing peace to the country.',
+  '진남관은 왕을 상징하는 나무패를 모시고, 나라 일로 온 손님이 묵던 객사예요. 지금 건물은 불이 난 뒤 1718년에 다시 세운 거예요.':
+    'Jinnamgwan was a guesthouse for official visitors, and it also held a wooden tablet that stood for the king. The present building was rebuilt in 1718 after a fire.',
+  '진남관의 앞쪽은 모두 몇 칸일까요?': 'How many bays wide is the front of Jinnamgwan?',
+  '기둥과 기둥 사이를 한 칸이라고 해요. 끝에서 끝까지 천천히 세어 보세요.':
+    'The space between two pillars is called a bay. Count slowly from one end to the other.',
+  '7칸': '7 bays',
+  '11칸': '11 bays',
+  '15칸': '15 bays',
+  '생각보다 훨씬 길어요.': 'It is much longer than you might think.',
+  '15칸이에요. 지금 남아 있는 조선시대 지방 관청 건물 가운데 가장 커요.':
+    'There are 15. It is the largest surviving local government building of the Joseon Dynasty.',
+  '눈물을 새긴 비석': 'A Stone Carved with Tears',
+  '진남관에서 300m쯤 떨어진 언덕 위에 있어요. 골목이 가파르니 천천히 올라가세요.':
+    'It is on a hill about 300 m from Jinnamgwan. The lanes are steep, so take your time.',
+  '당신이 떠난 뒤': 'After You Were Gone',
+  '1598년 음력 11월, 당신은 노량 바다에서 물러가는 적을 쫓다가 총탄에 맞아 세상을 떠났어요. 긴 전쟁도 그렇게 끝났어요.':
+    'In the eleventh lunar month of 1598, you were shot and killed at Noryang while chasing the retreating enemy. And so the long war ended.',
+  '1603년, 이곳 좌수영의 수군들이 당신을 그리워하며 작은 비석을 세웠어요.':
+    'In 1603 the sailors of this naval base, missing you, put up a small stone.',
+  "수군들이 붙인 이름, '타루'는 무슨 뜻일까요?": 'The sailors named it "Taru." What does it mean?',
+  '비석에는 큰 글자로 타루비라고 새겨져 있어요.': 'The large characters on the stone read Tarubi, "the Taru stele."',
+  '높은 누각에 오르다': 'Climbing a high pavilion',
+  '파도를 가르다': 'Cutting through the waves',
+  '눈물을 흘리다': 'Shedding tears',
+  '비석을 바라보는 사람들의 얼굴을 떠올려 보세요.': 'Picture the faces of the people looking at the stone.',
+  '눈물을 흘린다는 뜻이에요. 옛날 중국 양양 사람들이 양호라는 관리를 그리워해, 그의 비석만 보면 눈물을 흘렸다는 이야기에서 따왔어요.':
+    'It means shedding tears. It comes from an old story from China: the people of Xiangyang missed an official named Yang Hu so much that they wept whenever they saw his stele.',
+  '비석은 높이가 1m도 되지 않아요. 하지만 함께 싸운 사람들이 직접 세운 비석이에요.':
+    'The stone is less than 1 m tall. But it was put up by the very people who fought beside him.',
+  '옆의 큰 비석은 어떤 동물이 받치고 있을까요?': 'What animal carries the large stele next to it?',
+  '타루비 옆에는 당신의 승리를 새긴 수군대첩비가 있어요. 비석의 아래쪽을 살펴보세요.':
+    'Beside the Tarubi stands a monument to your naval victories. Look at its base.',
+  돌거북: 'A stone turtle',
+  돌사자: 'A stone lion',
+  돌코끼리: 'A stone elephant',
+  '당신이 전쟁 전날 올랐던 배를 떠올려 보세요.': 'Think of the ship you boarded the day before the war.',
+  '거북 모양 받침돌이에요. 비석을 거북 위에 세우는 건 오래된 방식이지만, 여기서는 거북선이 떠올라요.':
+    'The base is a turtle. Setting steles on turtles is an old custom, but here it brings the turtle ship to mind.',
+  '1615년에 세운 이 비석은 높이가 3m쯤이에요. 우리나라 대첩비 가운데 가장 커요.':
+    'Raised in 1615, this stele is about 3 m tall. It is the largest victory monument in Korea.',
+  '사라졌던 두 비석은 어디에서 나왔을까요?': 'Where were the two missing steles found?',
+  '일제강점기인 1942년, 두 비석은 서울로 옮겨진 뒤 행방을 알 수 없게 됐어요.':
+    'In 1942, under Japanese colonial rule, both steles were taken to Seoul, and no one knew what had become of them.',
+  '여수 앞바다 속': 'Under the sea off Yeosu',
+  '경복궁 땅속': 'Under the ground at Gyeongbokgung Palace',
+  '일본의 박물관': 'In a museum in Japan',
+  '서울 한가운데, 옛 왕들이 살던 곳이에요.': 'It is in the heart of Seoul, where kings once lived.',
+  '광복 뒤에 사람들이 수소문해서 경복궁 근정전 앞뜰의 땅속에서 찾아냈어요. 그리고 이곳에 다시 세웠어요.':
+    'After liberation, people asked around and found them buried in the front courtyard of Geunjeongjeon Hall at Gyeongbokgung. Then they were set up here again.',
+  '당신을 기억하는 집': 'The House That Remembers You',
+  '앞 장소에서 2km쯤 떨어져 있어요. 버스나 택시를 타도 좋아요. 사당에서는 조용히 둘러봐 주세요.':
+    'It is about 2 km from the last stop, so you can also take a bus or taxi. Please keep quiet at the shrine.',
+  '처음 세운 사당': 'The First Shrine',
+  '1601년, 왕의 명을 받아 이곳에 당신을 기리는 사당을 세웠어요. 이순신을 모신 첫 사당으로 알려져 있어요.':
+    'In 1601, by order of the king, a shrine was built here in your memory. It is known as the first shrine to Yi Sun-sin.',
+  '사당 앞에 서니, 가장 힘들었던 1597년이 떠올라요.': 'Standing before it, you remember 1597, the hardest year of all.',
+  '당신이 옥에 갇혔을 때, 이억기는 무엇을 했을까요?': 'What did Yi Eok-gi do when you were in jail?',
+  '1597년, 당신은 벼슬을 빼앗기고 옥에 갇혔어요. 이억기는 여러 바다에서 당신과 함께 싸운 장수예요.':
+    'In 1597 you were stripped of your post and jailed. Yi Eok-gi is a commander who fought beside you in many battles at sea.',
+  '벼슬을 버리고 숨었다': 'Gave up his post and hid',
+  '당신에게 죄가 없다고 나섰다': 'Spoke up and said you were innocent',
+  '당신의 자리를 달라고 했다': 'Asked to be given your post',
+  '이억기는 지금 이 사당에 당신과 함께 모셔져 있어요.': 'Yi Eok-gi is honored with you in this shrine today.',
+  '이억기는 이항복, 김명원과 함께 이순신에게 죄가 없다고 말했어요.':
+    'Together with Yi Hang-bok and Kim Myeong-won, Yi Eok-gi said that Yi Sun-sin was innocent.',
+  '하지만 그해 칠천량 바다에서 싸우다 목숨을 잃었어요. 충민사는 이순신과 이억기, 그리고 안홍국을 함께 모신 곳이에요.':
+    'But he died in battle at Chilcheollyang that same year. Chungminsa honors Yi Sun-sin, Yi Eok-gi and An Hong-guk together.',
+  '남은 배는 열두 척, 어떻게 할까요?': 'Twelve ships are left. What will you do?',
+  '당신이 다시 수군을 맡았을 때, 칠천량에서 크게 진 수군에는 배가 열두 척밖에 없었어요. 바다를 포기하고 육지에서 싸우라는 말도 들려와요.':
+    'When you take command again, the navy, crushed at Chilcheollyang, has only twelve ships. You are even told to give up the sea and fight on land.',
+  '육지로 올라가 싸운다': 'Go ashore and fight on land',
+  '육지에서도 싸울 수는 있어요. 하지만 바닷길이 텅 비어 버려요.':
+    'You can fight on land too. But the sea route would be left wide open.',
+  '배를 더 만들 때까지 숨는다': 'Hide until more ships are built',
+  '배를 만들 시간이 필요해요. 그런데 적의 배는 벌써 서쪽으로 오고 있어요.':
+    'Building ships takes time. But the enemy fleet is already heading west.',
+  '열두 척으로 바다를 지킨다': 'Defend the sea with twelve ships',
+  '모두가 말을 잃었어요. 당신은 조용히 왕에게 보낼 글을 써요.':
+    'Everyone falls silent. Quietly, you write a letter to the king.',
+  '이순신은 왕에게 아직 배가 열두 척 있으니 죽을힘을 다해 싸우면 해낼 수 있다는 글을 올렸다고 해요.':
+    'Yi is said to have written to the king that he still had twelve ships, and that if they fought with all their strength, it could be done.',
+  '그해 음력 9월, 이순신은 한 척을 보탠 열세 척으로 명량에서 훨씬 많은 적의 배를 물리쳤어요.':
+    'In the ninth lunar month of that year, with one more ship to make thirteen, he defeated a far larger enemy fleet at Myeongnyang.',
+  '사당 앞 붉은 문에는 무엇이 없을까요?': 'What is missing from the red gate before the shrine?',
+  '사당으로 올라가는 길에 붉은 칠을 한 홍살문이 서 있어요.':
+    'On the path up to the shrine stands a red-painted gate called a hongsalmun.',
+  기둥: 'Pillars',
+  지붕: 'A roof',
+  '뾰족한 살': 'Pointed spikes',
+  '문 사이로 하늘이 바로 보여요.': 'You can see the sky right through it.',
+  '지붕도 문짝도 없어요. 홍살문은 여기부터 신성한 곳이라고 알리는 문이라서, 사당이나 왕릉 앞에 세워요.':
+    'It has no roof and no doors. A hongsalmun marks the start of sacred ground, so it stands before shrines and royal tombs.',
+  '충민사는 두 번 헐렸지만 그때마다 다시 세웠어요. 1873년에는 주민들이 힘을 모았고, 지금 모습은 1970년대에 다시 지은 거예요.':
+    'Chungminsa was torn down twice, and each time it was rebuilt. In 1873 the local people did it together, and what you see today was rebuilt in the 1970s.',
+  '당신은 어떤 장수로 남고 싶나요?': 'What kind of commander would you like to be remembered as?',
+  '전쟁을 준비하고, 남의 바다까지 달려가고, 열두 척으로도 물러서지 않았어요. 기념 도장에 새길 이름을 골라 주세요.':
+    'You prepared for war, sailed to the aid of other waters, and did not retreat even with twelve ships. Choose the name to carve on your stamp.',
+  '거북선을 띄운 장수': 'The One Who Launched the Turtle Ship',
+  '함께 싸우러 나간 장수': 'The One Who Sailed Out to Help',
+  '바다를 포기하지 않은 장수': 'The One Who Never Gave Up the Sea',
+  '『난중일기』 1592년 2월 8일~5월 4일':
+    'War Diary (Nanjung Ilgi), 8th day of the 2nd month to 4th day of the 5th month, 1592 (lunar)',
+  '『선조수정실록』 1592년 5월 1일': 'Revised Annals of King Seonjo, 1st day of the 5th month, 1592 (lunar)',
+  '우리역사넷 『신편 한국사』(전라좌수군의 출전)':
+    'National Institute of Korean History, "New History of Korea" (the Jeolla Left Navy sets sail)',
+  '주간경향 2013년 8월 6일(열두 척의 장계)': 'Weekly Kyunghyang, August 6, 2013 (the letter about twelve ships)',
+  '한국민족문화대백과사전 「여수 선소 유적」, 「여수 타루비」, 「여수 통제이공 수군대첩비」, 「여수 충민사」':
+    'Encyclopedia of Korean Culture, "Seonso Shipyard Site in Yeosu," "Tarubi Stele in Yeosu," "Naval Victory Monument in Yeosu," "Chungminsa Shrine in Yeosu"',
+
   // 숨은 이야기
   '자기 무덤 자리를 예언한 여왕': 'The Queen Who Foretold Her Own Grave',
   선덕여왕: 'Queen Seondeok',

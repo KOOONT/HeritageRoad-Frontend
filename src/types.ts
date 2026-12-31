@@ -227,6 +227,18 @@ export interface MissionsState {
   weeks: Record<string, MissionWeek>;
   loaded: boolean;
 }
+/** 국보 퀴즈: 하루의 기록. 휴대폰(AsyncStorage)에만 저장한다. */
+export interface QuizDay {
+  /** 문제 순서대로 고른 답. 다섯 개가 차면 다 푼 날이다. */
+  picks: number[];
+  /** 맞힌 문제 수 */
+  score: number;
+}
+export interface QuizState {
+  /** 키는 날짜 번호(dayNumberOf) */
+  days: Record<string, QuizDay>;
+  loaded: boolean;
+}
 /** 국가유산청의 영어 정보. 영어가 아직 없는 값은 빈 글이다. */
 export interface HeritageEnglish {
   name: string;

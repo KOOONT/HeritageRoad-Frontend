@@ -10,6 +10,7 @@ import dailyReducer from './slices/dailySlice'
 import questsReducer from './slices/questsSlice'
 import missionsReducer from './slices/missionsSlice'
 import profileReducer from './slices/profileSlice'
+import quizReducer from './slices/quizSlice'
 
 export const store = configureStore({
   reducer: {
@@ -24,6 +25,7 @@ export const store = configureStore({
     quests: questsReducer,
     missions: missionsReducer,
     profile: profileReducer,
+    quiz: quizReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

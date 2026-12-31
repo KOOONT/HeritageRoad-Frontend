@@ -120,6 +120,13 @@ const Layout = () => {
                 }}
               />
               <Stack.Screen
+                name="quiz"
+                options={{
+                  ...headerOptions,
+                  title: t('국보 퀴즈'),
+                }}
+              />
+              <Stack.Screen
                 name="missions"
                 options={{
                   ...headerOptions,

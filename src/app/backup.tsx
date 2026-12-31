@@ -96,7 +96,7 @@ const BackupScreen = () => {
           </View>
         ))}
         <Text lineBreakStrategyIOS="hangul-word" style={[styles.text, { color: theme.colors.grey0 }]}>
-          {t('프로필과 이야기·미션 도장도 함께 담겨요. 앱을 지우면 기록도 사라지니 가끔 백업해 두세요.')}
+          {t('프로필과 이야기·미션 도장, 퀴즈 기록도 함께 담겨요. 앱을 지우면 기록도 사라지니 가끔 백업해 두세요.')}
         </Text>
         <Button {...button} onPress={onExport}>
           {t('백업 파일 만들기')}

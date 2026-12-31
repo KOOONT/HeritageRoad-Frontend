@@ -1,12 +1,14 @@
 import { MISSION_IDS } from '../constants/missions';
 import { MAX_NICKNAME } from '../constants/profile';
 import { QUESTS } from '../constants/quests';
+import { QUIZ_LENGTH } from '../constants/quiz';
 import {
   MissionWeek,
   Profile,
   QuestDone,
   QuestProgress,
   QuestRecords,
+  QuizDay,
   Road,
   RoadStop,
   SavedHeritage,
@@ -25,6 +27,7 @@ export interface Records {
   roads: Road[];
   quests: QuestRecords;
   missions: Record<string, MissionWeek>;
+  quiz: Record<string, QuizDay>;
 }
 export interface Backup {
   createdAt: number;
@@ -144,6 +147,20 @@ const readMissions = (raw: Raw): Records['missions'] =>
       }),
   );
 
+const readQuiz = (raw: Raw): Records['quiz'] =>
+  Object.fromEntries(
+    Object.entries(raw).flatMap(([day, record]) => {
+      const { picks, score } = object(record);
+      const valid =
+        /^\d{1,6}$/.test(day) &&
+        Array.isArray(picks) &&
+        picks.length <= QUIZ_LENGTH &&
+        picks.every((pick) => isIndex(pick, 0, 9)) &&
+        isIndex(score, 0, picks.length);
+      return valid ? [[day, { picks: picks as number[], score: score as number }]] : [];
+    }),
+  );
+
 const readProfile = (raw: Raw, photos: Record<string, string>): Profile => {
   const nickname = text(raw.nickname, MAX_NICKNAME).trim();
   return {
@@ -194,6 +211,7 @@ export const parseBackup = (content: string): ParsedBackup => {
         roads: uniqueBy(list(raw.roads).map(readRoad).filter(defined), (road) => road.id),
         quests: readQuests(object(raw.quests)),
         missions: readMissions(object(raw.missions)),
+        quiz: readQuiz(object(raw.quiz)),
       },
     },
   };
@@ -233,6 +251,11 @@ export const mergeRecords = (current: Records, backup: Records): Records => {
       : record;
   });
 
+  const quiz = { ...backup.quiz };
+  Object.entries(current.quiz).forEach(([day, record]) => {
+    if (!quiz[day] || quiz[day].picks.length <= record.picks.length) quiz[day] = record;
+  });
+
   // 이미 마친 이야기를 백업 때문에 '하는 중'으로 되돌리지 않는다.
   const progress = Object.fromEntries(
     Object.entries(backup.quests.progress).filter(([id]) => !current.quests.done[id]),
@@ -253,5 +276,6 @@ export const mergeRecords = (current: Records, backup: Records): Records => {
       done: { ...backup.quests.done, ...current.quests.done },
     },
     missions,
+    quiz,
   };
 };
