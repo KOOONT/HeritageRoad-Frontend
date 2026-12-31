@@ -21,13 +21,17 @@ type Props = {
   title: string;
   /** 제목 아래 한 줄 소개 (추천 코스) */
   description?: string;
+  /** 장소 수와 거리 대신 보여줄 말 (시간에 맞춘 코스) */
+  meta?: string;
   stops: RoadStop[];
+  /** 지도 위에 놓는 것 */
+  header?: ReactNode;
   actions: RoadAction[];
   footer?: ReactNode;
 };
 
 /** 코스 한 개를 지도, 이름, 버튼, 장소 순서로 보여준다. 내 코스와 공유받은 코스가 같이 쓴다. */
-const RoadView = ({ label, title, description, stops, actions, footer }: Props) => {
+const RoadView = ({ label, title, description, meta, stops, header, actions, footer }: Props) => {
   const router = useRouter();
   const { theme } = useTheme();
   const { isVisited } = useVisits();
@@ -54,6 +58,7 @@ const RoadView = ({ label, title, description, stops, actions, footer }: Props) 
 
   return (
     <ScrollView style={{ backgroundColor: theme.colors.grey5 }} contentContainerStyle={styles.content}>
+      {header}
       <RoadMap stops={stops} onPressStop={openStop} />
 
       <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
@@ -67,9 +72,10 @@ const RoadView = ({ label, title, description, stops, actions, footer }: Props) 
           </Text>
         )}
         <Text style={[styles.meta, { color: theme.colors.grey0 }]}>
-          {stops.length > 1
-            ? `${stops.length}곳 · 순서대로 이은 직선거리 ${formatDistance(total)}`
-            : `${stops.length}곳`}
+          {meta ??
+            (stops.length > 1
+              ? `${stops.length}곳 · 순서대로 이은 직선거리 ${formatDistance(total)}`
+              : `${stops.length}곳`)}
         </Text>
         {visitedCount > 0 && (
           <Text style={styles.visited}>
@@ -107,7 +113,13 @@ const RoadView = ({ label, title, description, stops, actions, footer }: Props) 
                   <View style={[styles.actionIcon, { backgroundColor: theme.colors.grey5 }]}>
                     <Icon name={action.icon} size={22} color={color} />
                   </View>
-                  <Text style={[styles.actionLabel, { color: theme.colors.black }]}>{action.label}</Text>
+                  <Text
+                    lineBreakStrategyIOS="hangul-word"
+                    maxFontSizeMultiplier={1.5}
+                    style={[styles.actionLabel, { color: theme.colors.black }]}
+                  >
+                    {action.label}
+                  </Text>
                 </TouchableOpacity>
               );
             })}
@@ -164,7 +176,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    height: 48,
+    minHeight: 48,
+    paddingVertical: 6,
     borderRadius: 12,
     marginTop: 16,
   },
@@ -184,7 +197,9 @@ const styles = StyleSheet.create({
   action: {
     alignItems: 'center',
     paddingVertical: 4,
+    paddingHorizontal: 4,
     minWidth: 64,
+    flexShrink: 1,
   },
   actionIcon: {
     width: 44,
@@ -196,6 +211,7 @@ const styles = StyleSheet.create({
   actionLabel: {
     fontSize: 13,
     fontWeight: '600',
+    textAlign: 'center',
     marginTop: 6,
   },
   sectionTitle: {

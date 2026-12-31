@@ -196,6 +196,20 @@ const Layout = () => {
                 }}
               />
               <Stack.Screen
+                name="plan"
+                options={{
+                  ...headerOptions,
+                  title: '시간에 맞춘 코스',
+                }}
+              />
+              <Stack.Screen
+                name="visit-map"
+                options={{
+                  ...headerOptions,
+                  title: '방문 지도',
+                }}
+              />
+              <Stack.Screen
                 name="road"
                 options={{
                   ...headerOptions,

@@ -95,7 +95,7 @@ const RoadMap = ({ stops, height = 260, onPressStop, currentIndex, focus, showsU
               { backgroundColor: isVisited(stop) ? STAMP_COLOR : theme.colors.primary },
             ]}
           >
-            <Text style={styles.markerText}>{index + 1}</Text>
+            <Text allowFontScaling={false} style={styles.markerText}>{index + 1}</Text>
           </View>
         </Marker>
       ))}
