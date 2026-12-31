@@ -1,9 +1,11 @@
 import { MISSION_IDS } from '../constants/missions';
+import { PALACES } from '../constants/palaces';
 import { MAX_NICKNAME } from '../constants/profile';
 import { QUESTS } from '../constants/quests';
 import { QUIZ_LENGTH } from '../constants/quiz';
 import {
   MissionWeek,
+  PalacesState,
   Profile,
   QuestDone,
   QuestProgress,
@@ -28,6 +30,7 @@ export interface Records {
   quests: QuestRecords;
   missions: Record<string, MissionWeek>;
   quiz: Record<string, QuizDay>;
+  palaces: PalacesState['found'];
 }
 export interface Backup {
   createdAt: number;
@@ -161,6 +164,14 @@ const readQuiz = (raw: Raw): Records['quiz'] =>
     }),
   );
 
+const readPalaces = (raw: Raw): Records['palaces'] =>
+  Object.fromEntries(
+    PALACES.map(({ id, spots }) => {
+      const found = raw[id];
+      return [id, spots.map((spot) => spot.id).filter((spot) => Array.isArray(found) && found.includes(spot))] as const;
+    }).filter(([, found]) => found.length > 0),
+  );
+
 const readProfile = (raw: Raw, photos: Record<string, string>): Profile => {
   const nickname = text(raw.nickname, MAX_NICKNAME).trim();
   return {
@@ -212,6 +223,7 @@ export const parseBackup = (content: string): ParsedBackup => {
         quests: readQuests(object(raw.quests)),
         missions: readMissions(object(raw.missions)),
         quiz: readQuiz(object(raw.quiz)),
+        palaces: readPalaces(object(raw.palaces)),
       },
     },
   };
@@ -256,6 +268,11 @@ export const mergeRecords = (current: Records, backup: Records): Records => {
     if (!quiz[day] || quiz[day].picks.length <= record.picks.length) quiz[day] = record;
   });
 
+  const palaces = { ...backup.palaces };
+  Object.entries(current.palaces).forEach(([id, found]) => {
+    palaces[id] = union(found, palaces[id] ?? []);
+  });
+
   // 이미 마친 이야기를 백업 때문에 '하는 중'으로 되돌리지 않는다.
   const progress = Object.fromEntries(
     Object.entries(backup.quests.progress).filter(([id]) => !current.quests.done[id]),
@@ -277,5 +294,6 @@ export const mergeRecords = (current: Records, backup: Records): Records => {
     },
     missions,
     quiz,
+    palaces,
   };
 };

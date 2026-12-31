@@ -7,6 +7,7 @@ import { useDispatch } from 'react-redux';
 
 import { STORAGE_KEYS } from '../../constants/storageKeys';
 import { setMissionWeeks } from '../../redux/slices/missionsSlice';
+import { setPalaceFound } from '../../redux/slices/palacesSlice';
 import { setProfile } from '../../redux/slices/profileSlice';
 import { setQuests } from '../../redux/slices/questsSlice';
 import { setQuizDays } from '../../redux/slices/quizSlice';
@@ -40,6 +41,7 @@ const readRecords = async (): Promise<Records> => {
     quests: { progress: {}, done: {}, ...read<Partial<Records['quests']>>(STORAGE_KEYS.quests, {}) },
     missions: read(STORAGE_KEYS.missions, {}),
     quiz: read(STORAGE_KEYS.quiz, {}),
+    palaces: read(STORAGE_KEYS.palaces, {}),
   };
 };
 
@@ -118,6 +120,7 @@ export const useBackup = () => {
         [STORAGE_KEYS.quests, JSON.stringify(merged.quests)],
         [STORAGE_KEYS.missions, JSON.stringify(merged.missions)],
         [STORAGE_KEYS.quiz, JSON.stringify(merged.quiz)],
+        [STORAGE_KEYS.palaces, JSON.stringify(merged.palaces)],
       ]);
       forgetRecords();
       dispatch(setProfile(merged.profile));
@@ -127,6 +130,7 @@ export const useBackup = () => {
       dispatch(setQuests(merged.quests));
       dispatch(setMissionWeeks(merged.missions));
       dispatch(setQuizDays(merged.quiz));
+      dispatch(setPalaceFound(merged.palaces));
     });
 
   return { busy, exportBackup, openBackup, restoreBackup };

@@ -14,6 +14,7 @@ import SaveButton from '../../components/details/SaveButton';
 import TextSizeControl from '../../components/details/TextSizeControl';
 import VisitCard from '../../components/details/VisitCard';
 import MissionNote from '../../components/missions/MissionNote';
+import PalaceLink from '../../components/palaces/PalaceLink';
 import PlaceStories from '../../components/stories/PlaceStories';
 import { KIND_COLORS } from '../../components/common/HeritageRow';
 import { useNarration } from '../../hooks/narration/useNarration';
@@ -319,6 +320,7 @@ const Details = () => {
 
         {isRoadPlace && <MissionNote item={summary} />}
 
+        <PalaceLink placeId={`${summary.kdcd}-${summary.asno}-${summary.ctcd}`} style={styles.stories} />
         <PlaceStories placeId={`${summary.kdcd}-${summary.asno}-${summary.ctcd}`} style={styles.stories} />
 
         {/* 기본 정보 */}
