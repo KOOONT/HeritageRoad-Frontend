@@ -7,6 +7,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import { matchesTheme } from '../../constants/missions';
 import { useMissions } from '../../hooks/missions/useMissions';
 import { HeritageLocation } from '../../types';
+import { t, translate } from '../../i18n';
 
 type Props = {
   item: Pick<HeritageLocation, 'kdcd' | 'asno' | 'ctcd' | 'name'>;
@@ -29,21 +30,25 @@ const MissionNote = ({ item }: Props) => {
 
   const text = isTheme
     ? mission.done
-      ? `${theme.title}, 완료!`
+      ? t('{title}, 완료!', { title: theme.title })
       : `${theme.title} ${mission.count}/${mission.goal}`
-    : `${province.name}에서 가 보고 싶은 곳 ${mission.count}/${mission.goal} · 위쪽 ♡를 눌러 저장해요`;
+    : t('{name}에서 가 보고 싶은 곳 {count}/{goal} · 위쪽 ♡를 눌러 저장해요', {
+        name: translate(province.name),
+        count: mission.count,
+        goal: mission.goal,
+      });
 
   return (
     <TouchableOpacity
       accessibilityRole="button"
-      accessibilityLabel={`이번 주 미션, ${text}`}
+      accessibilityLabel={t('이번 주 미션, {text}', { text })}
       activeOpacity={0.8}
       onPress={() => router.navigate('/missions')}
       style={[styles.note, { backgroundColor: colors.colors.background }]}
     >
       <Icon name={mission.done ? 'checkmark-circle' : 'flag'} size={20} color={colors.colors.primary} />
       <Text lineBreakStrategyIOS="hangul-word" style={[styles.text, { color: colors.colors.black }]}>
-        <Text style={{ color: colors.colors.primary }}>{'이번 주 미션  '}</Text>
+        <Text style={{ color: colors.colors.primary }}>{`${t('이번 주 미션')}  `}</Text>
         {text}
       </Text>
       <Icon name="chevron-forward" size={18} color={colors.colors.grey3} />

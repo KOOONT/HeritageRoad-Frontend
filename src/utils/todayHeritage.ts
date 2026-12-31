@@ -1,5 +1,6 @@
 import { HeritageLocation } from '../types';
 import { heritageKey } from '../hooks/nearby/useThumbnails';
+import { isEnglish } from '../i18n';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const NATIONAL_TREASURE = '11';
@@ -18,6 +19,7 @@ export const dateOfDay = (dayNumber: number, hour = 0) => {
 /** 20437 → "12월 15일 화요일" */
 export const formatDay = (dayNumber: number) => {
   const date = dateOfDay(dayNumber);
+  if (isEnglish) return date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   return `${date.getMonth() + 1}월 ${date.getDate()}일 ${WEEKDAYS[date.getDay()]}요일`;
 };
 

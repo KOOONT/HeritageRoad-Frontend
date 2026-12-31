@@ -16,6 +16,7 @@ import NearbyMap, { NearbyItem } from '../../components/nearby/NearbyMap';
 import MenuCard from '../../components/home/MenuCard';
 import SaveButton from '../../components/details/SaveButton';
 import Chip from '../../components/common/Chip';
+import { pick, t, translate } from '../../i18n';
 
 const PAGE_SIZE = 30;
 const FILTER_PADDING = 16;
@@ -37,7 +38,7 @@ const Nearby = () => {
   // 사용자가 지역을 고르면 그 지역, 아니면 현재 위치를 기준으로 한다.
   const center: LatLng | null = region ?? location.coords;
   const usingCurrentLocation = !region && Boolean(location.coords);
-  const centerLabel = region ? region.name : '현재 위치';
+  const centerLabel = region ? translate(region.name) : t('현재 위치');
   // 국가유산은 한국 안에만 있으므로, 한국 밖에서는 주변 검색 대신 지역을 고르게 한다.
   const outsideKorea = usingCurrentLocation && !isInKorea(location.coords!);
 
@@ -83,12 +84,12 @@ const Nearby = () => {
   const header = (
     <Stack.Screen
       options={{
-        title: '내 주변 국가유산',
+        title: t('내 주변 국가유산'),
         headerRight: () =>
           center && !pickingRegion && !outsideKorea ? (
             <TouchableOpacity
               accessibilityRole="button"
-              accessibilityLabel={mode === 'list' ? '지도로 보기' : '목록으로 보기'}
+              accessibilityLabel={mode === 'list' ? t('지도로 보기') : t('목록으로 보기')}
               hitSlop={8}
               style={styles.headerButton}
               onPress={() => setMode(mode === 'list' ? 'map' : 'list')}
@@ -110,7 +111,7 @@ const Nearby = () => {
       {NEARBY_REGIONS.map((item) => (
         <Chip
           key={item.name}
-          label={item.name}
+          label={translate(item.name)}
           selected={region?.name === item.name}
           onPress={() => chooseRegion(item)}
         />
@@ -128,33 +129,37 @@ const Nearby = () => {
           {location.coords ? null : waiting ? (
             <View style={styles.center}>
               <ActivityIndicator color={theme.colors.primary} />
-              <Text style={[styles.message, { color: theme.colors.grey0 }]}>현재 위치를 확인하고 있어요</Text>
+              <Text style={[styles.message, { color: theme.colors.grey0 }]}>{t('현재 위치를 확인하고 있어요')}</Text>
             </View>
           ) : (
             <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
               <Icon name="navigate-circle-outline" size={44} color={theme.colors.primary} />
-              <Text style={[styles.cardTitle, { color: theme.colors.black }]}>가까운 국가유산을 찾아볼까요?</Text>
+              <Text style={[styles.cardTitle, { color: theme.colors.black }]}>
+                {t('가까운 국가유산을 찾아볼까요?')}
+              </Text>
               <Text style={[styles.cardText, { color: theme.colors.grey0 }]}>
                 {location.status === 'denied'
-                  ? '위치 권한이 꺼져 있어요. 설정에서 위치 접근을 허용하거나, 아래에서 지역을 골라 주세요.'
+                  ? t('위치 권한이 꺼져 있어요. 설정에서 위치 접근을 허용하거나, 아래에서 지역을 골라 주세요.')
                   : location.status === 'unavailable'
-                    ? '현재 위치를 가져오지 못했어요. 위치 서비스가 켜져 있는지 확인하거나, 아래에서 지역을 골라 주세요.'
-                    : '국보부터 천연기념물까지\n가까운 순으로 보여드려요.'}
+                    ? t(
+                        '현재 위치를 가져오지 못했어요. 위치 서비스가 켜져 있는지 확인하거나, 아래에서 지역을 골라 주세요.',
+                      )
+                    : t('국보부터 천연기념물까지\n가까운 순으로 보여드려요.')}
               </Text>
               <Text style={[styles.privacyText, { color: theme.colors.grey0 }]}>
-                {'위치는 휴대폰 안에서 거리 계산에만 쓰고\n서버로 보내지 않아요.'}
+                {t('위치는 휴대폰 안에서 거리 계산에만 쓰고\n서버로 보내지 않아요.')}
               </Text>
               {location.status === 'denied' ? (
                 <Button containerStyle={styles.button} onPress={() => Linking.openSettings()}>
-                  설정 열기
+                  {t('설정 열기')}
                 </Button>
               ) : location.status === 'unavailable' ? (
                 <Button containerStyle={styles.button} onPress={location.refresh}>
-                  다시 시도
+                  {t('다시 시도')}
                 </Button>
               ) : (
                 <Button containerStyle={styles.button} onPress={location.requestPermission}>
-                  현재 위치 사용하기
+                  {t('현재 위치 사용하기')}
                 </Button>
               )}
             </View>
@@ -168,12 +173,12 @@ const Nearby = () => {
                   { color: theme.colors.black },
                 ]}
               >
-                지역으로 보기
+                {t('지역으로 보기')}
               </Text>
               {regionChips}
               {location.coords && (
                 <Button type="clear" containerStyle={styles.textButton} onPress={backToCurrentLocation}>
-                  {isInKorea(location.coords) ? '현재 위치 기준으로 보기' : '돌아가기'}
+                  {isInKorea(location.coords) ? t('현재 위치 기준으로 보기') : t('돌아가기')}
                 </Button>
               )}
             </>
@@ -189,21 +194,21 @@ const Nearby = () => {
       <View style={styles.centerRow}>
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel={`${centerLabel} 기준, 눌러서 지역 바꾸기`}
+          accessibilityLabel={t('{place} 기준, 눌러서 지역 바꾸기', { place: centerLabel })}
           activeOpacity={0.8}
           onPress={() => setPickingRegion(true)}
           style={[styles.centerPill, { backgroundColor: theme.colors.grey5 }]}
         >
           <Icon name={usingCurrentLocation ? 'navigate' : 'location'} size={14} color={theme.colors.primary} />
           <Text numberOfLines={1} style={[styles.centerText, { color: theme.colors.black }]}>
-            {`${centerLabel} 기준`}
+            {t('{place} 기준', { place: centerLabel })}
           </Text>
           <Icon name="chevron-down" size={14} color={theme.colors.grey0} />
         </TouchableOpacity>
         {usingCurrentLocation && (
           <TouchableOpacity
             accessibilityRole="button"
-            accessibilityLabel="현재 위치 새로고침"
+            accessibilityLabel={t('현재 위치 새로고침')}
             hitSlop={8}
             style={styles.refreshButton}
             onPress={location.refresh}
@@ -221,7 +226,7 @@ const Nearby = () => {
                 <TouchableOpacity
                   key={km}
                   accessibilityRole="tab"
-                  accessibilityLabel={`반경 ${km}킬로미터`}
+                  accessibilityLabel={t('반경 {km}킬로미터', { km })}
                   accessibilityState={{ selected: on }}
                   activeOpacity={0.8}
                   onPress={() => changeRadius(km)}
@@ -266,8 +271,8 @@ const Nearby = () => {
     <MenuCard
       icon="time"
       color="#01929F"
-      title="시간에 맞춘 코스 만들기"
-      text="2시간, 반나절, 하루 중에 골라 보세요"
+      title={t('시간에 맞춘 코스 만들기')}
+      text={t('2시간, 반나절, 하루 중에 골라 보세요')}
       onPress={() => router.push({ pathname: '/plan', params: region ? { region: region.name } : {} })}
     />
   );
@@ -278,15 +283,15 @@ const Nearby = () => {
     body = (
       <View style={styles.center}>
         <ActivityIndicator color={theme.colors.primary} />
-        <Text style={[styles.message, { color: theme.colors.grey0 }]}>국가유산 위치를 불러오고 있어요</Text>
+        <Text style={[styles.message, { color: theme.colors.grey0 }]}>{t('국가유산 위치를 불러오고 있어요')}</Text>
       </View>
     );
   } else if (locations.isError) {
     body = (
       <View style={styles.center}>
-        <Text style={[styles.message, { color: theme.colors.black }]}>국가유산 위치를 불러오지 못했어요.</Text>
+        <Text style={[styles.message, { color: theme.colors.black }]}>{t('국가유산 위치를 불러오지 못했어요.')}</Text>
         <Button type="outline" containerStyle={styles.button} onPress={() => locations.refetch()}>
-          다시 시도
+          {t('다시 시도')}
         </Button>
       </View>
     );
@@ -295,9 +300,9 @@ const Nearby = () => {
       <ScrollView contentContainerStyle={styles.emptyContainer}>
         <Icon name="earth-outline" size={40} color={theme.colors.grey3} />
         <Text style={[styles.message, { color: theme.colors.black }]}>
-          {'지금 계신 곳이 한국 밖이에요.\n국가유산은 한국 안에서만 찾을 수 있어요.'}
+          {t('지금 계신 곳이 한국 밖이에요.\n국가유산은 한국 안에서만 찾을 수 있어요.')}
         </Text>
-        <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>지역을 골라 둘러보기</Text>
+        <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('지역을 골라 둘러보기')}</Text>
         {regionChips}
       </ScrollView>
     );
@@ -314,20 +319,20 @@ const Nearby = () => {
     );
   } else if (nearbyItems.length === 0) {
     const nextRadius = NEARBY_RADII_KM.find((km) => km > radiusKm);
-    const kindLabel = kind === 'all' ? '국가유산' : (NEARBY_KINDS.find((k) => k.code === kind)?.label ?? '');
-    const particle = kindLabel.endsWith('보') ? '가' : '이'; // 국보가 / 보물이 / 사적이 / 국가유산이
+    const kindLabel = kind === 'all' ? t('국가유산') : (NEARBY_KINDS.find((k) => k.code === kind)?.label ?? '');
+    const particle = pick(kindLabel.endsWith('보') ? '가' : '이', ''); // 국보가 / 보물이 / 사적이 / 국가유산이
     body = (
       <View style={styles.center}>
         <Text style={[styles.message, { color: theme.colors.black }]}>
-          {`반경 ${radiusKm}km 안에 ${kindLabel}${particle} 없어요.`}
+          {t('반경 {km}km 안에 {kind}{particle} 없어요.', { km: radiusKm, kind: kindLabel, particle })}
         </Text>
         {nextRadius ? (
           <Button type="outline" containerStyle={styles.button} onPress={() => changeRadius(nextRadius)}>
-            {`${nextRadius}km로 넓혀 보기`}
+            {t('{km}km로 넓혀 보기', { km: nextRadius })}
           </Button>
         ) : (
           <Button type="outline" containerStyle={styles.button} onPress={() => setPickingRegion(true)}>
-            다른 지역 보기
+            {t('다른 지역 보기')}
           </Button>
         )}
       </View>
@@ -343,7 +348,7 @@ const Nearby = () => {
           <>
             {planCard}
             <Text style={[styles.countText, { color: theme.colors.grey0 }]}>
-              {`${nearbyItems.length.toLocaleString()}곳 · 가까운 순`}
+              {t('{count}곳 · 가까운 순', { count: nearbyItems.length.toLocaleString() })}
             </Text>
           </>
         }

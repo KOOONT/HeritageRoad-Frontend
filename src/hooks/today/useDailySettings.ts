@@ -4,15 +4,16 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { RootState } from '../../redux/store';
 import { DailySettings, setDaily } from '../../redux/slices/dailySlice';
+import { t } from '../../i18n';
 
 const STORAGE_KEY = 'dailyHeritage:v1';
 
 /** 고를 수 있는 알림 시각 */
 export const DAILY_HOURS = [
-  { value: 7, label: '오전 7시' },
-  { value: 9, label: '오전 9시' },
-  { value: 12, label: '낮 12시' },
-  { value: 19, label: '오후 7시' },
+  { value: 7, label: t('오전 7시') },
+  { value: 9, label: t('오전 9시') },
+  { value: 12, label: t('낮 12시') },
+  { value: 19, label: t('오후 7시') },
 ];
 const DEFAULT_SETTINGS: DailySettings = { enabled: false, hour: 9 };
 

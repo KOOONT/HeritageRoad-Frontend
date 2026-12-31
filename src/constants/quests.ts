@@ -1,5 +1,6 @@
 import { RoadStop } from '../types';
 import { StoryBasis } from './stories';
+import { localize } from '../i18n';
 
 /**
  * 이야기 속으로. 주인공이 되어 장소를 차례로 찾아가며 미션을 푼다.
@@ -67,7 +68,7 @@ export interface Quest {
 /** 국가유산청 사진 */
 const khs = (path: string) => `http://www.khs.go.kr/unisearch/images/${path}`;
 
-export const QUESTS: Quest[] = [
+export const QUESTS: Quest[] = localize([
   {
     id: 'seondeok',
     storyId: 'seondeok',
@@ -655,7 +656,7 @@ export const QUESTS: Quest[] = [
       '한국민족문화대백과사전 「화성행궁」, 「수원 서북공심돈」',
     ],
   },
-];
+], ['stop', 'names']);
 
 export const findQuest = (id?: string) => QUESTS.find((quest) => quest.id === id);
 

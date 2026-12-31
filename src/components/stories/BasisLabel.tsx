@@ -4,10 +4,11 @@ import { useTheme } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 import { StoryBasis } from '../../constants/stories';
+import { t } from '../../i18n';
 
 const BASIS: Record<StoryBasis, { label: string; icon: string; color: string; darkColor: string }> = {
-  record: { label: '기록에 남은 이야기', icon: 'document-text-outline', color: '#2E7D32', darkColor: '#66BB6A' },
-  legend: { label: '전해 오는 이야기', icon: 'chatbubble-ellipses-outline', color: '#B7791F', darkColor: '#E0A84A' },
+  record: { label: t('기록에 남은 이야기'), icon: 'document-text-outline', color: '#2E7D32', darkColor: '#66BB6A' },
+  legend: { label: t('전해 오는 이야기'), icon: 'chatbubble-ellipses-outline', color: '#B7791F', darkColor: '#E0A84A' },
 };
 
 /** 기록인지 설화인지 알려주는 표시 */

@@ -12,6 +12,9 @@ import { heritageKey, useThumbnailMap, withImageWidth } from '../../hooks/nearby
 import { useVisits } from '../../hooks/visits/useVisits';
 import { HeritageLocation } from '../../types';
 import { formatDistance, LatLng, regionForRadius } from '../../utils/geo';
+import { t, translate } from '../../i18n';
+import { heritageName } from '../../i18n/heritage';
+import { formatRegion } from '../../utils/region';
 
 export type NearbyItem = HeritageLocation & { distance: number };
 
@@ -70,7 +73,7 @@ const NearbyMap = ({ items, center, radiusKm, showsUserLocation }: Props) => {
     const color = KIND_COLORS[item.kdcd] ?? theme.colors.primary;
     return (
       <View style={[styles.kindBadge, { borderColor: color }]}>
-        <Text style={[styles.kindText, { color }]}>{item.kind}</Text>
+        <Text style={[styles.kindText, { color }]}>{translate(item.kind)}</Text>
       </View>
     );
   };
@@ -112,7 +115,7 @@ const NearbyMap = ({ items, center, radiusKm, showsUserLocation }: Props) => {
               stacked
               ringColor="#FFFFFF"
               primary={theme.colors.primary}
-              label={`국가유산 ${cluster.count}곳, 눌러서 확대`}
+              label={t('국가유산 {count}곳, 눌러서 확대', { count: cluster.count })}
               onPress={() => {
                 setActiveItems(null);
                 moveTo(regionForPoints(cluster.spots, 0.004));
@@ -137,7 +140,11 @@ const NearbyMap = ({ items, center, radiusKm, showsUserLocation }: Props) => {
               visited={visited}
               ringColor={active ? theme.colors.primary : '#FFFFFF'}
               primary={theme.colors.primary}
-              label={spot.items.length > 1 ? `${lead.name} 외 ${spot.items.length - 1}곳` : lead.name}
+              label={
+                spot.items.length > 1
+                  ? t('{name} 외 {count}곳', { name: heritageName(lead), count: spot.items.length - 1 })
+                  : heritageName(lead)
+              }
               onPress={() => setActiveItems(spot.items)}
             />
           );
@@ -147,12 +154,12 @@ const NearbyMap = ({ items, center, radiusKm, showsUserLocation }: Props) => {
       <View pointerEvents="box-none" style={styles.topBar}>
         <View style={[styles.countPill, floatingShadow, { backgroundColor: theme.colors.background }]}>
           <Text style={[styles.countText, { color: theme.colors.black }]}>
-            {`반경 ${radiusKm}km · ${items.length.toLocaleString()}곳`}
+            {t('반경 {km}km · {count}곳', { km: radiusKm, count: items.length.toLocaleString() })}
           </Text>
         </View>
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel="기준 위치로 돌아가기"
+          accessibilityLabel={t('기준 위치로 돌아가기')}
           activeOpacity={0.8}
           onPress={() => moveTo(regionForRadius(center, radiusKm * 1000))}
           style={[styles.roundButton, floatingShadow, { backgroundColor: theme.colors.background }]}
@@ -166,19 +173,19 @@ const NearbyMap = ({ items, center, radiusKm, showsUserLocation }: Props) => {
           <TouchableOpacity
             activeOpacity={0.85}
             accessibilityRole="button"
-            accessibilityLabel={`${activeItems[0].name} 자세히 보기`}
+            accessibilityLabel={t('{name} 자세히 보기', { name: heritageName(activeItems[0]) })}
             onPress={() => open(activeItems[0])}
             style={styles.singleRow}
           >
             {renderThumb(activeItems[0], styles.cardImage)}
             <View style={styles.cardBody}>
               <Text numberOfLines={2} style={[styles.cardName, { color: theme.colors.black }]}>
-                {activeItems[0].name}
+                {heritageName(activeItems[0])}
               </Text>
               <View style={styles.metaRow}>
                 {kindBadge(activeItems[0])}
                 <Text numberOfLines={1} style={[styles.region, { color: theme.colors.grey0 }]}>
-                  {[activeItems[0].city, activeItems[0].district].filter(Boolean).join(' ')}
+                  {formatRegion(activeItems[0].city, activeItems[0].district)}
                 </Text>
               </View>
               <View style={styles.distanceRow}>
@@ -200,7 +207,7 @@ const NearbyMap = ({ items, center, radiusKm, showsUserLocation }: Props) => {
             onPress={() => open(activeItems[0])}
             style={[styles.detailButton, { backgroundColor: theme.colors.primary }]}
           >
-            <Text style={styles.detailText}>자세히 보기</Text>
+            <Text style={styles.detailText}>{t('자세히 보기')}</Text>
             <Icon name="chevron-forward" size={16} color="#FFFFFF" />
           </TouchableOpacity>
         </View>
@@ -211,7 +218,7 @@ const NearbyMap = ({ items, center, radiusKm, showsUserLocation }: Props) => {
           <View style={styles.listHeader}>
             <View style={styles.listHeaderText}>
               <Text style={[styles.listTitle, { color: theme.colors.black }]}>
-                {`이 자리의 국가유산 ${activeItems.length}곳`}
+                {t('이 자리의 국가유산 {count}곳', { count: activeItems.length })}
               </Text>
               <Text style={[styles.listSub, { color: theme.colors.primary }]}>
                 {formatDistance(activeItems[0].distance)}
@@ -219,7 +226,7 @@ const NearbyMap = ({ items, center, radiusKm, showsUserLocation }: Props) => {
             </View>
             <TouchableOpacity
               accessibilityRole="button"
-              accessibilityLabel="닫기"
+              accessibilityLabel={t('닫기')}
               hitSlop={8}
               onPress={() => setActiveItems(null)}
             >
@@ -234,14 +241,14 @@ const NearbyMap = ({ items, center, radiusKm, showsUserLocation }: Props) => {
               <TouchableOpacity
                 activeOpacity={0.8}
                 accessibilityRole="button"
-                accessibilityLabel={`${item.name}, ${item.kind}`}
+                accessibilityLabel={`${heritageName(item)}, ${translate(item.kind)}`}
                 onPress={() => open(item)}
                 style={[styles.listRow, { borderColor: theme.colors.grey4 }]}
               >
                 {renderThumb(item, styles.listImage)}
                 <View style={styles.cardBody}>
                   <Text numberOfLines={1} style={[styles.listName, { color: theme.colors.black }]}>
-                    {item.name}
+                    {heritageName(item)}
                   </Text>
                   <View style={styles.metaRow}>{kindBadge(item)}</View>
                 </View>

@@ -2,6 +2,7 @@ import * as Location from 'expo-location';
 
 import { HERITAGE_KINDS } from '../constants/regions';
 import { distanceMeters, LatLng } from './geo';
+import { isEnglish } from '../i18n';
 
 const NATURAL_MONUMENT = '16';
 const VISIT_KINDS = HERITAGE_KINDS.map((kind) => kind.code);
@@ -65,6 +66,7 @@ export const checkVisit = async (target: LatLng, kdcd: string): Promise<VisitChe
 /** 1765411200000 → "2025.12.11" */
 export const formatVisitDate = (time: number) => {
   const date = new Date(time);
+  if (isEnglish) return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
   const pad = (value: number) => String(value).padStart(2, '0');
   return `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`;
 };

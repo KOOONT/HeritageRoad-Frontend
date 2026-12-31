@@ -9,6 +9,7 @@ import TitleContainer from '../../components/common/TitleContainer';
 import EraCards from '../../components/home/EraCards';
 import KindPicks from '../../components/home/KindPicks';
 import CuratedRoadCards from '../../components/roads/CuratedRoadCards';
+import { t } from '../../i18n';
 
 /** 둘러보기: 이름으로 찾거나 종류·시대·코스로 골라 본다. */
 const Explore = () => {
@@ -20,23 +21,23 @@ const Explore = () => {
       style={{ backgroundColor: theme.colors.grey5 }}
       contentContainerStyle={styles.content}
     >
-      <ScreenTitle title="둘러보기" />
+      <ScreenTitle title={t('둘러보기')} />
       <TouchableOpacity
         accessibilityRole="search"
-        accessibilityLabel="국가유산 검색"
+        accessibilityLabel={t('국가유산 검색')}
         activeOpacity={0.8}
         onPress={() => router.push('/search')}
         style={[styles.search, { backgroundColor: theme.colors.background }]}
       >
         <Icon name="search" size={20} color={theme.colors.grey0} />
         <Text lineBreakStrategyIOS="hangul-word" style={[styles.searchText, { color: theme.colors.grey0 }]}>
-          국가유산 이름으로 찾기
+          {t('국가유산 이름으로 찾기')}
         </Text>
       </TouchableOpacity>
       <KindPicks />
-      <TitleContainer title="추천 국보로드" titleSize={18} />
+      <TitleContainer title={t('추천 국보로드')} titleSize={18} />
       <CuratedRoadCards />
-      <TitleContainer title="시대별 둘러보기" titleSize={18} />
+      <TitleContainer title={t('시대별 둘러보기')} titleSize={18} />
       <EraCards />
     </ScrollView>
   );

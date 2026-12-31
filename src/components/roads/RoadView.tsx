@@ -13,6 +13,7 @@ import { useVisits } from '../../hooks/visits/useVisits';
 import { RoadStop } from '../../types';
 import { formatDistance } from '../../utils/geo';
 import { totalDistanceMeters } from '../../utils/road';
+import { t } from '../../i18n';
 
 export type RoadAction = { icon: string; label: string; onPress: () => void; destructive?: boolean };
 
@@ -74,14 +75,17 @@ const RoadView = ({ label, title, description, meta, stops, header, actions, foo
         <Text style={[styles.meta, { color: theme.colors.grey0 }]}>
           {meta ??
             (stops.length > 1
-              ? `${stops.length}곳 · 순서대로 이은 직선거리 ${formatDistance(total)}`
-              : `${stops.length}곳`)}
+              ? t('{count}곳 · 순서대로 이은 직선거리 {distance}', {
+                  count: stops.length,
+                  distance: formatDistance(total),
+                })
+              : t('{count}곳', { count: stops.length }))}
         </Text>
         {visitedCount > 0 && (
           <Text style={styles.visited}>
             {visitedCount === stops.length
-              ? `${stops.length}곳을 모두 다녀왔어요!`
-              : `${stops.length}곳 중 ${visitedCount}곳 방문`}
+              ? t('{count}곳을 모두 다녀왔어요!', { count: stops.length })
+              : t('{count}곳 중 {visitedCount}곳 방문', { count: stops.length, visitedCount })}
           </Text>
         )}
         {stops.length > 0 && (
@@ -94,7 +98,9 @@ const RoadView = ({ label, title, description, meta, stops, header, actions, foo
           >
             <Icon name="walk" size={20} color="#FFFFFF" />
             <Text style={styles.guideText}>
-              {progress === null ? '코스 따라가기' : `이어서 따라가기 (${progress + 1}/${stops.length})`}
+              {progress === null
+                ? t('코스 따라가기')
+                : t('이어서 따라가기 ({progress}/{count})', { progress: progress + 1, count: stops.length })}
             </Text>
           </TouchableOpacity>
         )}
@@ -128,7 +134,7 @@ const RoadView = ({ label, title, description, meta, stops, header, actions, foo
       </View>
 
       <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
-        <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>코스 순서</Text>
+        <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('코스 순서')}</Text>
         <RoadStopList stops={stops} onPressStop={openStop} />
       </View>
 

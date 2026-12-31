@@ -4,15 +4,16 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { RootState } from '../../redux/store';
 import { setTextScale } from '../../redux/slices/settingsSlice';
+import { t } from '../../i18n';
 
 const STORAGE_KEY = 'textScale:v1';
 
 /** 고를 수 있는 글자 크기. 휴대폰 설정의 글자 크기 위에 한 번 더 곱해진다. */
 export const TEXT_SCALES = [
-  { value: 0.9, label: '작게' },
-  { value: 1, label: '보통' },
-  { value: 1.15, label: '크게' },
-  { value: 1.3, label: '아주 크게' },
+  { value: 0.9, label: t('작게') },
+  { value: 1, label: t('보통') },
+  { value: 1.15, label: t('크게') },
+  { value: 1.3, label: t('아주 크게') },
 ];
 
 let loadPromise: Promise<number> | null = null;

@@ -3,6 +3,7 @@ import { PROVINCES } from '../constants/regions';
 import { heritageKey } from '../hooks/nearby/useThumbnails';
 import { HeritageLocation } from '../types';
 import { dateOfDay, hash } from './todayHeritage';
+import { isEnglish, translate } from '../i18n';
 
 /** 날짜 번호가 들어 있는 주. 월요일에 바뀐다. (날짜 번호 0은 1970년 1월 1일 목요일) */
 export const weekOfDay = (day: number) => Math.floor((day + 3) / 7);
@@ -16,15 +17,19 @@ export const isInWeek = (time: number, week: number) =>
 
 const shortDate = (day: number) => {
   const date = dateOfDay(day);
+  if (isEnglish) return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   return `${date.getMonth() + 1}.${date.getDate()}`;
 };
 
 /** "12.21 ~ 12.27" */
 export const formatWeek = (week: number) =>
-  `${shortDate(firstDayOfWeek(week))} ~ ${shortDate(firstDayOfWeek(week) + 6)}`;
+  `${shortDate(firstDayOfWeek(week))} ${isEnglish ? '–' : '~'} ${shortDate(firstDayOfWeek(week) + 6)}`;
 
 /** 그 주가 시작한 해 */
 export const yearOfWeek = (week: number) => dateOfDay(firstDayOfWeek(week)).getFullYear();
+
+/** 도장에 새긴 이름을 보여줄 언어로 바꾼다. 기록에는 '돌탑 · 경북'처럼 한국어로 남아 있다. */
+export const missionStampName = (name: string) => name.split(' · ').map(translate).join(' · ');
 
 /** 그 주의 주제와 지역. 모든 휴대폰에서 같다. */
 export const missionsOfWeek = (week: number) => {

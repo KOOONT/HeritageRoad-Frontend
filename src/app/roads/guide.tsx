@@ -13,6 +13,7 @@ import { useVisits } from '../../hooks/visits/useVisits';
 import { RoadGuide } from '../../types';
 import { distanceMeters, LatLng } from '../../utils/geo';
 import { stopKey } from '../../utils/road';
+import { t } from '../../i18n';
 
 /** 이보다 멀면 지도에 나와 장소를 같이 담지 않는다. (너무 작게 보인다) */
 const FIT_WITH_ME_M = 30000;
@@ -54,9 +55,9 @@ const RoadGuideScreen = () => {
       <View style={[styles.center, { backgroundColor: theme.colors.grey5 }]}>
         {loaded && (
           <>
-            <Text style={[styles.message, { color: theme.colors.black }]}>따라가는 코스가 없어요.</Text>
+            <Text style={[styles.message, { color: theme.colors.black }]}>{t('따라가는 코스가 없어요.')}</Text>
             <Button type="clear" onPress={() => router.replace('/roads')}>
-              코스 고르기
+              {t('코스 고르기')}
             </Button>
           </>
         )}
@@ -71,9 +72,9 @@ const RoadGuideScreen = () => {
     finish();
   };
   const confirmStop = () => {
-    Alert.alert('코스 그만 따라가기', '찍은 도장은 그대로 남아요.', [
-      { text: '계속 가기', style: 'cancel' },
-      { text: '그만하기', style: 'destructive', onPress: leave },
+    Alert.alert(t('코스 그만 따라가기'), t('찍은 도장은 그대로 남아요.'), [
+      { text: t('계속 가기'), style: 'cancel' },
+      { text: t('그만하기'), style: 'destructive', onPress: leave },
     ]);
   };
   const jumpTo = (next: number) => {
@@ -108,11 +109,11 @@ const RoadGuideScreen = () => {
         />
       ) : (
         <View style={[styles.card, styles.done, { backgroundColor: theme.colors.background }]}>
-          <Text style={[styles.doneTitle, { color: theme.colors.black }]}>코스를 마쳤어요!</Text>
+          <Text style={[styles.doneTitle, { color: theme.colors.black }]}>{t('코스를 마쳤어요!')}</Text>
           <Text style={[styles.doneText, { color: theme.colors.grey0 }]}>
             {visitedCount === stops.length
-              ? `${stops.length}곳 모두 도장을 찍었어요. 수고하셨어요.`
-              : `${stops.length}곳 중 ${visitedCount}곳에 도장을 찍었어요.`}
+              ? t('{count}곳 모두 도장을 찍었어요. 수고하셨어요.', { count: stops.length })
+              : t('{count}곳 중 {visitedCount}곳에 도장을 찍었어요.', { count: stops.length, visitedCount })}
           </Text>
           <View style={styles.doneButtons}>
             {visits.length > 0 && (
@@ -122,7 +123,7 @@ const RoadGuideScreen = () => {
                 onPress={() => router.push('/stamps')}
                 style={[styles.doneButton, { backgroundColor: theme.colors.grey5 }]}
               >
-                <Text style={[styles.doneButtonText, { color: theme.colors.black }]}>도장첩 보기</Text>
+                <Text style={[styles.doneButtonText, { color: theme.colors.black }]}>{t('도장첩 보기')}</Text>
               </TouchableOpacity>
             )}
             <TouchableOpacity
@@ -131,7 +132,7 @@ const RoadGuideScreen = () => {
               onPress={leave}
               style={[styles.doneButton, { backgroundColor: theme.colors.primary }]}
             >
-              <Text style={[styles.doneButtonText, { color: '#FFFFFF' }]}>마치기</Text>
+              <Text style={[styles.doneButtonText, { color: '#FFFFFF' }]}>{t('마치기')}</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -144,22 +145,22 @@ const RoadGuideScreen = () => {
           onPress={() => Linking.openSettings()}
           style={[styles.card, { backgroundColor: theme.colors.background }]}
         >
-          <Text style={[styles.noticeTitle, { color: theme.colors.black }]}>위치를 켜면 남은 거리가 보여요</Text>
+          <Text style={[styles.noticeTitle, { color: theme.colors.black }]}>{t('위치를 켜면 남은 거리가 보여요')}</Text>
           <Text style={[styles.noticeText, { color: theme.colors.grey0 }]}>
-            이 화면을 보는 동안에만 위치를 쓰고, 저장하거나 서버로 보내지 않아요. 눌러서 설정을 열 수 있어요.
+            {t('이 화면을 보는 동안에만 위치를 쓰고, 저장하거나 서버로 보내지 않아요. 눌러서 설정을 열 수 있어요.')}
           </Text>
         </TouchableOpacity>
       )}
 
       <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
-        <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>코스 순서</Text>
-        <Text style={[styles.hint, { color: theme.colors.grey0 }]}>장소를 누르면 그곳부터 따라가요</Text>
+        <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('코스 순서')}</Text>
+        <Text style={[styles.hint, { color: theme.colors.grey0 }]}>{t('장소를 누르면 그곳부터 따라가요')}</Text>
         <RoadStopList stops={stops} currentIndex={index} onPressStop={(_, pressed) => jumpTo(pressed)} />
       </View>
 
       {stop && (
         <TouchableOpacity accessibilityRole="button" onPress={confirmStop} style={styles.quit}>
-          <Text style={[styles.quitText, { color: theme.colors.grey0 }]}>코스 그만 따라가기</Text>
+          <Text style={[styles.quitText, { color: theme.colors.grey0 }]}>{t('코스 그만 따라가기')}</Text>
         </TouchableOpacity>
       )}
     </ScrollView>

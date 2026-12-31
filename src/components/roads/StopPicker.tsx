@@ -25,6 +25,9 @@ import { RoadStop } from '../../types';
 import { matchesHeritage, searchWords } from '../../utils/heritageSearch';
 import { stopKey } from '../../utils/road';
 import { isVisitPlace } from '../../utils/visit';
+import { t, translate } from '../../i18n';
+import { heritageName } from '../../i18n/heritage';
+import { formatRegion } from '../../utils/region';
 
 type Props = {
   visible: boolean;
@@ -36,7 +39,7 @@ type Props = {
 
 const SEARCH_LIMIT = 100;
 /** 저장한 곳이 없을 때 눌러 볼 수 있는 검색어 */
-const SUGGESTIONS = ['경주', '종로구', '부여', '공주', '안동', '경북 석탑'];
+const SUGGESTIONS = [t('경주'), t('종로구'), t('부여'), t('공주'), t('안동'), t('경북 석탑')];
 
 /**
  * 코스에 넣을 장소 고르기.
@@ -86,7 +89,7 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
     empty = (
       <TouchableOpacity style={styles.emptyBox} onPress={() => refetch()}>
         <Text style={[styles.emptyText, { color: theme.colors.grey0 }]}>
-          목록을 불러오지 못했어요. 눌러서 다시 시도
+          {t('목록을 불러오지 못했어요. 눌러서 다시 시도')}
         </Text>
       </TouchableOpacity>
     );
@@ -96,15 +99,15 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
         <Icon name={trimmed ? 'search-outline' : 'heart-outline'} size={36} color={theme.colors.grey3} />
         <Text style={[styles.emptyText, { color: theme.colors.grey0 }]}>
           {trimmed
-            ? '찾는 국가유산이 없어요.\n위치가 있고 찾아갈 수 있는 곳만 넣을 수 있어요.'
-            : '저장(♡)한 국가유산이 아직 없어요.\n이름이나 지역으로 찾거나, 지도에서 골라 보세요.'}
+            ? t('찾는 국가유산이 없어요.\n위치가 있고 찾아갈 수 있는 곳만 넣을 수 있어요.')
+            : t('저장(♡)한 국가유산이 아직 없어요.\n이름이나 지역으로 찾거나, 지도에서 골라 보세요.')}
         </Text>
         <View style={styles.suggestions}>
           {SUGGESTIONS.map((word) => (
             <TouchableOpacity
               key={word}
               accessibilityRole="button"
-              accessibilityLabel={`${word} 찾기`}
+              accessibilityLabel={t('{word} 찾기', { word })}
               activeOpacity={0.8}
               onPress={() => setQuery(word)}
               style={[styles.suggestion, { backgroundColor: theme.colors.grey5, borderColor: theme.colors.grey4 }]}
@@ -121,9 +124,11 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
         <View style={styles.header}>
-          <Text style={[styles.title, { color: theme.colors.black }]}>장소 추가</Text>
+          <Text style={[styles.title, { color: theme.colors.black }]}>{t('장소 추가')}</Text>
           <TouchableOpacity accessibilityRole="button" onPress={onClose} hitSlop={8}>
-            <Text style={[styles.done, { color: theme.colors.primary }]}>{`완료 (${selectedKeys.size})`}</Text>
+            <Text style={[styles.done, { color: theme.colors.primary }]}>
+              {t('완료 ({count})', { count: selectedKeys.size })}
+            </Text>
           </TouchableOpacity>
         </View>
         <View style={[styles.searchBox, { backgroundColor: theme.colors.grey4 }]}>
@@ -131,7 +136,7 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
           <TextInput
             value={query}
             onChangeText={setQuery}
-            placeholder="이름이나 지역으로 찾기 (예: 경주 석탑)"
+            placeholder={t('이름이나 지역으로 찾기 (예: 경주 석탑)')}
             placeholderTextColor={theme.colors.grey3}
             style={[styles.searchInput, { color: theme.colors.black }]}
             autoCorrect={false}
@@ -157,7 +162,7 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
                   color={on ? theme.colors.black : theme.colors.grey0}
                 />
                 <Text style={[styles.segmentText, { color: on ? theme.colors.black : theme.colors.grey0 }]}>
-                  {value === 'list' ? '목록' : '지도에서 고르기'}
+                  {value === 'list' ? t('목록') : t('지도에서 고르기')}
                 </Text>
               </TouchableOpacity>
             );
@@ -175,7 +180,10 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
               <TouchableOpacity
                 key={stopKey(stop)}
                 accessibilityRole="button"
-                accessibilityLabel={`코스 ${index + 1}번째 ${stop.name}, 눌러서 빼기`}
+                accessibilityLabel={t('코스 {index}번째 {name}, 눌러서 빼기', {
+                  index: index + 1,
+                  name: heritageName(stop),
+                })}
                 activeOpacity={0.8}
                 onPress={() => onToggle(stop)}
                 style={[styles.stripChip, { backgroundColor: theme.colors.grey5, borderColor: theme.colors.grey4 }]}
@@ -184,7 +192,7 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
                   <Text style={styles.stripNumberText}>{index + 1}</Text>
                 </View>
                 <Text numberOfLines={1} style={[styles.stripName, { color: theme.colors.black }]}>
-                  {stop.name}
+                  {heritageName(stop)}
                 </Text>
                 <Icon name="close" size={14} color={theme.colors.grey0} />
               </TouchableOpacity>
@@ -201,8 +209,13 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
           <>
             <Text style={[styles.sectionLabel, { color: theme.colors.grey0 }]}>
               {trimmed
-                ? `검색 결과 ${matches.length.toLocaleString()}곳${matches.length > SEARCH_LIMIT ? ` 중 앞 ${SEARCH_LIMIT}곳 · 지도에서 모두 보기` : ''}`
-                : '저장한 국가유산'}
+                ? matches.length > SEARCH_LIMIT
+                  ? t('검색 결과 {count}곳 중 앞 {limit}곳 · 지도에서 모두 보기', {
+                      count: matches.length.toLocaleString(),
+                      limit: SEARCH_LIMIT,
+                    })
+                  : t('검색 결과 {count}곳', { count: matches.length.toLocaleString() })
+                : t('저장한 국가유산')}
             </Text>
             <FlatList
               data={results}
@@ -219,7 +232,7 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
                     activeOpacity={0.7}
                     accessibilityRole="checkbox"
                     accessibilityState={{ checked: order > 0 }}
-                    accessibilityLabel={`${item.name}, ${item.kind}${order > 0 ? `, 코스 ${order}번째` : ''}`}
+                    accessibilityLabel={`${heritageName(item)}, ${translate(item.kind)}${order > 0 ? t(', 코스 {order}번째', { order }) : ''}`}
                     onPress={() => onToggle(item)}
                     style={[styles.row, order > 0 && { backgroundColor: theme.colors.grey5 }]}
                   >
@@ -232,14 +245,14 @@ const StopPicker = ({ visible, selected, onToggle, onClose }: Props) => {
                     )}
                     <View style={styles.rowBody}>
                       <Text numberOfLines={1} style={[styles.rowName, { color: theme.colors.black }]}>
-                        {item.name}
+                        {heritageName(item)}
                       </Text>
                       <View style={styles.metaRow}>
                         <View style={[styles.kindBadge, { borderColor: kindColor }]}>
-                          <Text style={[styles.kindText, { color: kindColor }]}>{item.kind}</Text>
+                          <Text style={[styles.kindText, { color: kindColor }]}>{translate(item.kind)}</Text>
                         </View>
                         <Text numberOfLines={1} style={[styles.rowMeta, { color: theme.colors.grey0 }]}>
-                          {[item.city, item.district].filter(Boolean).join(' ')}
+                          {formatRegion(item.city, item.district)}
                         </Text>
                       </View>
                     </View>

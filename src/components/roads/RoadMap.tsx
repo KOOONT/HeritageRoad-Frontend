@@ -8,6 +8,8 @@ import { useVisits } from '../../hooks/visits/useVisits';
 import { RoadStop } from '../../types';
 import { LatLng } from '../../utils/geo';
 import { stopKey } from '../../utils/road';
+import { t, translate } from '../../i18n';
+import { heritageName } from '../../i18n/heritage';
 
 type Props = {
   stops: RoadStop[];
@@ -82,8 +84,8 @@ const RoadMap = ({ stops, height = 260, onPressStop, currentIndex, focus, showsU
         <Marker
           key={stopKey(stop)}
           coordinate={coordinates[index]}
-          title={`${index + 1}. ${stop.name}`}
-          description={isVisited(stop) ? `${stop.kind} · 방문함` : stop.kind}
+          title={`${index + 1}. ${heritageName(stop)}`}
+          description={isVisited(stop) ? t('{kind} · 방문함', { kind: translate(stop.kind) }) : translate(stop.kind)}
           onCalloutPress={() => onPressStop?.(stop)}
           anchor={{ x: 0.5, y: 0.5 }}
           zIndex={index === currentIndex ? 1 : 0}

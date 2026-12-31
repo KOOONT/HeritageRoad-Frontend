@@ -8,6 +8,7 @@ import CuratedRoadCards from '../../components/roads/CuratedRoadCards';
 import { useRoads } from '../../hooks/roads/useRoads';
 import { formatDistance } from '../../utils/geo';
 import { totalDistanceMeters } from '../../utils/road';
+import { t } from '../../i18n';
 
 /** 나만의 국보로드: 내가 만든 코스 목록 */
 const Roads = () => {
@@ -23,7 +24,7 @@ const Roads = () => {
       headerRight: () => (
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel="새 코스 만들기"
+          accessibilityLabel={t('새 코스 만들기')}
           onPress={createRoad}
           style={styles.headerButton}
         >
@@ -43,9 +44,9 @@ const Roads = () => {
 
   const curated = (
     <View style={styles.curated}>
-      <Text style={[styles.curatedTitle, { color: theme.colors.black }]}>추천 국보로드</Text>
+      <Text style={[styles.curatedTitle, { color: theme.colors.black }]}>{t('추천 국보로드')}</Text>
       <Text style={[styles.curatedText, { color: theme.colors.grey0 }]}>
-        마음에 드는 코스를 내 코스로 저장하고 고쳐 써 보세요.
+        {t('마음에 드는 코스를 내 코스로 저장하고 고쳐 써 보세요.')}
       </Text>
       <CuratedRoadCards inset={12} />
     </View>
@@ -56,12 +57,12 @@ const Roads = () => {
       <ScrollView style={{ backgroundColor: theme.colors.grey5 }} contentContainerStyle={styles.emptyScroll}>
         <View style={styles.empty}>
           <Icon name="trail-sign-outline" size={44} color={theme.colors.grey3} />
-          <Text style={[styles.emptyTitle, { color: theme.colors.black }]}>아직 만든 코스가 없어요</Text>
+          <Text style={[styles.emptyTitle, { color: theme.colors.black }]}>{t('아직 만든 코스가 없어요')}</Text>
           <Text style={[styles.emptyText, { color: theme.colors.grey0 }]}>
-            {'가고 싶은 국가유산을 순서대로 묶어\n나만의 여행 코스를 만들고 친구에게 공유해 보세요.'}
+            {t('가고 싶은 국가유산을 순서대로 묶어\n나만의 여행 코스를 만들고 친구에게 공유해 보세요.')}
           </Text>
           <Button containerStyle={styles.button} onPress={createRoad}>
-            첫 코스 만들기
+            {t('첫 코스 만들기')}
           </Button>
         </View>
         {curated}
@@ -95,7 +96,9 @@ const Roads = () => {
                 {item.title}
               </Text>
               <Text style={[styles.cardMeta, { color: theme.colors.primary }]}>
-                {`${item.stops.length}곳${item.stops.length > 1 ? ` · 직선 ${formatDistance(total)}` : ''}`}
+                {item.stops.length > 1
+                  ? t('{count}곳 · 직선 {distance}', { count: item.stops.length, distance: formatDistance(total) })
+                  : t('{count}곳', { count: item.stops.length })}
               </Text>
               {Boolean(preview) && (
                 <Text numberOfLines={1} style={[styles.cardPreview, { color: theme.colors.grey0 }]}>

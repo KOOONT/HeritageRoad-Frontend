@@ -10,6 +10,8 @@ import { useVisits } from '../../hooks/visits/useVisits';
 import { Visit } from '../../types';
 import { formatDistance, LatLng } from '../../utils/geo';
 import { formatVisitDate, visitRadiusMeters } from '../../utils/visit';
+import { t } from '../../i18n';
+import { heritageName } from '../../i18n/heritage';
 
 type Props = {
   item: Omit<Visit, 'visitedAt'>;
@@ -33,9 +35,9 @@ const VisitCard = ({ item, location }: Props) => {
   };
 
   const confirmRemove = () => {
-    Alert.alert('도장 지우기', `'${item.name}' 방문 도장을 지울까요?`, [
-      { text: '취소', style: 'cancel' },
-      { text: '지우기', style: 'destructive', onPress: () => removeVisit(item) },
+    Alert.alert(t('도장 지우기'), t("'{name}' 방문 도장을 지울까요?", { name: heritageName(item) }), [
+      { text: t('취소'), style: 'cancel' },
+      { text: t('지우기'), style: 'destructive', onPress: () => removeVisit(item) },
     ]);
   };
 
@@ -45,23 +47,23 @@ const VisitCard = ({ item, location }: Props) => {
     return (
       <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
         <Animated.View style={[styles.stamp, { transform: [{ scale }, { rotate: '-10deg' }] }]}>
-          <Text style={styles.stampText}>방문</Text>
+          <Text style={styles.stampText}>{t('방문')}</Text>
         </Animated.View>
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel={`${formatVisitDate(visit.visitedAt)} 방문, 도장첩 보기`}
+          accessibilityLabel={t('{date} 방문, 도장첩 보기', { date: formatVisitDate(visit.visitedAt) })}
           activeOpacity={0.7}
           style={styles.body}
           onPress={() => router.push('/stamps')}
         >
-          <Text style={[styles.title, { color: theme.colors.black }]}>다녀온 곳이에요</Text>
+          <Text style={[styles.title, { color: theme.colors.black }]}>{t('다녀온 곳이에요')}</Text>
           <Text style={[styles.text, { color: theme.colors.grey0 }]}>
-            {`${formatVisitDate(visit.visitedAt)} · 도장첩 보기`}
+            {t('{date} · 도장첩 보기', { date: formatVisitDate(visit.visitedAt) })}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel="방문 도장 지우기"
+          accessibilityLabel={t('방문 도장 지우기')}
           hitSlop={10}
           onPress={confirmRemove}
         >
@@ -77,22 +79,24 @@ const VisitCard = ({ item, location }: Props) => {
         <Icon name="footsteps-outline" size={22} color={theme.colors.grey3} />
       </View>
       <View style={styles.body}>
-        <Text style={[styles.title, { color: theme.colors.black }]}>지금 여기 계신가요?</Text>
+        <Text style={[styles.title, { color: theme.colors.black }]}>{t('지금 여기 계신가요?')}</Text>
         <Text style={[styles.text, { color: theme.colors.grey0 }]}>
-          {`${formatDistance(visitRadiusMeters(item.kdcd)).replace('.0', '')} 안에서 방문 도장을 찍어요`}
-          {item.kdcd === '16' && '\n들어갈 수 없는 곳도 있으니 먼저 확인해 주세요'}
+          {t('{distance} 안에서 방문 도장을 찍어요', {
+            distance: formatDistance(visitRadiusMeters(item.kdcd)).replace('.0', ''),
+          })}
+          {item.kdcd === '16' && t('\n들어갈 수 없는 곳도 있으니 먼저 확인해 주세요')}
         </Text>
       </View>
       <TouchableOpacity
         accessibilityRole="button"
-        accessibilityLabel="방문 도장 찍기"
+        accessibilityLabel={t('방문 도장 찍기')}
         accessibilityState={{ busy: checking }}
         activeOpacity={0.8}
         disabled={checking}
         onPress={onStamp}
         style={styles.button}
       >
-        {checking ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.buttonText}>도장 찍기</Text>}
+        {checking ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.buttonText}>{t('도장 찍기')}</Text>}
       </TouchableOpacity>
     </View>
   );

@@ -1,0 +1,4 @@
+{
+  "NSLocationWhenInUseUsageDescription": "Your location is used to show heritage sites near you by distance, make a route for your time, show the distance left while you follow a route, and check that you are nearby when you collect a visit stamp. It is used only on your device and is never sent to a server.",
+  "NSPhotoLibraryAddUsageDescription": "Used to save your visit map image to the Photos app."
+}

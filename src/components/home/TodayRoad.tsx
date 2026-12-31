@@ -7,6 +7,9 @@ import { useRouter } from 'expo-router'
 import { HeritageItem } from '../../types'
 import NetworkImage from '../common/NetworkImage'
 import { prefetchImageUrls } from '../../utils/imagePrefetch'
+import { pick, translate } from '../../i18n';
+import { itemName } from '../../i18n/heritage';
+import { formatRegion } from '../../utils/region';
 
 /** 홈 첫 화면에 오늘 할 일과 이야기까지 보이도록 정한 높이 */
 const CARD_HEIGHT = 260;
@@ -81,11 +84,11 @@ const TodayRoad = () => {
               lineBreakStrategyIOS="hangul-word"
               maxFontSizeMultiplier={1.6}
             >
-              {item.ccbaMnm1}
+              {itemName(item)}
             </Text>
             <Text style={styles.ccbaCtcdNm} numberOfLines={2} maxFontSizeMultiplier={1.6}>
-              {[item.ccbaCtcdNm, item.ccsiName].filter(Boolean).join(' ')}
-              {item.ccmaName ? `·${item.ccmaName}` : ''}
+              {formatRegion(item.ccbaCtcdNm, item.ccsiName)}
+              {translate(item.ccmaName) ? `${pick('·', ' · ')}${translate(item.ccmaName)}` : ''}
             </Text>
           </View>
         </NetworkImage>

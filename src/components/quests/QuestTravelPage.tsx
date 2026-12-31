@@ -8,9 +8,11 @@ import { QuestChapter } from '../../constants/quests';
 import { STAMP_COLOR } from '../../constants/ui';
 import { useWatchLocation } from '../../hooks/guide/useWatchLocation';
 import { useVisits } from '../../hooks/visits/useVisits';
-import { openKakaoDirections } from '../../utils/directions';
+import { openDirections } from '../../utils/directions';
 import { distanceMeters, formatDistance } from '../../utils/geo';
 import { isWithin } from '../../utils/visit';
+import { t } from '../../i18n';
+import { heritageName } from '../../i18n/heritage';
 
 type Props = {
   chapter: QuestChapter;
@@ -38,19 +40,19 @@ const QuestTravelPage = ({ chapter, label, first, onOpen }: Props) => {
   const arrived = distance !== null && isWithin(distance, position?.accuracy, ARRIVED_M);
   const visited = isVisited(stop);
 
-  let headline = '거리를 알 수 없어요';
-  let caption = '길찾기는 그대로 쓸 수 있어요';
+  let headline = t('거리를 알 수 없어요');
+  let caption = t('길찾기는 그대로 쓸 수 있어요');
   if (arrived) {
-    headline = '도착했어요';
-    caption = visited ? '이제 이야기를 열 수 있어요' : '방문 도장도 함께 찍혀요';
+    headline = t('도착했어요');
+    caption = visited ? t('이제 이야기를 열 수 있어요') : t('방문 도장도 함께 찍혀요');
   } else if (distance !== null) {
     headline = formatDistance(distance);
-    caption = '여기서 직선거리예요. 실제 길은 조금 더 멀어요';
+    caption = t('여기서 직선거리예요. 실제 길은 조금 더 멀어요');
   } else if (rough) {
-    caption = "휴대폰 설정에서 이 앱의 '정확한 위치'를 켜 주세요";
+    caption = t('휴대폰 설정에서 이 앱의 \'정확한 위치\'를 켜 주세요');
   } else if (status === 'locating') {
-    headline = '위치 찾는 중…';
-    caption = '하늘이 보이는 곳에서 더 빨라요';
+    headline = t('위치 찾는 중…');
+    caption = t('하늘이 보이는 곳에서 더 빨라요');
   }
 
   const open = async () => {
@@ -79,7 +81,9 @@ const QuestTravelPage = ({ chapter, label, first, onOpen }: Props) => {
           lineBreakStrategyIOS="hangul-word"
           style={[styles.title, { color: theme.colors.black }]}
         >
-          {`${stop.name}에서 ${first ? '첫' : '다음'} 이야기가 열려요`}
+          {first
+            ? t('{name}에서 첫 이야기가 열려요', { name: heritageName(stop) })
+            : t('{name}에서 다음 이야기가 열려요', { name: heritageName(stop) })}
         </Text>
 
         <View style={[styles.distance, { backgroundColor: theme.colors.grey5 }]}>
@@ -104,21 +108,21 @@ const QuestTravelPage = ({ chapter, label, first, onOpen }: Props) => {
             buttonStyle={styles.buttonBody}
             titleStyle={styles.buttonText}
           >
-            {visited ? '이야기 열기' : '도장 찍고 이야기 열기'}
+            {visited ? t('이야기 열기') : t('도장 찍고 이야기 열기')}
           </Button>
         ) : (
           <>
             <Button
-              onPress={() => openKakaoDirections(stop.name, stop.lat, stop.lng)}
+              onPress={() => openDirections(stop.name, stop.lat, stop.lng)}
               containerStyle={styles.button}
               buttonStyle={styles.buttonBody}
               titleStyle={styles.buttonText}
             >
-              길찾기
+              {t('길찾기')}
             </Button>
             <TouchableOpacity accessibilityRole="button" hitSlop={8} onPress={open} style={styles.skip}>
               <Text lineBreakStrategyIOS="hangul-word" style={[styles.skipText, { color: theme.colors.grey0 }]}>
-                도착 확인 없이 이야기 열기
+                {t('도착 확인 없이 이야기 열기')}
               </Text>
             </TouchableOpacity>
           </>
@@ -131,14 +135,14 @@ const QuestTravelPage = ({ chapter, label, first, onOpen }: Props) => {
             onPress={() => Linking.openSettings()}
             style={[styles.notice, { backgroundColor: theme.colors.grey5 }]}
           >
-            <Text style={[styles.noticeTitle, { color: theme.colors.black }]}>위치를 켜면 도착을 알려드려요</Text>
+            <Text style={[styles.noticeTitle, { color: theme.colors.black }]}>{t('위치를 켜면 도착을 알려드려요')}</Text>
             <Text lineBreakStrategyIOS="hangul-word" style={[styles.noticeText, { color: theme.colors.grey0 }]}>
-              이 화면을 보는 동안에만 위치를 쓰고, 저장하거나 서버로 보내지 않아요. 눌러서 설정을 열 수 있어요.
+              {t('이 화면을 보는 동안에만 위치를 쓰고, 저장하거나 서버로 보내지 않아요. 눌러서 설정을 열 수 있어요.')}
             </Text>
           </TouchableOpacity>
         )}
 
-        {(arrived ? [] : [chapter.travelNote, '걸을 때는 화면 대신 길을 봐 주세요.']).map(
+        {(arrived ? [] : [chapter.travelNote, t('걸을 때는 화면 대신 길을 봐 주세요.')]).map(
           (note) =>
             note && (
               <View key={note} style={styles.note}>

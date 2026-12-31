@@ -10,6 +10,9 @@ import { DEFAULT_ROAD_TITLE, MAX_ROAD_STOPS, MAX_ROAD_TITLE, useRoads } from '..
 import { useHeritageLocations } from '../../hooks/nearby/useHeritageLocations';
 import { RoadStop } from '../../types';
 import { resolveStops, stopKey } from '../../utils/road';
+import { t, translate } from '../../i18n';
+import { heritageName } from '../../i18n/heritage';
+import { formatRegion } from '../../utils/region';
 
 /**
  * 코스 만들기·고치기.
@@ -41,7 +44,7 @@ const RoadEdit = () => {
 
   const save = () => {
     if (stops.length === 0) {
-      Alert.alert('장소를 추가해 주세요', '코스에는 한 곳 이상 들어가야 해요.');
+      Alert.alert(t('장소를 추가해 주세요'), t('코스에는 한 곳 이상 들어가야 해요.'));
       return;
     }
     const saved = saveRoad({ id: existing?.id, title, stops });
@@ -54,10 +57,10 @@ const RoadEdit = () => {
 
   useLayoutEffect(() => {
     navigation.setOptions({
-      title: existing ? '코스 편집' : '새 코스',
+      title: existing ? t('코스 편집') : t('새 코스'),
       headerRight: () => (
         <TouchableOpacity accessibilityRole="button" onPress={save} hitSlop={8} style={styles.headerButton}>
-          <Text style={[styles.headerSave, { color: theme.colors.primary }]}>저장</Text>
+          <Text style={[styles.headerSave, { color: theme.colors.primary }]}>{t('저장')}</Text>
         </TouchableOpacity>
       ),
     });
@@ -70,7 +73,7 @@ const RoadEdit = () => {
       return;
     }
     if (stops.length >= MAX_ROAD_STOPS) {
-      Alert.alert('더 넣을 수 없어요', `코스에는 최대 ${MAX_ROAD_STOPS}곳까지 넣을 수 있어요.`);
+      Alert.alert(t('더 넣을 수 없어요'), t('코스에는 최대 {max}곳까지 넣을 수 있어요.', { max: MAX_ROAD_STOPS }));
       return;
     }
     setStops((prev) => [...prev, stop]);
@@ -92,7 +95,7 @@ const RoadEdit = () => {
     <View style={[styles.container, { backgroundColor: theme.colors.grey5 }]}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
-          <Text style={[styles.label, { color: theme.colors.grey0 }]}>코스 이름</Text>
+          <Text style={[styles.label, { color: theme.colors.grey0 }]}>{t('코스 이름')}</Text>
           <TextInput
             value={title}
             onChangeText={setTitle}
@@ -103,19 +106,19 @@ const RoadEdit = () => {
             returnKeyType="done"
           />
           <Text style={[styles.hint, { color: theme.colors.grey3 }]}>
-            공유하면 링크를 받은 사람 누구나 코스 이름을 볼 수 있어요.
+            {t('공유하면 링크를 받은 사람 누구나 코스 이름을 볼 수 있어요.')}
           </Text>
         </View>
 
         <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
           <View style={styles.sectionHeader}>
-            <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>코스 순서</Text>
+            <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('코스 순서')}</Text>
             <Text style={[styles.count, { color: theme.colors.grey0 }]}>{`${stops.length} / ${MAX_ROAD_STOPS}`}</Text>
           </View>
 
           {stops.length === 0 && (
             <Text style={[styles.emptyText, { color: theme.colors.grey0 }]}>
-              아래 버튼으로 가고 싶은 곳을 넣어 보세요. 넣은 순서대로 코스가 만들어져요.
+              {t('아래 버튼으로 가고 싶은 곳을 넣어 보세요. 넣은 순서대로 코스가 만들어져요.')}
             </Text>
           )}
 
@@ -126,21 +129,21 @@ const RoadEdit = () => {
               </View>
               <View style={styles.stopBody}>
                 <Text numberOfLines={1} style={[styles.stopName, { color: theme.colors.black }]}>
-                  {stop.name}
+                  {heritageName(stop)}
                 </Text>
                 <Text
                   numberOfLines={1}
                   style={[styles.stopMeta, { color: KIND_COLORS[stop.kdcd] ?? theme.colors.grey0 }]}
                 >
-                  {stop.kind}
+                  {translate(stop.kind)}
                   <Text
                     style={{ color: theme.colors.grey0 }}
-                  >{`  ${[stop.city, stop.district].filter(Boolean).join(' ')}`}</Text>
+                  >{`  ${formatRegion(stop.city, stop.district)}`}</Text>
                 </Text>
               </View>
               <TouchableOpacity
                 accessibilityRole="button"
-                accessibilityLabel={`${stop.name} 앞으로`}
+                accessibilityLabel={t('{name} 앞으로', { name: heritageName(stop) })}
                 disabled={index === 0}
                 onPress={() => move(index, -1)}
                 hitSlop={4}
@@ -150,7 +153,7 @@ const RoadEdit = () => {
               </TouchableOpacity>
               <TouchableOpacity
                 accessibilityRole="button"
-                accessibilityLabel={`${stop.name} 뒤로`}
+                accessibilityLabel={t('{name} 뒤로', { name: heritageName(stop) })}
                 disabled={index === stops.length - 1}
                 onPress={() => move(index, 1)}
                 hitSlop={4}
@@ -164,7 +167,7 @@ const RoadEdit = () => {
               </TouchableOpacity>
               <TouchableOpacity
                 accessibilityRole="button"
-                accessibilityLabel={`${stop.name} 빼기`}
+                accessibilityLabel={t('{name} 빼기', { name: heritageName(stop) })}
                 onPress={() => remove(index)}
                 hitSlop={4}
                 style={styles.iconButton}
@@ -181,7 +184,7 @@ const RoadEdit = () => {
             style={[styles.addButton, { borderColor: theme.colors.primary }]}
           >
             <Icon name="add" size={20} color={theme.colors.primary} />
-            <Text style={[styles.addText, { color: theme.colors.primary }]}>장소 추가</Text>
+            <Text style={[styles.addText, { color: theme.colors.primary }]}>{t('장소 추가')}</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

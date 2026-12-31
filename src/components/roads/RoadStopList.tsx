@@ -11,6 +11,9 @@ import { useVisits } from '../../hooks/visits/useVisits';
 import { RoadStop } from '../../types';
 import { formatDistance } from '../../utils/geo';
 import { legDistanceMeters, stopKey } from '../../utils/road';
+import { t, translate } from '../../i18n';
+import { heritageName } from '../../i18n/heritage';
+import { formatRegion } from '../../utils/region';
 
 type Props = {
   stops: RoadStop[];
@@ -36,13 +39,13 @@ const RoadStopList = ({ stops, onPressStop, currentIndex }: Props) => {
             {leg !== null && (
               <View style={styles.leg}>
                 <View style={[styles.legLine, { backgroundColor: theme.colors.grey4 }]} />
-                <Text style={[styles.legText, { color: theme.colors.grey0 }]}>{`직선 ${formatDistance(leg)}`}</Text>
+                <Text style={[styles.legText, { color: theme.colors.grey0 }]}>{t('직선 {distance}', { distance: formatDistance(leg) })}</Text>
               </View>
             )}
             <TouchableOpacity
               activeOpacity={0.8}
               accessibilityRole="button"
-              accessibilityLabel={`${index + 1}번째, ${stop.name}, ${stop.kind}${visited ? ', 방문함' : ''}`}
+              accessibilityLabel={[t('{index}번째', { index: index + 1 }), heritageName(stop), translate(stop.kind), visited && t('방문함')].filter(Boolean).join(', ')}
               accessibilityState={{ selected: index === currentIndex }}
               onPress={() => onPressStop(stop, index)}
               style={[styles.row, index === currentIndex && { backgroundColor: theme.colors.grey5 }]}
@@ -53,16 +56,16 @@ const RoadStopList = ({ stops, onPressStop, currentIndex }: Props) => {
               <NetworkImage uri={thumbnails[stopKey(stop)]} style={styles.image} proxyWidth={240} />
               <View style={styles.body}>
                 <Text numberOfLines={2} style={[styles.name, { color: theme.colors.black }]}>
-                  {stop.name}
+                  {heritageName(stop)}
                 </Text>
                 <Text numberOfLines={1} style={[styles.meta, { color: theme.colors.grey0 }]}>
-                  <Text style={{ color: kindColor, fontWeight: 'bold' }}>{stop.kind}</Text>
-                  {`  ${[stop.city, stop.district].filter(Boolean).join(' ')}`}
+                  <Text style={{ color: kindColor, fontWeight: 'bold' }}>{translate(stop.kind)}</Text>
+                  {`  ${formatRegion(stop.city, stop.district)}`}
                 </Text>
               </View>
               {visited && (
                 <View style={styles.visited}>
-                  <Text style={styles.visitedText}>방문</Text>
+                  <Text style={styles.visitedText}>{t('방문')}</Text>
                 </View>
               )}
               <Icon name="chevron-forward" size={18} color={theme.colors.grey3} />

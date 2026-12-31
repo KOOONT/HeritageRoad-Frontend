@@ -1,14 +1,16 @@
 import { HeritageLocation, RoadStop } from '../types';
 import { distanceMeters, LatLng } from './geo';
 import { stopKey } from './road';
+import { t } from '../i18n';
+import { cityName, districtName } from '../i18n/heritage';
 
 export type PlanTime = 'short' | 'half' | 'day';
 export type PlanTravel = 'walk' | 'car';
 
 export const PLAN_TIMES: { id: PlanTime; label: string; minutes: number }[] = [
-  { id: 'short', label: '2시간', minutes: 120 },
-  { id: 'half', label: '반나절', minutes: 240 },
-  { id: 'day', label: '하루', minutes: 480 },
+  { id: 'short', label: t('2시간'), minutes: 120 },
+  { id: 'half', label: t('반나절'), minutes: 240 },
+  { id: 'day', label: t('하루'), minutes: 480 },
 ];
 
 /** 처음 자리에서 이만큼 안에 있는 곳만 고른다. (km) */
@@ -226,17 +228,21 @@ export const formatMinutes = (minutes: number) => {
   const rounded = Math.max(10, Math.round(minutes / 10) * 10);
   const hours = Math.floor(rounded / 60);
   const rest = rounded % 60;
-  return `약 ${[hours > 0 && `${hours}시간`, rest > 0 && `${rest}분`].filter(Boolean).join(' ')}`;
+  if (hours === 0) return t('약 {minutes}분', { minutes: rest });
+  return rest === 0
+    ? t('약 {hours}시간', { hours })
+    : t('약 {hours}시간 {minutes}분', { hours, minutes: rest });
 };
 
 /** 코스 이름: '종로구 반나절 코스'. 지역을 골랐으면 그 이름, 아니면 가장 많이 나온 시군구를 쓴다. */
 export const planTitle = (stops: RoadStop[], time: PlanTime, region?: string) => {
   const counts = new Map<string, number>();
   stops.forEach((stop) => {
-    const name = (stop.district || stop.city).trim();
+    const name = districtName(stop.city, stop.district).trim() || cityName(stop.city);
     counts.set(name, (counts.get(name) ?? 0) + 1);
   });
   const [top] = [...counts.entries()].sort((a, b) => b[1] - a[1]);
   const label = PLAN_TIMES.find((item) => item.id === time)!.label;
-  return [region ?? top?.[0], label, '코스'].filter(Boolean).join(' ');
+  const place = region ?? top?.[0];
+  return place ? t('{place} {time} 코스', { place, time: label }) : t('{time} 코스', { time: label });
 };

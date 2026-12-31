@@ -7,6 +7,7 @@ import { KIND_COLORS } from '../common/HeritageRow';
 import TitleContainer from '../common/TitleContainer';
 import HeritageList from './HeritageList';
 import { HERITAGE_KINDS } from '../../constants/regions';
+import { pick, t } from '../../i18n';
 
 const LISTS: Record<string, { queryKey: string; url: string }> = {
   '11': { queryKey: 'national', url: 'api/home-random-heritage-list' },
@@ -25,11 +26,14 @@ const KindPicks = () => {
   return (
     <>
       <TitleContainer
-        title="종류별 추천"
+        title={t('종류별 추천')}
         titleSize={18}
-        sideButton={`${kind.label} 전체보기`}
+        sideButton={t('{label} 전체보기', { label: kind.label })}
         buttonPress={() =>
-          router.push({ pathname: '/viewAll/[kdcd]', params: { kdcd: kind.code, title: `${kind.label} 전체보기` } })
+          router.push({
+            pathname: '/viewAll/[kdcd]',
+            params: { kdcd: kind.code, title: t('{label} 전체보기', { label: kind.label }) },
+          })
         }
       />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
@@ -57,7 +61,7 @@ const styles = StyleSheet.create({
   },
   // 종류를 바꿔도 아래 내용이 움직이지 않게 목록의 높이를 잡아 둔다.
   list: {
-    minHeight: 210,
+    minHeight: pick(210, 246),
   },
 });
 

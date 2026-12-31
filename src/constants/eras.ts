@@ -1,3 +1,5 @@
+import { localize, pick } from '../i18n';
+
 /**
  * 시대별 둘러보기. code는 국가유산청 시대 코드(ccbaPcd1)이고, 백엔드 /api/heritage-search?era= 로 넘긴다.
  * 한 시대에 코드가 여럿이면(예: 삼국시대 → 신라·백제·고구려·가야) 화면에서 나라를 골라 본다.
@@ -17,7 +19,7 @@ export type Era = {
   defaultKind: string;
 };
 
-export const ERAS: Era[] = [
+export const ERAS: Era[] = localize([
   {
     id: 'prehistory',
     name: '선사시대',
@@ -92,12 +94,12 @@ export const ERAS: Era[] = [
     ],
     defaultKind: '13',
   },
-];
+]);
 
 export const findEra = (id?: string) => ERAS.find((era) => era.id === id) ?? ERAS[0];
 
 export const ERA_KINDS = [
-  { code: '11', label: '국보' },
-  { code: '12', label: '보물' },
-  { code: '13', label: '사적' },
+  { code: '11', label: pick('국보', 'National Treasures') },
+  { code: '12', label: pick('보물', 'Treasures') },
+  { code: '13', label: pick('사적', 'Historic Sites') },
 ];

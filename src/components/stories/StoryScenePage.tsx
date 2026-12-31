@@ -9,6 +9,8 @@ import { openHeritageDetail } from '../common/HeritageRow';
 import NetworkImage from '../common/NetworkImage';
 import { StoryScene } from '../../constants/stories';
 import { RoadStop } from '../../types';
+import { t } from '../../i18n';
+import { heritageName } from '../../i18n/heritage';
 
 type Props = {
   scene: StoryScene;
@@ -36,14 +38,14 @@ const StoryScenePage = ({ scene, place, textScale }: Props) => {
         {place && (
           <TouchableOpacity
             accessibilityRole="button"
-            accessibilityLabel={`${place.name} 자세히 보기`}
+            accessibilityLabel={t('{name} 자세히 보기', { name: heritageName(place) })}
             activeOpacity={0.7}
             hitSlop={8}
             onPress={() => openHeritageDetail(router, place)}
             style={styles.place}
           >
             <Icon name="location-sharp" size={15} color={theme.colors.primary} />
-            <Text style={[styles.placeText, { color: theme.colors.primary }]}>{place.name}</Text>
+            <Text style={[styles.placeText, { color: theme.colors.primary }]}>{heritageName(place)}</Text>
             <Icon name="chevron-forward" size={14} color={theme.colors.primary} />
           </TouchableOpacity>
         )}
@@ -69,7 +71,7 @@ const StoryScenePage = ({ scene, place, textScale }: Props) => {
         <BasisLabel basis={scene.basis} style={styles.basis} />
         {scene.look && (
           <View style={[styles.look, { backgroundColor: theme.colors.grey5 }]}>
-            <Text style={[styles.lookTitle, { color: theme.colors.black }]}>눈여겨보세요</Text>
+            <Text style={[styles.lookTitle, { color: theme.colors.black }]}>{t('눈여겨보세요')}</Text>
             <Text
               lineBreakStrategyIOS="hangul-word"
               style={{ color: theme.colors.black, fontSize: 15 * textScale, lineHeight: 23 * textScale }}

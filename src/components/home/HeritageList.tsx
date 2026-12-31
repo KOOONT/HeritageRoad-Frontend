@@ -8,6 +8,8 @@ import { HeritageItem } from '../../types'
 import NetworkImage from '../common/NetworkImage'
 import { prefetchImageUrls } from '../../utils/imagePrefetch'
 import { formatRegion } from '../../utils/region'
+import { pick } from '../../i18n';
+import { itemName } from '../../i18n/heritage';
 
 const HeritageList = ({queryKey, url}: {queryKey: string, url: string}) => {
   const { theme } = useTheme();
@@ -73,11 +75,11 @@ const HeritageList = ({queryKey, url}: {queryKey: string, url: string}) => {
     >
       <NetworkImage uri={item.imageUrl} style={styles.image} proxyWidth={360} />
       <Text 
-        numberOfLines={1} ellipsizeMode="tail"
+        numberOfLines={pick(1, 2)} ellipsizeMode="tail"
         maxFontSizeMultiplier={CARD_TEXT_SCALE}
         style={[styles.ccbaMnm1, {color: theme.colors.black}]}
       >
-        {item.ccbaMnm1}
+        {itemName(item)}
       </Text>
       <Text
         numberOfLines={1}
@@ -122,7 +124,8 @@ const styles = StyleSheet.create({
   },
   itemContainer: { 
     width: 160, 
-    height: 210,
+    // 영어 이름은 길어서 두 줄까지 보여준다.
+    height: pick(210, 246),
     marginRight: 10,
   },
   image: {

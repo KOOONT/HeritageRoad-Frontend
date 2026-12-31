@@ -4,10 +4,11 @@ import { useTheme } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 import { PLAN_TIMES, PlanTime, PlanTravel } from '../../utils/coursePlan';
+import { t } from '../../i18n';
 
 const TRAVELS: { id: PlanTravel; label: string; icon: string }[] = [
-  { id: 'walk', label: '걸어서', icon: 'walk' },
-  { id: 'car', label: '차로', icon: 'car' },
+  { id: 'walk', label: t('걸어서'), icon: 'walk' },
+  { id: 'car', label: t('차로'), icon: 'car' },
 ];
 
 type SegmentProps<T extends string> = {
@@ -59,7 +60,7 @@ const PlanOptions = ({ from, time, travel, onChangeTime, onChangeTravel }: Props
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
       <Text lineBreakStrategyIOS="hangul-word" style={[styles.question, { color: theme.colors.black }]}>
-        {`${from}에서 출발해요. 시간이 얼마나 있나요?`}
+        {t('{from}에서 출발해요. 시간이 얼마나 있나요?', { from })}
       </Text>
       <Segment items={PLAN_TIMES} value={time} onChange={onChangeTime} />
       <Segment items={TRAVELS} value={travel} onChange={onChangeTravel} />

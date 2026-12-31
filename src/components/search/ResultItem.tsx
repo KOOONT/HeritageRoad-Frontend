@@ -4,29 +4,37 @@ import { HeritageItem } from '../../types';
 import { useTheme } from '@rneui/themed';
 import { useRouter } from 'expo-router';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import { openHeritageDetail } from '../common/HeritageRow';
 import NetworkImage from '../common/NetworkImage';
 import { formatRegion } from '../../utils/region';
+import { translate } from '../../i18n';
+import { itemName } from '../../i18n/heritage';
 
 const ResultItem = ({ item, showCode } : { item: HeritageItem, showCode: boolean }) => {
   const { theme } = useTheme();
   const router = useRouter();
 
-  const getDetail = (id: string, name: string, kdcd: string, ctcd: string, cityName: string, guName: string) => {
-    //push to detail page
-    router.push(`/details/${id}?name=${name}&kdcd=${kdcd}&ctcd=${ctcd}&cityName=${cityName}&guName=${guName}`);
-  }
-
   return (
     <TouchableOpacity 
-      onPress={() => getDetail(item.ccbaAsno, item.ccbaMnm1, item.ccbaKdcd, item.ccbaCtcd, item.ccbaCtcdNm, item.ccsiName)}
+      onPress={() =>
+        openHeritageDetail(router, {
+          kdcd: item.ccbaKdcd,
+          asno: item.ccbaAsno,
+          ctcd: item.ccbaCtcd,
+          name: item.ccbaMnm1,
+          kind: item.ccmaName,
+          city: item.ccbaCtcdNm,
+          district: item.ccsiName,
+        })
+      }
       activeOpacity={0.7}
     >
       <View style={styles.container}>
         <NetworkImage uri={item.imageUrl} style={styles.image} proxyWidth={180} />
         <View style={styles.textContainer}>
-          <Text style={[styles.title, {color: theme.colors.black}]}>{item.ccbaMnm1}</Text>
+          <Text style={[styles.title, {color: theme.colors.black}]}>{itemName(item)}</Text>
           <Text style={[styles.subtitle, { color: theme.colors.grey0 }]}>
-            {`${formatRegion(item.ccbaCtcdNm, item.ccsiName)}${showCode ? `, ${item.ccmaName}` : ''}`}
+            {`${formatRegion(item.ccbaCtcdNm, item.ccsiName)}${showCode ? `, ${translate(item.ccmaName)}` : ''}`}
           </Text>
         </View>
       </View>

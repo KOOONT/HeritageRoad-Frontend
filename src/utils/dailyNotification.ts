@@ -4,6 +4,9 @@ import * as Notifications from 'expo-notifications';
 import { HeritageRowItem } from '../components/common/HeritageRow';
 import { HeritageLocation } from '../types';
 import { dateOfDay, dayNumberOf, treasureOfDay } from './todayHeritage';
+import { t } from '../i18n';
+import { heritageName } from '../i18n/heritage';
+import { formatRegion } from './region';
 
 /** 미리 예약해 두는 날 수. 앱을 열 때마다 다시 채운다. (iOS는 한 앱에 64개까지만 예약할 수 있다) */
 export const SCHEDULE_DAYS = 30;
@@ -35,7 +38,7 @@ export const requestNotificationPermission = async (): Promise<PermissionResult>
 const ensureChannel = async () => {
   if (Platform.OS !== 'android') return;
   await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-    name: '오늘의 국보',
+    name: t('오늘의 국보'),
     importance: Notifications.AndroidImportance.DEFAULT,
   });
 };
@@ -63,12 +66,14 @@ const scheduleAll = async (order: HeritageLocation[], hour: number) => {
 
     const { kdcd, asno, ctcd, name, kind, city, district } = item;
     const heritage: HeritageRowItem = { kdcd, asno, ctcd, name, kind, city, district };
-    const region = [city, district].filter(Boolean).join(' ');
+    const region = formatRegion(city, district);
     await Notifications.scheduleNotificationAsync({
       identifier: `${ID_PREFIX}${day}`,
       content: {
-        title: `오늘의 국보 · ${name}`,
-        body: region ? `${region}에 있는 국보예요. 눌러서 이야기를 읽어 보세요.` : '눌러서 이야기를 읽어 보세요.',
+        title: t('오늘의 국보 · {name}', { name: heritageName(item) }),
+        body: region
+          ? t('{region}에 있는 국보예요. 눌러서 이야기를 읽어 보세요.', { region })
+          : t('눌러서 이야기를 읽어 보세요.'),
         data: { heritage },
         sound: true,
       },

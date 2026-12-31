@@ -19,9 +19,14 @@ export default {
     slug: "heritage-road",
     description: "가까운 국보·보물·사적을 찾고 가고 싶은 곳을 저장할 수 있는 국가유산 여행 앱입니다.",
     sdkVersion: "51.0.0",
-    version: "1.3.0",
+    version: "1.4.0",
     orientation: "portrait",
     icon: "./assets/icon.png",
+    // 위치·사진 권한 안내를 휴대폰 언어에 맞춰 보여준다. 아래 한국어 안내를 바꾸면 이 파일들도 함께 바꾼다.
+    locales: {
+      ko: "./assets/locales/ko.json",
+      en: "./assets/locales/en.json",
+    },
     splash: {
       image: "./assets/splash.png",
       resizeMode: "contain",
@@ -47,6 +52,10 @@ export default {
       associatedDomains: ["applinks:api.heritageload.store"],
       infoPlist: {
         ITSAppUsesNonExemptEncryption: false,
+        // 한국어가 아닌 휴대폰에서는 영어로 보여준다. (src/i18n)
+        CFBundleDevelopmentRegion: "en",
+        CFBundleLocalizations: ["ko", "en"],
+        CFBundleAllowMixedLocalizations: true,
         // 방문 지도를 공유할 때 '이미지 저장'을 고르면 필요하다. 사진을 읽지는 않는다.
         NSPhotoLibraryAddUsageDescription: "방문 지도 이미지를 사진 앱에 저장하기 위해 사용합니다.",
       },

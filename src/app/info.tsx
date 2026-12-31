@@ -1,22 +1,30 @@
 import React from 'react';
-import { Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTheme } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
+import Chip from '../components/common/Chip';
+import { canChangeLanguage, changeLanguage, Language, language, t } from '../i18n';
 
 const DATA_SOURCES = [
   {
-    label: '국가유산청 국가유산 정보',
+    label: t('국가유산청 국가유산 정보'),
     url: 'https://www.khs.go.kr',
   },
   {
-    label: '한국관광공사 TourAPI',
+    label: t('한국관광공사 TourAPI'),
     url: 'https://api.visitkorea.or.kr',
   },
   {
-    label: '공공데이터포털',
+    label: t('공공데이터포털'),
     url: 'https://www.data.go.kr',
   },
+];
+
+// 언어 이름은 어느 언어로 보고 있어도 알아볼 수 있게 그 언어로 쓴다.
+const LANGUAGES: { code: Language; label: string }[] = [
+  { code: 'ko', label: '한국어' },
+  { code: 'en', label: 'English' },
 ];
 
 const SUPPORT_EMAIL = 'gkwk56@gmail.com';
@@ -30,6 +38,11 @@ const Info = () => {
     Linking.openURL(url);
   };
 
+  const chooseLanguage = (next: Language) => {
+    if (next === language) return;
+    changeLanguage(next).catch(() => Alert.alert(t('언어를 바꿨어요'), t('앱을 완전히 닫았다가 다시 열어 주세요.')));
+  };
+
   const openMail = () => {
     Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=Heritage%20Road%20Support`);
   };
@@ -39,42 +52,50 @@ const Info = () => {
       <View style={[styles.header, { backgroundColor: theme.colors.background }]}>
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel="뒤로가기"
+          accessibilityLabel={t('뒤로가기')}
           activeOpacity={0.7}
           onPress={() => router.back()}
           style={styles.backButton}
         >
           <Icon name="chevron-back" size={24} color={theme.colors.black} />
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: theme.colors.black }]}>앱 정보</Text>
+        <Text style={[styles.headerTitle, { color: theme.colors.black }]}>{t('앱 정보')}</Text>
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
+        {canChangeLanguage && (
+          <View style={[styles.section, { backgroundColor: theme.colors.background }]}>
+            <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('언어')}</Text>
+            <View style={styles.languages}>
+              {LANGUAGES.map((item) => (
+                <Chip
+                  key={item.code}
+                  label={item.label}
+                  selected={item.code === language}
+                  onPress={() => chooseLanguage(item.code)}
+                />
+              ))}
+            </View>
+          </View>
+        )}
+
         <View style={[styles.section, { backgroundColor: theme.colors.background }]}>
           <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>Heritage Road</Text>
           <Text style={[styles.body, { color: theme.colors.black }]}>
-            Heritage Road는 국보·보물·사적·명승·천연기념물 등 국가유산 정보를 공공데이터로 정리해 보여주고, 가까운
-            국가유산을 찾아 저장할 수 있는 앱입니다.
+            {t('Heritage Road는 국보·보물·사적·명승·천연기념물 등 국가유산 정보를 공공데이터로 정리해 보여주고, 가까운 국가유산을 찾아 저장할 수 있는 앱입니다.')}
           </Text>
         </View>
 
         <View style={[styles.section, { backgroundColor: theme.colors.background }]}>
-          <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>개인정보 처리방침</Text>
+          <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('개인정보 처리방침')}</Text>
           <Text style={[styles.body, { color: theme.colors.black }]}>
-            이 앱은 회원가입을 받지 않으며 이름, 전화번호, 이메일, 현재 위치와 같은 개인정보를 서버에
-            저장하지 않습니다. 검색 기록, 저장한 국가유산 목록, 만든 코스, 방문 도장은 사용자의 기기 내부
-            저장소에만 저장되며, 앱에서 삭제할 수 있습니다. '이야기 속으로'와 '이번 주 미션'의
-            기록도 기기에만 저장되며, 앱을 삭제하면 지워집니다.
+            {t('이 앱은 회원가입을 받지 않으며 이름, 전화번호, 이메일, 현재 위치와 같은 개인정보를 서버에 저장하지 않습니다. 검색 기록, 저장한 국가유산 목록, 만든 코스, 방문 도장은 사용자의 기기 내부 저장소에만 저장되며, 앱에서 삭제할 수 있습니다. \'이야기 속으로\'와 \'이번 주 미션\'의 기록도 기기에만 저장되며, 앱을 삭제하면 지워집니다.')}
           </Text>
           <Text style={[styles.body, { color: theme.colors.black }]}>
-            '내 주변 국가유산'을 보거나 '시간에 맞춘 코스'를 만들거나 코스를 따라가거나 '이야기 속으로'를 걸으며
-            하거나 방문 도장을 찍을 때만 앱 사용 중 위치 권한을 요청합니다. 현재 위치는 기기 안에서 국가유산까지의
-            거리를 계산하고 가까운 곳을 묶어 코스를 만드는 데만 쓰이며 서버로 전송되거나 저장되지 않습니다.
-            위치 권한을 허용하지 않아도 지역을 직접 골라 국가유산을 둘러볼 수 있습니다. 지도는 플랫폼의 기본 지도
-            기능(iOS에서는 Apple Maps)을 사용합니다.
+            {t('\'내 주변 국가유산\'을 보거나 \'시간에 맞춘 코스\'를 만들거나 코스를 따라가거나 \'이야기 속으로\'를 걸으며 하거나 방문 도장을 찍을 때만 앱 사용 중 위치 권한을 요청합니다. 현재 위치는 기기 안에서 국가유산까지의 거리를 계산하고 가까운 곳을 묶어 코스를 만드는 데만 쓰이며 서버로 전송되거나 저장되지 않습니다. 위치 권한을 허용하지 않아도 지역을 직접 골라 국가유산을 둘러볼 수 있습니다. 지도는 플랫폼의 기본 지도 기능(iOS에서는 Apple Maps)을 사용합니다.')}
           </Text>
           <Text style={[styles.body, { color: theme.colors.black }]}>
-            '오늘의 국보' 알림은 사용자가 켰을 때만 휴대폰 안에서 예약되며, 알림을 위해 서버로 보내는 정보는 없습니다.
+            {t('\'오늘의 국보\' 알림은 사용자가 켰을 때만 휴대폰 안에서 예약되며, 알림을 위해 서버로 보내는 정보는 없습니다.')}
           </Text>
           <TouchableOpacity
             accessibilityRole="link"
@@ -82,13 +103,13 @@ const Info = () => {
             onPress={() => openUrl(PRIVACY_POLICY_URL)}
             style={styles.linkRow}
           >
-            <Text style={[styles.linkText, { color: theme.colors.primary }]}>개인정보 처리방침 전문</Text>
+            <Text style={[styles.linkText, { color: theme.colors.primary }]}>{t('개인정보 처리방침 전문')}</Text>
             <Icon name="open-outline" size={16} color={theme.colors.primary} />
           </TouchableOpacity>
         </View>
 
         <View style={[styles.section, { backgroundColor: theme.colors.background }]}>
-          <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>데이터 출처</Text>
+          <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('데이터 출처')}</Text>
           {DATA_SOURCES.map((source) => (
             <TouchableOpacity
               key={source.url}
@@ -104,14 +125,14 @@ const Info = () => {
         </View>
 
         <View style={[styles.section, { backgroundColor: theme.colors.background }]}>
-          <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>문의 및 지원</Text>
+          <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('문의 및 지원')}</Text>
           <TouchableOpacity
             accessibilityRole="link"
             activeOpacity={0.7}
             onPress={() => openUrl(SUPPORT_URL)}
             style={styles.linkRow}
           >
-            <Text style={[styles.linkText, { color: theme.colors.primary }]}>지원 페이지</Text>
+            <Text style={[styles.linkText, { color: theme.colors.primary }]}>{t('지원 페이지')}</Text>
             <Icon name="open-outline" size={16} color={theme.colors.primary} />
           </TouchableOpacity>
           <TouchableOpacity
@@ -130,6 +151,11 @@ const Info = () => {
 };
 
 const styles = StyleSheet.create({
+  languages: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginTop: 4,
+  },
   container: {
     flex: 1,
   },

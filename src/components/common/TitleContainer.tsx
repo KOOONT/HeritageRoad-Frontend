@@ -1,6 +1,7 @@
 import React from 'react'
 import { StyleSheet, TouchableOpacity, View, Text } from 'react-native'
 import { useTheme } from '@rneui/themed'
+import { pick } from '../../i18n';
 
 interface TitleContainerProps {
   title: string;
@@ -39,6 +40,8 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     flexDirection: 'row',
+    // 영어는 낱말 중간에서 끊기지 않게, 자리가 모자라면 버튼을 다음 줄로 내린다.
+    flexWrap: pick('nowrap', 'wrap'),
     justifyContent: 'space-between',
     alignItems: 'center',
     marginTop: 20,

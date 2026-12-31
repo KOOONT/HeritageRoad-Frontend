@@ -7,15 +7,20 @@ import { useRouter } from 'expo-router';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 import { selectSearchData } from '../redux/selectors/searchSelectors';
-import { HeritageAll } from '../types';
+import { HeritageAll, HeritageItem } from '../types';
 
 import HistoryList from '../components/search/HistoryList';
 import Recommend from '../components/search/Recommend';
 import SearchResultList from '../components/search/SearchResultList';
 import useSearchHistory from '../hooks/search/useSearchHistory';
 import useDebounce from '../hooks/search/useDebounce';
+import { useThumbnailMap } from '../hooks/nearby/useThumbnails';
+import { searchEnglish, searchesInApp } from '../utils/heritageSearch';
 import Chip from '../components/common/Chip';
 import { PROVINCES, Province, splitProvince } from '../constants/regions';
+import { t, translate } from '../i18n';
+
+const itemKey = (item: HeritageItem) => `${item.ccbaKdcd}-${item.ccbaAsno}-${item.ccbaCtcd}`;
 
 const Search = () => {
   const { theme } = useTheme();
@@ -43,6 +48,11 @@ const Search = () => {
     queryFn: async ({ pageParam = 1 }): Promise<HeritageAll> => {
       if (!hasSearch) return { totalCnt: 0, heritageItems: [] }; // 검색어도 지역도 없으면 빈 결과를 반환
 
+      if (searchesInApp(keyword)) {
+        const found = searchEnglish(keyword, region?.codes);
+        return { totalCnt: found.length, heritageItems: found.slice((pageParam - 1) * pageUnit, pageParam * pageUnit) };
+      }
+
       const params = new URLSearchParams({ page: String(pageParam), size: String(pageUnit) });
       if (keyword) params.set('q', keyword);
       if (region) params.set('region', region.code);
@@ -63,6 +73,11 @@ const Search = () => {
     initialPageParam: 1
   });
   
+  // 앱 안에서 찾은 결과에는 사진 주소가 없어서 따로 받아 온다.
+  const items = data?.pages.flatMap((page) => page.heritageItems) ?? [];
+  const thumbnailOf = useThumbnailMap(items.filter((item) => !item.imageUrl).map(itemKey));
+  const results = items.map((item) => (item.imageUrl ? item : { ...item, imageUrl: thumbnailOf(itemKey(item)) ?? '' }));
+
   // 스크롤이 끝에 도달했을 때 호출되는 함수
   const handleLoadMore = () => {
     if (isSuccess && data) {
@@ -120,7 +135,7 @@ const Search = () => {
         </TouchableOpacity>
         
         <SearchBar
-          placeholder="지역, 국가유산을 검색해주세요."
+          placeholder={t('지역, 국가유산을 검색해주세요.')}
           onChangeText={handleChangeText}
           value={searchQuery}
           lightTheme={theme.mode === "light"}
@@ -139,9 +154,9 @@ const Search = () => {
         contentContainerStyle={styles.regionRow}
         keyboardShouldPersistTaps="handled"
       >
-        <Chip label="전국" selected={!region} onPress={() => chooseRegion(null)} />
+        <Chip label={t('전국')} selected={!region} onPress={() => chooseRegion(null)} />
         {PROVINCES.map((item) => (
-          <Chip key={item.code} label={item.name} selected={region?.code === item.code} onPress={() => chooseRegion(item)} />
+          <Chip key={item.code} label={translate(item.name)} selected={region?.code === item.code} onPress={() => chooseRegion(item)} />
         ))}
       </ScrollView>
       {searchQuery || chipRegion ? (
@@ -149,7 +164,7 @@ const Search = () => {
           isLoading={isLoading} 
           isError={isError} 
           isSuccess={isSuccess} 
-          data={data?.pages.flatMap(page => page.heritageItems) || []}
+          data={results}
           handleLoadMore={handleLoadMore}
           isFetchingNextPage={isFetchingNextPage}
         />

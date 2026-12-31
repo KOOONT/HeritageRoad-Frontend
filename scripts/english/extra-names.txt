@@ -1,0 +1,275 @@
+11-0003430000000-51|Jukseoru Pavilion, Samcheok
+11-0003440000000-38|Yeongnamnu Pavilion, Miryang
+11-0003480000000-34|Five-story Stone Pagoda of Magoksa Temple, Gongju
+11-0003490000000-36|Stupa of Master Jeogin at Taeansa Temple, Gokseong
+11-0003510000000-37|Cheongje Reservoir Steles, Yeongcheon
+11-0003520000000-34|Five-story Stone Pagoda at Bowonsa Temple Site, Seosan
+11-0003530000000-37|Five-story Stone Pagoda at Gaesimsa Temple Site, Yecheon
+11-0003540000000-31|Bronze Bell of Bongseonsa Temple, Namyangju
+11-0003550000000-35|Gwanghallu Pavilion, Namwon
+11-0003560000000-52|Gilt-bronze Portable Shrine of Cheoneunsa Temple, Gurye
+12-0002690000100-11|Transcription of the Lotus Sutra in Silver on Indigo Paper, Volume 1
+12-0005680000300-34|Relics of Patriot Yun Bong-gil (1976)
+12-0006520000000-37|Manuscripts of Yi Hyeong-sang
+12-0009210000300-21|Collected Poems of Jinsilju (2015)
+12-0009360000200-11|Lotus Sutra, Volumes 6-7 (1987-2)
+12-0011930000300-11|Newly Collated Ritual Text for the Repentance of Great Compassion
+12-0012190000300-21|Sutra of Perfect Enlightenment (Korean Translation), Volumes 1 and 2
+12-0012810000400-26|Comprehensive Mirror to Aid in Government, Volumes 226-229
+12-0013340000100-22|Documents of Righteous Army Leader U Bae-seon - Record of Military Merit
+12-0013340000200-22|Documents of Righteous Army Leader U Bae-seon - Letters of Appointment
+12-0014300000200-31|Painting of the Royal Banquet at Bongsudang Hall
+12-0014650000200-24|Collected Works of Yi Sung-in, Doeunseonsaengjip (2024)
+12-0015180000200-21|Sutra of Perfect Enlightenment
+12-0016830000100-31|Album of Calligraphy by Jeong Yak-yong, Dasan Sagyeongcheop
+12-0016850000100-11|Calligraphy by Kim Jeong-hui, Eulogy for Layman Mukso
+12-0019460000000-22|Album of Royal Letters in Korean Script, Sinhancheop (Gon)
+12-0019470000000-33|Album of Royal Letters to Princess Sukmyeong
+12-0021190000000-45|Geungnakbojeon Hall of Biamsa Temple, Sejong
+12-0021200000000-34|Daeungjeon Hall of Gapsa Temple, Gongju
+12-0021210000000-37|Beomjongnu Pavilion of Daegoksa Temple, Uiseong
+12-0021220000000-36|Palmabi Stele, Suncheon
+12-0021290000000-35|Hanpungnu Pavilion, Muju
+12-0021300000000-31|Stupa at Hoeamsa Temple Site, Yangju
+12-0021310000000-37|Daeungjeon Hall of Songnimsa Temple, Chilgok
+12-0021320000000-22|Geungnakjeon Hall of Donghwasa Temple, Daegu
+12-0021330000000-22|Sumajejeon Hall of Donghwasa Temple, Daegu
+12-0021430000000-37|Flagpole Supports of Bunhwangsa Temple, Gyeongju
+12-0021510000000-11|Gyeonggeundang and Okcheopdang Halls of the Office of Royal Genealogy
+12-0021520000000-22|Seonhwadang Hall of the Gyeongsang Provincial Office, Daegu
+12-0021530000000-31|Sueojangdae Command Post of Namhansanseong Fortress
+12-0021540000000-31|Yeonmugwan Hall of Namhansanseong Fortress
+12-0021550000000-31|Main Hall of the Anseong Guesthouse
+12-0021560000000-51|Chilsadang Hall, Gangneung
+12-0021570000000-32|Seonhwadang Hall of the Gangwon Provincial Office, Wonju
+12-0021580000000-38|Giseonggwan Hall, Geoje
+12-0021720000000-37|Mubyeonnu Pavilion of Oksanseowon Confucian Academy, Gyeongju
+12-0021780000000-37|Placenta Chamber of King Injong, Yeongcheon
+12-0021820000000-37|Cheongamjeong Pavilion, Bonghwa
+12-0021830000000-37|Anyangnu Pavilion of Buseoksa Temple, Yeongju
+12-0021840000000-37|Bell Pavilion of Buseoksa Temple, Yeongju
+12-0021850000000-31|Sungnyeoljeon Shrine of Namhansanseong Fortress
+12-0021860000000-32|Changjeolsa Shrine, Yeongwol
+12-0021870000000-33|Secheonjae Ritual House, Yeongdong
+12-0021880000000-36|Memorial Pavilion for Two Loyal Subjects of the Yeosan Song Clan, Goheung
+12-0021890000000-36|Chuwondang Shrine of the Haenam Yun Clan, Gangjin
+12-0021900000000-36|Yeongmodang Shrine of the Haenam Yun Clan, Gangjin
+12-0021910000000-35|Main Shrine of Jogyeongmyo, Jeonju
+12-0021920000000-37|Sangdaram House, Pohang
+12-0021930000000-35|Residential Quarters of the Gimje Magistrate
+12-0021940000000-37|East and West Three-story Stone Pagodas at the Presumed Yeombulsa Temple Site, Gyeongju
+12-0022010000000-36|Iljumun Gate of Seonamsa Temple, Suncheon
+12-0022020000000-37|Bonghwangmun Gate of Bongamsa Temple, Mungyeong
+12-0022030000000-36|Iljumun Gate of Cheoneunsa Temple, Gurye
+12-0022040000000-22|Bonghwangmun Gate of Donghwasa Temple, Daegu
+12-0022050000000-38|Jabangnu Pavilion of Okcheonsa Temple, Goseong
+12-0022060000000-37|Daesannu Pavilion, Sangju
+12-0022070000000-31|Daegwangmyeongjeon Hall of Bongguksa Temple, Seongnam
+12-0022080000000-35|Stupa of Master Pyeonun at Silsangsa Temple, Namwon
+12-0022200000000-36|Daeungbojeon Hall of Baengnyeonsa Temple, Gangjin
+12-0022320000000-38|Honghamun Gate of Haeinsa Temple, Hapcheon
+12-0022330000000-38|Iljumun Gate of Yongchusa Temple, Hamyang
+12-0022340000000-36|Iljumun Gate of Taeansa Temple, Gokseong
+12-0022350000000-38|Iljumun Gate of Ssanggyesa Temple, Hadong
+12-0022360000000-22|Jaunmun Gate of Yongyeonsa Temple, Dalseong
+12-0022370000000-36|Jogyemun Gate of Songgwangsa Temple, Suncheon
+12-0022500000000-51|Daejeokgwangjeon Hall of Sutasa Temple, Hongcheon
+12-0022510000000-35|Geumgangmun Gate of Songgwangsa Temple, Wanju
+12-0022520000000-33|Cheonwangmun Gate of Beopjusa Temple, Boeun
+12-0022530000000-38|Cheonwangmun Gate of Tongdosa Temple, Yangsan
+12-0022540000000-36|Sacheonwangmun Gate of Songgwangsa Temple, Suncheon
+12-0022550000000-36|Cheonwangmun Gate of Hwaeomsa Temple, Gurye
+12-0022560000000-36|Cheonwangmun Gate of Bulgapsa Temple, Yeonggwang
+12-0022570000000-37|Cheonwangmun Gate of Bogyeongsa Temple, Pohang
+12-0022580000000-37|Cheonwangmun Gate of Jikjisa Temple, Gimcheon
+12-0022590000000-34|Geungnakbojeon Hall of Munsusa Temple, Seosan
+12-0022660000000-35|Daeungjeon Hall of Munsusa Temple, Gochang
+12-0022670000000-37|Gaunnu Pavilion of Gounsa Temple, Uiseong
+12-0022720000000-37|Yonggyejeong Pavilion, Pohang
+12-0022730000000-37|Bunokjeong Pavilion, Pohang
+12-0022740000000-37|Five-story Stone Pagoda of Bogyeongsa Temple, Pohang
+12-0023020000000-37|Eungjinjeon Hall of Gwangheungsa Temple, Andong
+12-0023090000000-31|Daeungjeon Hall of Cheongwonsa Temple, Anseong
+12-0023100000000-31|Buddhist Painting of Hyeondeungsa Temple, Gapyeong (Amitabha Buddha Preaching)
+12-0023110000000-35|Stone Seated Vairocana Buddha at Jingusa Temple Site, Imsil
+12-0023120000000-38|Stone Seated Sakyamuni Buddha Triad and Excavated Relics of Sinheungsa Temple, Yangsan
+12-0023130000000-31|First Drafts of Park Ji-won's Jehol Diary, Yeolha Ilgi
+12-0023140000000-52|Chimgyeru Pavilion of Songgwangsa Temple, Suncheon
+12-0023150000000-37|Deokhwiru Pavilion of Bongjeongsa Temple, Andong
+12-0023160000000-31|Cheonboru Pavilion of Yongjusa Temple, Hwaseong
+12-0023170000000-11|Celadon Tray with Inlaid Twin Dragon and Chrysanthemum Design
+12-0023180000000-34|Portrait of Yu Hyo-geol and Case
+12-0023190000000-11|Buncheong Flat Bottle with Incised Line Design
+12-0023200000000-21|Murals in Daeungjeon Hall of Beomeosa Temple, Busan
+12-0023210000000-35|Mural of Avalokitesvara Bodhisattva in Daeungbojeon Hall of Naesosa Temple, Buan
+12-0023220000000-35|Wooden Standing Avalokitesvara and Ksitigarbha Bodhisattvas of Wibongsa Temple, Wanju
+12-0023230000000-52|Paintings of Indra and Heavenly Dragons of Heungguksa Temple, Yeosu
+12-0023240000000-31|Geungnakjeon Hall of Hyeondeungsa Temple, Gapyeong
+12-0023250000000-33|Birojeon Hall of Gagyeonsa Temple, Goesan
+12-0023260000000-35|Yeongsanjeon Hall of Seonunsa Temple, Gochang
+12-0023270000000-52|Wontongjeon Hall of Seonamsa Temple, Suncheon
+12-0023280000000-52|Eungjindang Hall of Songgwangsa Temple, Suncheon
+12-0023290000000-37|Eungjinjeon Hall of Girimsa Temple, Gyeongju
+12-0023300000000-34|Muryangsugak Hall of Yeongcheonam Hermitage, Geumsan
+12-0023310000000-34|Seolseondang Hall of Janggoksa Temple, Cheongyang
+12-0023320000000-35|Seolseondang Hall and Living Quarters of Naesosa Temple, Buan
+12-0023330000000-35|Jeonghyewon Hall of Sungnimsa Temple, Iksan
+12-0023340000000-37|Daeseongjeon Shrine of Yean Hyanggyo Confucian School, Andong
+12-0023350000000-35|Iron Seated Buddha at Jingusa Temple Site, Imsil
+12-0023360000000-11|Album of Landscape and Figure Paintings by Yi Gyeong-yun
+12-0023370000000-51|Wooden Seated Indra and Excavated Relics of Sangwonsa Temple, Pyeongchang
+12-0023380000000-11|Collected Works of Jeong Do-jeon, Sambongseonsaengjip, Volume 1 (2026-1)
+12-0023390000000-11|First Tripitaka Koreana Edition of the Yogacarabhumi Sastra, Volume 3
+12-0023400000000-35|Royal Certificate of Appointment for An Seong
+12-0023410000000-34|Daegwangjeon Hall of Sinansa Temple, Geumsan
+12-0023420000000-51|Seated Sakyamuni Buddha Triad, Sixteen Arhats and Excavated Relics of Sangwonsa Temple, Pyeongchang
+12-0023430000000-52|Paintings of the Fifty-three Buddhas of Songgwangsa Temple, Suncheon
+12-0023440000000-34|Bronze Bell of Magoksa Temple, Gongju
+12-0023450000000-11|Dharani Sutra of the Buddha's Crown Heart (Chinese and Korean Text)
+12-0023460000000-37|Daeungjeon Hall of Geodongsa Temple, Yeongcheon
+12-0023470000000-38|Daeungjeon Hall of Unheungsa Temple, Goseong
+12-0023480000000-31|Buddhist Painting of Yongyeonsa Temple, Dalseong (The Vulture Peak Assembly)
+12-0023490000000-37|Buddhist Painting of Gounsa Temple, Uiseong (Amitabha Buddha Preaching)
+12-0023500000000-37|Painting of the Thousand-armed Avalokitesvara of Gounsa Temple, Uiseong
+12-0023510000000-52|Wooden Seated Sakyamuni Buddha Triad and Excavated Relics of Yeonheungsa Temple, Yeonggwang
+12-0023520000000-31|Wooden Seated Sakyamuni Buddha Triad of Chiljangsa Temple, Anseong
+12-0023530000000-52|Wooden Seated Ksitigarbha Bodhisattva of Yeongcheonsa Temple, Naju
+12-0023540000000-11|Bak Tongsa, a Chinese Conversation Textbook
+12-0023550000000-37|Books and Documents of Dosanseowon Confucian Academy
+12-0023560000000-34|Chwidu and Geompa Roof Ornaments Excavated from Yangjam-ri, Taean
+13-0005380000000-22|Site of the Gyeongsang Provincial Office, Daegu
+13-0005390000000-21|Ancient Tombs in Yeonsan-dong, Busan
+13-0005400000000-34|Nogangseowon Confucian Academy, Nonsan
+13-0005410000000-35|Archaeological Site in Jungmak-dong, Buan
+13-0005420000000-35|Ancient Tombs in Yugok-ri and Durak-ri, Namwon
+13-0005430000000-35|Ancient Tombs in Eunseon-ri and Dogye-ri, Jeongeup
+13-0005440000000-22|Ancient Tombs in Guam-dong, Daegu
+13-0005450000000-35|Former Gunsan Customs Office
+13-0005460000000-21|Provisional Capital Presidential Residence, Busan
+13-0005470000000-38|Ancient Tombs in Gyeseong, Changnyeong
+13-0005480000000-37|Bunhwangsa Temple Site, Gyeongju
+13-0005490000000-37|Garden Pond Site in Guhwang-dong, Gyeongju
+13-0005500000000-11|Simujang House of Han Yong-un
+13-0005510000000-35|Celadon Kiln Site in Dotong-ri, Jinan
+13-0005520000000-35|Ancient Tombs in Dongchon-ri, Jangsu
+13-0005530000000-32|Hangyesanseong Fortress, Inje
+13-0005550000000-37|Ancient Tombs in Geumseong-myeon, Uiseong
+13-0005560000000-23|Gyeyangsanseong Fortress, Incheon
+13-0005570000000-23|Palmido Lighthouse, Incheon
+13-0005580000000-11|Site of Uijeongbu, the State Council of Joseon
+13-0005600000000-34|Anheungjinseong Fortress, Taean
+13-0005620000000-32|Government Office Site of Samcheok Dohobu
+13-0005630000000-35|Mujang Site of the Donghak Peasant Uprising, Gochang
+13-0005640000000-37|Pyoambong Peak Area of Geumgangsan Mountain, Gyeongju (2022)
+13-0005650000000-51|Temple Site in Heungjeon-ri, Samcheok
+13-0005660000000-36|Archaeological Site in Eungyong-ri and Taemok-ri, Damyang
+13-0005670000000-35|Ungchi Battlefield of the Japanese Invasions of Korea
+13-0005680000100-31|Second Beacon Route - Cheollimsan Beacon Site, Seongnam
+13-0005680000200-31|Second Beacon Route - Seokseongsan Beacon Site, Yongin
+13-0005680000300-33|Second Beacon Route - Soisan Beacon Site, Danyang
+13-0005680000400-33|Second Beacon Route - Mangiseong Beacon Site, Eumseong
+13-0005680000500-33|Second Beacon Route - Ohyeon Beacon Site, Jecheon
+13-0005680000600-33|Second Beacon Route - Masan Beacon Site, Chungju
+13-0005680000700-37|Second Beacon Route - Jeopohyeon Beacon Site, Gyeongju
+13-0005680000800-37|Second Beacon Route - Bongjisan Beacon Site, Andong
+13-0005680000900-37|Second Beacon Route - Seongsan Beacon Site, Yeongcheon
+13-0005680001000-37|Second Beacon Route - Seonghwangdang Beacon Site, Yeongcheon
+13-0005680001100-37|Second Beacon Route - Yeoeum-dong Beacon Site, Yeongcheon
+13-0005680001200-37|Second Beacon Route - Gyeranhyeon Beacon Site, Uiseong
+13-0005680001300-38|Second Beacon Route - Wicheon Beacon Site, Yangsan
+13-0005680001400-26|Second Beacon Route - Burosan Beacon Site, Ulsan
+13-0005690000000-32|Geonbongsa Temple Site, Goseong
+13-0005710000000-35|Chimnyeongsanseong Fortress, Jangsu
+13-0005720000100-36|Fifth Beacon Route - Dolsando Beacon Site, Yeosu
+13-0005720000200-36|Fifth Beacon Route - Mabuksan Beacon Site, Goheung
+13-0005720000300-36|Fifth Beacon Route - Janggisan Beacon Site, Goheung
+13-0005720000400-36|Fifth Beacon Route - Jeonilsan Beacon Site, Jangheung
+13-0005720000500-36|Fifth Beacon Route - Jwagoksan Beacon Site, Haenam
+13-0005720000600-36|Fifth Beacon Route - Dalmasan Beacon Site, Haenam
+13-0005720000700-36|Fifth Beacon Route - Gwandusan Beacon Site, Haenam
+13-0005720000800-36|Fifth Beacon Route - Cheomchalsan Beacon Site, Jindo
+13-0005720000900-36|Fifth Beacon Route - Gorimsan Beacon Site, Muan
+13-0005720001000-36|Fifth Beacon Route - Gododo Beacon Site, Yeonggwang
+13-0005720001100-35|Fifth Beacon Route - Jeombangsan Beacon Site, Buan
+13-0005720001200-34|Fifth Beacon Route - Hwanghwadae Beacon Site, Nonsan
+13-0005720001300-34|Fifth Beacon Route - Noseongsan Beacon Site, Nonsan
+13-0005720001400-34|Fifth Beacon Route - Daehaksan Beacon Site, Cheonan
+13-0005720001500-31|Fifth Beacon Route - Goetaegot Beacon Site, Pyeongtaek
+13-0005720001600-23|Fifth Beacon Route - Mangsan Beacon Site, Ganghwa
+13-0005730000000-11|Tangchundaeseong Fortress Wall
+13-0005740000000-38|Archaeological Site in Dongoe-dong, Goseong
+13-0005750000000-31|Bongeopsa Temple Site, Anseong
+13-0005760000000-26|Left Naval Command Fortress at Gaeunpo, Ulsan
+13-0005770000000-36|Ancient Tombs in Sijong, Yeongam
+13-0005780000000-45|Ancient Tombs in Hansol-dong, Sejong
+13-0005790000000-38|Sujeongsanseong Fortress, Geoje
+13-0005800000000-34|Seocheoneupseong Walled Town
+13-0005810000000-37|Heungamseowon Confucian Academy, Sangju
+13-0005820000000-36|Ancient Tombs in Yedeok-ri, Hampyeong
+13-0005830000000-35|Archaeological Site in Namgye-ri, Wanju
+15-0001190000000-36|Cheongwansan Mountain, Jangheung
+15-0001220000000-35|Wibongpokpo Falls and Surroundings, Wanju
+15-0001230000000-35|Ugeumbawi Rock and Surroundings, Buan
+15-0001240000000-37|Gasanbawi Rock, Chilgok
+15-0001270000000-36|Galjae Pass on the Samnamdae-ro Old Road
+15-0001280000000-36|Nurijjae Pass on the Samnamdae-ro Old Road
+15-0001290000000-32|Chiljongnyeong Pass, Baegunsan Mountain
+15-0001300000000-38|Gaebiri Riverside Path in Namji, Changnyeong
+15-0001310000000-31|Gujilhyeon Pass on the Gwandongdae-ro Old Road
+15-0001320000000-37|Chimsujeong Pavilion and Surroundings in Okgye Valley, Yeongdeok
+15-0001330000000-38|Ssanggyesa Temple and Buripokpo Falls Area, Jirisan Mountain
+15-0001340000000-36|Hyangiram Hermitage and Surroundings on Geumosan Mountain, Yeosu
+15-0001350000000-31|Jaeinpokpo Falls, Yeoncheon
+15-0001360000000-36|Hamheojeong Pavilion and Surroundings, Gokseong
+15-0001370000000-38|Gwallyongsa Temple and Surroundings on Gwallyongsan Mountain, Changnyeong
+15-0001380000000-36|Bulgapsa Temple and Surrounding Mountains, Yeonggwang
+15-0001390000000-35|Manghaesa Temple and Surroundings on Jinbongsan Mountain, Gimje
+15-0001400000000-36|Heungguksa Temple and Surroundings on Yeongchwisan Mountain, Yeosu
+15-0001410000000-36|Baengnyeonsa Temple and Dasan Chodang Area on Mandeoksan Mountain, Gangjin
+15-0001420000000-37|Gosanjeong Pavilion and Surroundings, Andong
+15-0001430000000-36|Suwolsan Mountain and Surroundings on Geomundo Island, Yeosu
+15-0001440000000-36|Yongchu Valley and Kalbawi Rock Area on Obongsan Mountain, Boseong
+15-0001450000000-23|Jeondeungsa Temple and Surroundings on Jeongjoksan Mountain, Ganghwa
+15-0001460000000-52|Wolchulsan Mountain Area
+16-0005530000000-34|Chinese Junipers of Songgokseowon Confucian Academy, Seosan
+16-0005540000000-51|Date Plum of Hyeonnae-ri, Gangneung
+16-0005560000000-51|Jurassic Conglomerate in Bongyang-ri, Jeongseon
+16-0005570000000-51|Hwaam Cave, Jeongseon
+16-0005580000000-37|Trifoliate Orange Trees at the Head House of the Jangsu Hwang Clan, Mungyeong
+16-0005590000000-37|Mulberry Tree of Dugok-ri, Sangju
+16-0005600000000-52|Bamboo Grove in Taemok-ri, Damyang
+16-0005610000000-37|Fringe Tree Grove of Heunghae Hyanggyo Confucian School, Pohang
+16-0005620000000-23|Ginkgo Tree of Jangsu-dong, Incheon
+16-0005630000000-35|Maple Tree of Naejangsan Mountain, Jeongeup
+16-0005640000000-34|Zelkova Tree of Garimseong Fortress, Buyeo
+16-0005650000000-38|Cretaceous Stromatolite-coated Twig Site in Seonjeon-ri, Sacheon
+16-0005660000000-38|Cretaceous Dinosaur and Pterosaur Track Site in Jeongchon-myeon, Jinju
+16-0005670000000-37|Jolcham Oak and Village Grove of Songha-ri, Yeongyang
+16-0005680000000-51|Mulberry Trees of Bongyang-ri, Jeongseon
+16-0005690000000-31|Crane Wintering Site on the Imjingang River, Yeoncheon
+16-0005700000000-45|Ginkgo Trees of Im Nan-su, Sejong
+16-0005710000000-31|Skeletal Fossil of a Horned Dinosaur (Koreaceratops hwaseongensis), Hwaseong
+16-0005720000000-11|Old Trees of Cheong Wa Dae
+16-0005730000000-38|Hackberry Tree of Bukbu-ri, Changwon
+16-0005740000000-25|Cenozoic Tree Fossil from Geumgwang-ri, Pohang
+16-0005750000000-37|Columnar Joints in Odo-ri, Pohang
+16-0005760000000-35|Large Recumbent Fold in Jin-ri, Wido Island, Buan
+16-0005770000000-37|Cenozoic Fossil Site of the Geumgwang Formation, Pohang
+16-0005780000000-51|Bundeokjae Cave, Yeongwol
+16-0005790000000-36|Columnar Joints of Manjaedo Island, Sinan
+16-0005800000000-35|Hackberry Tree of Haje Village, Gunsan
+16-0005810000000-34|Trifoliate Orange Tree of Seokseong Magistrate's Office, Buyeo
+16-0005820000000-50|Rhyolitic Breccia Zone at Mosewat, Hallasan Mountain
+16-0005830000000-35|Samtae Village Forest in Hago-ri, Gochang
+16-0005840000000-35|Peperite in Gyeokpo-ri, Buan
+16-0005850000000-35|Spherical Structures in the Tuff of Solseom Island, Buan
+16-0005860000000-25|Whale Fossil of the Cenozoic Duho Formation, Pohang
+16-0005870000100-25|Concretion of the Cenozoic Duho Formation, Pohang
+16-0005870000200-25|Concretion of the Cenozoic Duho Formation, Pohang (2025-2)
+16-0005880000000-33|Apgaksu Ginkgo Tree, Cheongju
+16-0005890000000-50|Eorimok Valley Springs, Hallasan Mountain
+16-0005900000000-52|Skeletal Fossil of an Ornithopod Dinosaur (Koreanosaurus boseongensis), Boseong
+16-0005910000000-52|Skeletal Fossil of a Pig-nosed Turtle (Byeoljubukelys yeosuensis), Yeosu
+16-0005920000000-38|Tafoni of Suudo Island, Tongyeong
+16-0005930000000-37|Baekseoktan Potholes in Gowa-ri, Cheongsong
+16-0005940000000-37|Pseudotachylite in Bonggil-ri, Gyeongju

@@ -10,6 +10,7 @@ import { store } from '../redux/store';
 import { customTheme } from '../constants/ui';
 import DailyNotifications from '../components/today/DailyNotifications';
 import MissionTracker from '../components/missions/MissionTracker';
+import { t } from '../i18n';
 
 export const unstable_settings = {
   initialRouteName: '(tabs)',
@@ -42,7 +43,7 @@ const Layout = () => {
 
   const headerOptions = {
     headerShown: true,
-    headerBackTitle: '뒤로',
+    headerBackTitle: t('뒤로'),
     headerStyle: {
       backgroundColor: themeMode === 'dark' ? 'black' : 'white'
     },
@@ -71,7 +72,7 @@ const Layout = () => {
               <Stack.Screen
                 name="(tabs)"
                 options={{
-                  title: '홈',
+                  title: t('홈'),
                   headerShown: false,
                 }}
               />
@@ -87,56 +88,56 @@ const Layout = () => {
                 name="maps/[latP]"  
                 options={{ 
                   headerShown: false,
-                  title: '맵' 
+                  title: t('맵') 
                 }}
               />
               <Stack.Screen
                 name="search"  
                 options={{ 
                   headerShown: false,
-                  title: '검색' 
+                  title: t('검색') 
                 }}
               />
               <Stack.Screen
                 name="info"
                 options={{
                   headerShown: false,
-                  title: '앱 정보',
+                  title: t('앱 정보'),
                 }}
               />
               <Stack.Screen
                 name="saved"
                 options={{
                   ...headerOptions,
-                  title: '저장한 국가유산',
+                  title: t('저장한 국가유산'),
                 }}
               />
               <Stack.Screen
                 name="today"
                 options={{
                   ...headerOptions,
-                  title: '오늘의 국보',
+                  title: t('오늘의 국보'),
                 }}
               />
               <Stack.Screen
                 name="missions"
                 options={{
                   ...headerOptions,
-                  title: '이번 주 미션',
+                  title: t('이번 주 미션'),
                 }}
               />
               <Stack.Screen
                 name="stamps"
                 options={{
                   ...headerOptions,
-                  title: '국보 도장첩',
+                  title: t('국보 도장첩'),
                 }}
               />
               <Stack.Screen
                 name="roads/index"
                 options={{
                   ...headerOptions,
-                  title: '나만의 국보로드',
+                  title: t('나만의 국보로드'),
                 }}
               />
               <Stack.Screen
@@ -150,42 +151,42 @@ const Layout = () => {
                 name="roads/edit"
                 options={{
                   ...headerOptions,
-                  title: '새 코스',
+                  title: t('새 코스'),
                 }}
               />
               <Stack.Screen
                 name="roads/guide"
                 options={{
                   ...headerOptions,
-                  title: '코스 따라가기',
+                  title: t('코스 따라가기'),
                 }}
               />
               <Stack.Screen
                 name="roads/add"
                 options={{
                   ...headerOptions,
-                  title: '코스에 담기',
+                  title: t('코스에 담기'),
                 }}
               />
               <Stack.Screen
                 name="eras"
                 options={{
                   ...headerOptions,
-                  title: '시대별 둘러보기',
+                  title: t('시대별 둘러보기'),
                 }}
               />
               <Stack.Screen
                 name="stories/[id]"
                 options={{
                   ...headerOptions,
-                  title: '숨은 이야기',
+                  title: t('숨은 이야기'),
                 }}
               />
               <Stack.Screen
                 name="quests/[id]"
                 options={{
                   ...headerOptions,
-                  title: '이야기 속으로',
+                  title: t('이야기 속으로'),
                 }}
               />
               <Stack.Screen
@@ -199,14 +200,14 @@ const Layout = () => {
                 name="plan"
                 options={{
                   ...headerOptions,
-                  title: '시간에 맞춘 코스',
+                  title: t('시간에 맞춘 코스'),
                 }}
               />
               <Stack.Screen
                 name="visit-map"
                 options={{
                   ...headerOptions,
-                  title: '방문 지도',
+                  title: t('방문 지도'),
                 }}
               />
               <Stack.Screen
@@ -219,7 +220,7 @@ const Layout = () => {
               <Stack.Screen
                 name="viewAll/[kdcd]"  
                 options={{ 
-                  title: '전체보기',
+                  title: t('전체보기'),
                   headerShown: false,
                 }}
               />

@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
+import { t } from '../../i18n';
 
 type Props = {
   labels: string[];
@@ -29,7 +30,7 @@ const QuestChoices = ({ labels, picked, wrong = [], locked = false, textScale, o
           <TouchableOpacity
             key={label}
             accessibilityRole="button"
-            accessibilityLabel={missed ? `${label}, 정답이 아니에요` : label}
+            accessibilityLabel={missed ? t('{label}, 정답이 아니에요', { label }) : label}
             accessibilityState={{ selected, disabled: locked || missed }}
             activeOpacity={0.8}
             disabled={locked || missed}

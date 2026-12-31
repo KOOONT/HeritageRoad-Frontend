@@ -15,8 +15,9 @@ import { heritageKey, useThumbnailMap } from '../hooks/nearby/useThumbnails';
 import { useSaved } from '../hooks/saved/useSaved';
 import { useVisits } from '../hooks/visits/useVisits';
 import { HeritageLocation } from '../types';
-import { firstDayOfWeek, formatWeek, isInWeek, shuffleForWeek } from '../utils/missions';
+import { firstDayOfWeek, formatWeek, missionStampName, isInWeek, shuffleForWeek } from '../utils/missions';
 import { isVisitPlace } from '../utils/visit';
+import { t, translate } from '../i18n';
 
 const PAGE = 5;
 
@@ -53,7 +54,7 @@ const Places = ({ items, right }: PlacesProps) => {
           onPress={() => setShown(shown + PAGE)}
           style={styles.more}
         >
-          <Text style={[styles.moreText, { color: theme.colors.primary }]}>다른 곳 더 보기</Text>
+          <Text style={[styles.moreText, { color: theme.colors.primary }]}>{t('다른 곳 더 보기')}</Text>
           <Icon name="chevron-down" size={16} color={theme.colors.primary} />
         </TouchableOpacity>
       )}
@@ -105,16 +106,18 @@ const Missions = () => {
   const left = STAMP_MISSIONS - doneCount;
   const status =
     doneCount === missions.length
-      ? '미션을 모두 마쳤어요. 다음 주에 새 미션으로 만나요.'
+      ? t('미션을 모두 마쳤어요. 다음 주에 새 미션으로 만나요.')
       : hasStamp
-        ? '이번 주 도장을 받았어요. 남은 미션도 해 보세요.'
-        : `${left}개만 ${doneCount > 0 ? '더 ' : ''}마치면 이번 주 도장을 받아요.`;
+        ? t('이번 주 도장을 받았어요. 남은 미션도 해 보세요.')
+        : doneCount > 0
+          ? t('{count}개만 더 마치면 이번 주 도장을 받아요.', { count: left })
+          : t('{count}개만 마치면 이번 주 도장을 받아요.', { count: left });
 
   const retry = isError && (
     <View style={styles.retry}>
-      <Text style={[styles.retryText, { color: colors.colors.grey0 }]}>장소를 불러오지 못했어요.</Text>
+      <Text style={[styles.retryText, { color: colors.colors.grey0 }]}>{t('장소를 불러오지 못했어요.')}</Text>
       <Button size="sm" onPress={() => refetch()}>
-        다시 시도
+        {t('다시 시도')}
       </Button>
     </View>
   );
@@ -128,17 +131,17 @@ const Missions = () => {
     >
       <View style={[styles.summary, { backgroundColor: colors.colors.background }]}>
         <Text style={[styles.week, { color: colors.colors.primary }]}>
-          {`${formatWeek(week)} · ${daysLeft === 1 ? '오늘까지' : `${daysLeft}일 남았어요`}`}
+          {`${formatWeek(week)} · ${daysLeft === 1 ? t('오늘까지') : t('{count}일 남았어요', { count: daysLeft })}`}
         </Text>
         {hasStamp && (
           <View style={styles.stamp}>
-            <QuestStamp title={formatWeek(week)} name={name} size={150} />
+            <QuestStamp title={formatWeek(week)} name={missionStampName(name)} size={150} />
           </View>
         )}
         <Text lineBreakStrategyIOS="hangul-word" style={[styles.status, { color: colors.colors.black }]}>
           {status}
         </Text>
-        <View accessible accessibilityLabel={`${missions.length}개 중 ${doneCount}개 완료`} style={styles.bar}>
+        <View accessible accessibilityLabel={t('{count}개 중 {doneCount}개 완료', { count: missions.length, doneCount })} style={styles.bar}>
           {missions.map((mission, index) => (
             <View
               key={mission.id}
@@ -151,7 +154,7 @@ const Missions = () => {
         </View>
         {hasStamp && (
           <TouchableOpacity accessibilityRole="button" hitSlop={8} onPress={() => router.push('/stamps')}>
-            <Text style={[styles.link, { color: colors.colors.primary }]}>도장첩 보기</Text>
+            <Text style={[styles.link, { color: colors.colors.primary }]}>{t('도장첩 보기')}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -164,7 +167,7 @@ const Missions = () => {
             right={(item) =>
               viewed.includes(heritageKey(item)) && (
                 <Icon
-                  accessibilityLabel="살펴봤어요"
+                  accessibilityLabel={t('살펴봤어요')}
                   name="checkmark-circle"
                   size={24}
                   color={colors.colors.primary}
@@ -178,8 +181,8 @@ const Missions = () => {
 
       <MissionCard
         {...save}
-        title={`${province.name}에서 가 보고 싶은 곳 고르기`}
-        text="마음에 드는 곳 3곳을 ♡로 저장해 보세요. 이번 주에 새로 저장한 곳만 세요."
+        title={t('{name}에서 가 보고 싶은 곳 고르기', { name: translate(province.name) })}
+        text={t('마음에 드는 곳 3곳을 ♡로 저장해 보세요. 이번 주에 새로 저장한 곳만 세요.')}
       >
         {retry || (
           <Places
@@ -194,8 +197,8 @@ const Missions = () => {
 
       <MissionCard
         {...stamp}
-        title="밖에서 방문 도장 찍기"
-        text="어디든 좋아요. 국가유산 가까이에서 상세 화면의 ‘도장 찍기’를 눌러 보세요."
+        title={t('밖에서 방문 도장 찍기')}
+        text={t('어디든 좋아요. 국가유산 가까이에서 상세 화면의 ‘도장 찍기’를 눌러 보세요.')}
       >
         <TouchableOpacity
           accessibilityRole="button"
@@ -205,7 +208,7 @@ const Missions = () => {
         >
           <Icon name="navigate" size={16} color={colors.colors.primary} />
           <Text style={[styles.moreText, styles.nearbyText, { color: colors.colors.primary }]}>
-            내 주변 국가유산 보기
+            {t('내 주변 국가유산 보기')}
           </Text>
         </TouchableOpacity>
       </MissionCard>

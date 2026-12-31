@@ -16,6 +16,7 @@ import NetworkImage from '../common/NetworkImage';
 import BasisLabel from '../stories/BasisLabel';
 import { QuestStep } from '../../constants/quests';
 import { QuestMode } from '../../types';
+import { t } from '../../i18n';
 
 type Props = {
   step: QuestStep;
@@ -50,12 +51,12 @@ const QuestStepPage = ({ step, label, mode, picked, textScale, onPick }: Props) 
   const pick = (index: number) => {
     if (step.kind === 'quiz' && index !== step.answer) {
       setWrong((current) => [...current, index]);
-      AccessibilityInfo.announceForAccessibility(`정답이 아니에요. 힌트, ${step.hint}`);
+      AccessibilityInfo.announceForAccessibility(t('정답이 아니에요. 힌트, {hint}', { hint: step.hint }));
       return;
     }
     justAnswered.current = true;
     onPick(index);
-    if (step.kind === 'quiz') AccessibilityInfo.announceForAccessibility('정답이에요');
+    if (step.kind === 'quiz') AccessibilityInfo.announceForAccessibility(t('정답이에요'));
   };
 
   const textStyle = { color: theme.colors.black, fontSize: 18 * textScale, lineHeight: Math.round(30 * textScale) };
@@ -90,10 +91,12 @@ const QuestStepPage = ({ step, label, mode, picked, textScale, onPick }: Props) 
         {onSite && !answered && (
           <View style={[styles.onSite, { backgroundColor: theme.colors.grey5 }]}>
             <Icon name="eye-outline" size={20} color={theme.colors.primary} />
-            <Text style={[styles.onSiteText, { color: theme.colors.black }]}>눈앞의 모습을 보고 골라 보세요</Text>
+            <Text style={[styles.onSiteText, { color: theme.colors.black }]}>
+              {t('눈앞의 모습을 보고 골라 보세요')}
+            </Text>
             {!peek && (
               <TouchableOpacity accessibilityRole="button" hitSlop={10} onPress={() => setPeek(true)}>
-                <Text style={[styles.peek, { color: theme.colors.primary }]}>사진 보기</Text>
+                <Text style={[styles.peek, { color: theme.colors.primary }]}>{t('사진 보기')}</Text>
               </TouchableOpacity>
             )}
           </View>
@@ -138,10 +141,10 @@ const QuestStepPage = ({ step, label, mode, picked, textScale, onPick }: Props) 
             <View style={[styles.result, { backgroundColor: theme.colors.grey5 }]}>
               <Text style={[styles.resultTitle, { color: theme.colors.black, fontSize: 16 * textScale }]}>
                 {step.kind === 'quiz'
-                  ? '정답이에요!'
+                  ? t('정답이에요!')
                   : picked === step.history
-                    ? '이야기 속 주인공도 같은 선택을 했어요'
-                    : '이야기 속 주인공은 이렇게 했어요'}
+                    ? t('이야기 속 주인공도 같은 선택을 했어요')
+                    : t('이야기 속 주인공은 이렇게 했어요')}
               </Text>
               {answerPhoto && <NetworkImage uri={answerPhoto} proxyWidth={900} style={styles.answerPhoto} />}
               {paragraphs(step.explain)}

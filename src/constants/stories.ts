@@ -1,3 +1,5 @@
+import { localize } from '../i18n';
+
 /**
  * 숨은 이야기. 여러 국가유산에 걸쳐 이어지는 사람과 사건을 장면으로 나눠 들려준다.
  * 글은 국가유산청 설명과 sources에 적은 자료로 확인한 내용만 쓰고,
@@ -40,7 +42,7 @@ export interface Story {
 /** 국가유산청 사진 */
 const khs = (path: string) => `http://www.khs.go.kr/unisearch/images/${path}`;
 
-export const STORIES: Story[] = [
+export const STORIES: Story[] = localize([
   {
     id: 'seondeok',
     title: '자기 무덤 자리를 예언한 여왕',
@@ -661,7 +663,7 @@ export const STORIES: Story[] = [
       '경향신문 2014년 3월 28일(간송의 수집품)',
     ],
   },
-];
+]);
 
 export const findStory = (id?: string) => STORIES.find((story) => story.id === id);
 

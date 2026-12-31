@@ -18,6 +18,8 @@ import { useMissions } from '../../hooks/missions/useMissions';
 import { useQuests } from '../../hooks/quests/useQuests';
 import { useToday } from '../../hooks/today/useToday';
 import { treasureOfDay } from '../../utils/todayHeritage';
+import { t } from '../../i18n';
+import { heritageName } from '../../i18n/heritage';
 
 /** 홈: 하던 일 이어서 하기, 오늘 볼 것, 이야기. 찾아보기는 둘러보기 탭에, 모은 것은 내 기록 탭에 둔다. */
 const Index = () => {
@@ -35,10 +37,10 @@ const Index = () => {
 
   return (
     <ScrollView style={{ backgroundColor: theme.colors.grey5 }} contentContainerStyle={styles.content}>
-      <ScreenTitle title="오늘의 로드">
+      <ScreenTitle title={t('오늘의 로드')}>
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel="검색"
+          accessibilityLabel={t('검색')}
           onPress={() => router.push('/search')}
           activeOpacity={0.7}
           style={styles.iconButton}
@@ -52,8 +54,8 @@ const Index = () => {
           first
           icon="walk"
           color="#2E7D32"
-          title={`따라가는 중 · ${guide.title}`}
-          text={`다음은 ${guide.index + 1}번째, ${nextStop.name}`}
+          title={t('따라가는 중 · {title}', { title: guide.title })}
+          text={t('다음은 {index}번째, {name}', { index: guide.index + 1, name: heritageName(nextStop) })}
           onPress={() => router.push('/roads/guide')}
         />
       )}
@@ -62,11 +64,14 @@ const Index = () => {
           first={!nextStop}
           icon="book"
           color="#6A3FA0"
-          title={`이야기 이어서 하기 · ${walking.title}`}
+          title={t('이야기 이어서 하기 · {title}', { title: walking.title })}
           text={
             walkingChapter
-              ? `${progress[walking.id].chapter + 1}번째 장소, ${walkingChapter.stop.name}`
-              : '마지막 장면만 남았어요'
+              ? t('{chapter}번째 장소, {name}', {
+                  chapter: progress[walking.id].chapter + 1,
+                  name: heritageName(walkingChapter.stop),
+                })
+              : t('마지막 장면만 남았어요')
           }
           onPress={() => router.push({ pathname: '/quests/[id]', params: { id: walking.id } })}
         />
@@ -75,21 +80,25 @@ const Index = () => {
         <TodayTile
           icon="sunny"
           color={theme.colors.primary}
-          title="오늘의 국보"
-          text={todayTreasure ? todayTreasure.name : '하루에 하나씩 만나 보세요'}
+          title={t('오늘의 국보')}
+          text={todayTreasure ? heritageName(todayTreasure) : t('하루에 하나씩 만나 보세요')}
           onPress={() => router.push('/today')}
         />
         <TodayTile
           icon="flag"
           color={theme.colors.primary}
-          title={doneCount > 0 ? `이번 주 미션 ${doneCount}/${missions.length}` : '이번 주 미션'}
-          text={doneCount === missions.length ? '모두 마쳤어요!' : missionTheme.title}
+          title={
+            doneCount > 0
+              ? t('이번 주 미션 {doneCount}/{count}', { doneCount, count: missions.length })
+              : t('이번 주 미션')
+          }
+          text={doneCount === missions.length ? t('모두 마쳤어요!') : missionTheme.title}
           onPress={() => router.push('/missions')}
         />
       </View>
-      <TitleContainer title="이야기 속으로" titleSize={18} />
+      <TitleContainer title={t('이야기 속으로')} titleSize={18} />
       <QuestCards />
-      <TitleContainer title="숨은 이야기" titleSize={18} />
+      <TitleContainer title={t('숨은 이야기')} titleSize={18} />
       <StoryCards />
     </ScrollView>
   );

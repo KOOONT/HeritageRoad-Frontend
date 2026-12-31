@@ -14,13 +14,14 @@ import { useHeritageLocations } from '../hooks/nearby/useHeritageLocations';
 import { heritageKey } from '../hooks/nearby/useThumbnails';
 import { useVisits } from '../hooks/visits/useVisits';
 import { isVisitPlace } from '../utils/visit';
+import { t, tParts, translate } from '../i18n';
 
 /** 도장 수에 따른 색. 많을수록 진하다. */
 const LEVELS = [
-  { min: 10, label: '10곳 이상', light: '#8E0B20', dark: '#FF5A6E' },
-  { min: 3, label: '3~9곳', light: '#D9415A', dark: '#C8324A' },
-  { min: 1, label: '1~2곳', light: '#F2A3AE', dark: '#7F2633' },
-  { min: 0, label: '아직', light: '#DDE1E6', dark: '#34383D' },
+  { min: 10, label: t('10곳 이상'), light: '#8E0B20', dark: '#FF5A6E' },
+  { min: 3, label: t('3~9곳'), light: '#D9415A', dark: '#C8324A' },
+  { min: 1, label: t('1~2곳'), light: '#F2A3AE', dark: '#7F2633' },
+  { min: 0, label: t('아직'), light: '#DDE1E6', dark: '#34383D' },
 ];
 
 /** 바뀐 상태가 화면에 그려지기를 기다리는 시간 */
@@ -78,9 +79,9 @@ const VisitMap = () => {
     try {
       await new Promise((resolve) => setTimeout(resolve, REDRAW_MS));
       const uri = await captureRef(cardRef, { format: 'png', quality: 1, fileName: 'heritage-road-map' });
-      await Sharing.shareAsync(uri, { mimeType: 'image/png', UTI: 'public.png', dialogTitle: '방문 지도 공유' });
+      await Sharing.shareAsync(uri, { mimeType: 'image/png', UTI: 'public.png', dialogTitle: t('방문 지도 공유') });
     } catch {
-      Alert.alert('공유하지 못했어요', '잠시 뒤에 다시 시도해 주세요.');
+      Alert.alert(t('공유하지 못했어요'), t('잠시 뒤에 다시 시도해 주세요.'));
     } finally {
       setSharing(false);
     }
@@ -89,7 +90,7 @@ const VisitMap = () => {
   if (!loaded) {
     return (
       <View style={[styles.center, { backgroundColor: theme.colors.grey5 }]}>
-        <Stack.Screen options={{ title: '방문 지도' }} />
+        <Stack.Screen options={{ title: t('방문 지도') }} />
         <ActivityIndicator color={theme.colors.primary} />
       </View>
     );
@@ -105,21 +106,23 @@ const VisitMap = () => {
       style={{ backgroundColor: theme.colors.grey5 }}
       contentContainerStyle={styles.content}
     >
-      <Stack.Screen options={{ title: '방문 지도' }} />
+      <Stack.Screen options={{ title: t('방문 지도') }} />
 
       <View ref={cardRef} collapsable={false} style={[styles.card, { backgroundColor: theme.colors.background }]}>
-        <Text style={[styles.title, { color: theme.colors.black }]}>나의 국가유산 지도</Text>
+        <Text style={[styles.title, { color: theme.colors.black }]}>{t('나의 국가유산 지도')}</Text>
         <Text lineBreakStrategyIOS="hangul-word" style={[styles.summary, { color: theme.colors.grey0 }]}>
           {items.length > 0 ? (
-            <>
-              {`${PROVINCES.length}개 시도 중 `}
-              <Text style={styles.strong}>{`${counts.size}곳`}</Text>
-              {', 국가유산 '}
-              <Text style={styles.strong}>{`${items.length}곳`}</Text>
-              {'을 다녀왔어요'}
-            </>
+            tParts('{total}개 시도 중 <b>{provinces}곳</b>, 국가유산 <b>{count}곳</b>을 다녀왔어요', {
+              total: PROVINCES.length,
+              provinces: counts.size,
+              count: items.length,
+            }).map(({ text, bold }, index) => (
+              <Text key={index} style={bold && styles.strong}>
+                {text}
+              </Text>
+            ))
           ) : (
-            '도장을 찍으면 그 시도가 색으로 채워져요'
+            t('도장을 찍으면 그 시도가 색으로 채워져요')
           )}
         </Text>
         <View style={styles.map}>
@@ -147,7 +150,7 @@ const VisitMap = () => {
           buttonStyle={styles.buttonBody}
           titleStyle={styles.buttonText}
         >
-          이미지로 공유하기
+          {t('이미지로 공유하기')}
         </Button>
       ) : (
         <Button
@@ -156,7 +159,7 @@ const VisitMap = () => {
           buttonStyle={styles.buttonBody}
           titleStyle={styles.buttonText}
         >
-          내 주변 국가유산 보기
+          {t('내 주변 국가유산 보기')}
         </Button>
       )}
 
@@ -167,13 +170,13 @@ const VisitMap = () => {
         }}
         style={[styles.sectionTitle, { color: theme.colors.black }]}
       >
-        시도별 기록
+        {t('시도별 기록')}
       </Text>
       <View style={styles.chips}>
         {provinces.map((item) => (
           <Chip
             key={item.code}
-            label={`${item.name} ${counts.get(item.code) ?? 0}`}
+            label={`${translate(item.name)} ${counts.get(item.code) ?? 0}`}
             selected={item.code === selected}
             onPress={() => setSelected((current) => (current === item.code ? null : item.code))}
           />
@@ -184,8 +187,19 @@ const VisitMap = () => {
         <View style={styles.province}>
           <Text lineBreakStrategyIOS="hangul-word" style={[styles.provinceText, { color: theme.colors.black }]}>
             {visits.length > 0
-              ? `${province.name}에서 ${total ? `${total.toLocaleString()}곳 중 ` : ''}${visits.length}곳을 다녀왔어요`
-              : `${province.name}에서는 아직 찍은 도장이 없어요${total ? `. 가 볼 만한 곳이 ${total.toLocaleString()}곳 있어요.` : ''}`}
+              ? total
+                ? t('{name}에서 {total}곳 중 {count}곳을 다녀왔어요', {
+                    name: translate(province.name),
+                    total: total.toLocaleString(),
+                    count: visits.length,
+                  })
+                : t('{name}에서 {count}곳을 다녀왔어요', { name: translate(province.name), count: visits.length })
+              : total
+                ? t('{name}에서는 아직 찍은 도장이 없어요. 가 볼 만한 곳이 {count}곳 있어요.', {
+                    name: translate(province.name),
+                    count: total.toLocaleString(),
+                  })
+                : t('{name}에서는 아직 찍은 도장이 없어요', { name: translate(province.name) })}
           </Text>
           {visits.map((visit) => (
             <HeritageRow

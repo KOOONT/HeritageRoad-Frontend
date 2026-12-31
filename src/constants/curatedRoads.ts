@@ -1,3 +1,5 @@
+import { localize, t } from '../i18n';
+
 /**
  * 추천 국보로드. 앱이 미리 골라 둔 코스로, 장소 순서는 실제로 다니기 좋은 순서다.
  * stops 값은 국가유산 좌표 목록의 id(종목-지정번호-시도)이고, 앱에서 장소 정보로 바꾼다.
@@ -10,19 +12,21 @@ export interface CuratedRoad {
   /** 한 줄 소개 */
   summary: string;
   /** 다니는 방법 */
-  travel: '걸어서' | '차로';
+  travel: 'walk' | 'car';
   /** 카드 대표 사진으로 쓸 장소 */
   cover: string;
   stops: string[];
 }
 
-export const CURATED_ROADS: CuratedRoad[] = [
+export const TRAVEL_LABELS: Record<CuratedRoad['travel'], string> = { walk: t('걸어서'), car: t('차로') };
+
+export const CURATED_ROADS: CuratedRoad[] = localize([
   {
     id: 'gyeongju-walk',
     title: '신라 왕경 걷기',
     region: '경북 경주',
     summary: '대릉원에서 분황사까지, 천년 수도의 한가운데를 걸어요.',
-    travel: '걸어서',
+    travel: 'walk',
     cover: '11-0000310000000-37',
     stops: [
       '13-0005120000000-37', // 경주 대릉원 일원
@@ -39,7 +43,7 @@ export const CURATED_ROADS: CuratedRoad[] = [
     title: '서울 궁궐 한 바퀴',
     region: '서울 종로·중구',
     summary: '조선의 다섯 궁궐과 종묘를 하루에 둘러봐요.',
-    travel: '걸어서',
+    travel: 'walk',
     cover: '13-0001170000000-11',
     stops: [
       '13-0001240000000-11', // 덕수궁
@@ -55,7 +59,7 @@ export const CURATED_ROADS: CuratedRoad[] = [
     title: '불국사와 석굴암',
     region: '경북 경주',
     summary: '다보탑과 석가탑을 지나 토함산 석굴암까지 올라가요.',
-    travel: '차로',
+    travel: 'car',
     cover: '11-0000200000000-37',
     stops: [
       '11-0000230000000-37', // 경주 불국사 청운교 및 백운교
@@ -70,7 +74,7 @@ export const CURATED_ROADS: CuratedRoad[] = [
     title: '백제 왕도 공주·부여',
     region: '충남 공주·부여',
     summary: '웅진과 사비, 두 백제 왕도의 유네스코 세계유산을 이어요.',
-    travel: '차로',
+    travel: 'car',
     cover: '11-0000090000000-34',
     stops: [
       '13-0000120000000-34', // 공주 공산성
@@ -87,7 +91,7 @@ export const CURATED_ROADS: CuratedRoad[] = [
     title: '수원 화성 성곽길',
     region: '경기 수원',
     summary: '팔달문에서 방화수류정까지 정조의 성곽을 따라 걸어요.',
-    travel: '걸어서',
+    travel: 'walk',
     cover: '12-0017090000000-31',
     stops: [
       '12-0004020000000-31', // 수원 팔달문
@@ -103,7 +107,7 @@ export const CURATED_ROADS: CuratedRoad[] = [
     title: '안동 선비의 길',
     region: '경북 안동',
     summary: '하회마을과 서원, 가장 오래된 목조건물 봉정사 극락전까지.',
-    travel: '차로',
+    travel: 'car',
     cover: '12-0021040000000-37',
     stops: [
       '12-0004140000000-37', // 안동 하회 충효당
@@ -119,7 +123,7 @@ export const CURATED_ROADS: CuratedRoad[] = [
     title: '강화, 섬의 역사',
     region: '인천 강화',
     summary: '고인돌부터 고려 궁궐터, 바다를 지킨 진과 보까지 돌아봐요.',
-    travel: '차로',
+    travel: 'car',
     cover: '13-0001370000000-23',
     stops: [
       '13-0001370000000-23', // 강화 부근리 지석묘
@@ -136,7 +140,7 @@ export const CURATED_ROADS: CuratedRoad[] = [
     title: '서울 도심 속 국보·보물',
     region: '서울 중구·종로',
     summary: '숭례문에서 흥인지문까지, 빌딩 사이에 남은 한양을 찾아요.',
-    travel: '걸어서',
+    travel: 'walk',
     cover: '11-0000010000000-11',
     stops: [
       '11-0000010000000-11', // 서울 숭례문
@@ -146,6 +150,6 @@ export const CURATED_ROADS: CuratedRoad[] = [
       '12-0001420000000-11', // 서울 동관왕묘
     ],
   },
-];
+]);
 
 export const findCuratedRoad = (id: string | undefined) => CURATED_ROADS.find((road) => road.id === id);
