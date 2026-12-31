@@ -7,6 +7,7 @@ import { ResultListProps } from '../../types';
 import ResultItem from './ResultItem';
 import Loading from '../common/Loading';
 import { prefetchImageUrls } from '../../utils/imagePrefetch';
+import { t } from '../../i18n';
 
 const SearchResultList = ({ isLoading, isError, isSuccess, data, handleLoadMore, isFetchingNextPage }: ResultListProps) => {
   const { theme } = useTheme();
@@ -28,7 +29,7 @@ const SearchResultList = ({ isLoading, isError, isSuccess, data, handleLoadMore,
   )
   
   if(isError) return (
-    <Text style={{marginTop: 30}}>죄송합니다. 다시 검색해주세요.</Text>
+    <Text style={{marginTop: 30}}>{t('죄송합니다. 다시 검색해주세요.')}</Text>
   )
 
   return (
@@ -53,7 +54,7 @@ const SearchResultList = ({ isLoading, isError, isSuccess, data, handleLoadMore,
           />
         ) : (
           <View style={styles.noitemContainer}>
-            <Text style={{color: theme.colors.black}} numberOfLines={1} ellipsizeMode='tail'>검색된 결과가 없습니다.</Text>
+            <Text style={{color: theme.colors.black}} numberOfLines={1} ellipsizeMode='tail'>{t('검색된 결과가 없습니다.')}</Text>
           </View>
         )}
       </View>  

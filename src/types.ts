@@ -211,3 +211,13 @@ export interface MissionsState {
   weeks: Record<string, MissionWeek>;
   loaded: boolean;
 }
+/** 국가유산청의 영어 정보. 영어가 아직 없는 값은 빈 글이다. */
+export interface HeritageEnglish {
+  name: string;
+  content: string;
+  address: string;
+  era: string;
+  quantity: string;
+  admin: string;
+  categories: string[];
+}

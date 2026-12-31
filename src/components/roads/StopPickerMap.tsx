@@ -22,6 +22,9 @@ import { useThumbnailMap, withImageWidth } from '../../hooks/nearby/useThumbnail
 import { RoadStop } from '../../types';
 import { isInKorea } from '../../utils/geo';
 import { stopKey } from '../../utils/road';
+import { t, translate } from '../../i18n';
+import { heritageName } from '../../i18n/heritage';
+import { formatRegion } from '../../utils/region';
 
 type Props = {
   /** 검색어에 맞는 장소 (검색어가 없으면 전체) */
@@ -100,16 +103,20 @@ const StopPickerMap = ({ candidates, query, selected, onToggle }: Props) => {
   );
 
   let hint: string | null = null;
-  if (query && candidates.length === 0) hint = '찾는 국가유산이 없어요';
-  else if (visibleCount === 0) hint = '이 근처에는 넣을 수 있는 국가유산이 없어요';
-  else if (!activeItems) hint = '사진을 눌러 고르세요 · 겹친 사진은 누르면 확대돼요';
+  if (query && candidates.length === 0) hint = t('찾는 국가유산이 없어요');
+  else if (visibleCount === 0) hint = t('이 근처에는 넣을 수 있는 국가유산이 없어요');
+  else if (!activeItems) hint = t('사진을 눌러 고르세요 · 겹친 사진은 누르면 확대돼요');
 
   const renderToggle = (stop: RoadStop, compact = false) => {
     const order = orderByKey.get(stopKey(stop)) ?? 0;
     return (
       <TouchableOpacity
         accessibilityRole="button"
-        accessibilityLabel={order > 0 ? `${stop.name} 코스에서 빼기` : `${stop.name} 코스에 넣기`}
+        accessibilityLabel={
+          order > 0
+            ? t('{name} 코스에서 빼기', { name: heritageName(stop) })
+            : t('{name} 코스에 넣기', { name: heritageName(stop) })
+        }
         activeOpacity={0.8}
         hitSlop={6}
         onPress={() => onToggle(stop)}
@@ -120,7 +127,13 @@ const StopPickerMap = ({ candidates, query, selected, onToggle }: Props) => {
       >
         <Icon name={order > 0 ? 'checkmark' : 'add'} size={16} color={order > 0 ? theme.colors.primary : '#FFFFFF'} />
         <Text style={[styles.toggleText, { color: order > 0 ? theme.colors.primary : '#FFFFFF' }]}>
-          {order > 0 ? (compact ? `${order}번째` : `코스 ${order}번째 · 빼기`) : compact ? '넣기' : '코스에 넣기'}
+          {order > 0
+            ? compact
+              ? t('{order}번째', { order })
+              : t('코스 {order}번째 · 빼기', { order })
+            : compact
+              ? t('넣기')
+              : t('코스에 넣기')}
         </Text>
       </TouchableOpacity>
     );
@@ -139,8 +152,8 @@ const StopPickerMap = ({ candidates, query, selected, onToggle }: Props) => {
 
   const meta = (stop: RoadStop) => (
     <Text numberOfLines={1} style={[styles.meta, { color: theme.colors.grey0 }]}>
-      <Text style={{ color: KIND_COLORS[stop.kdcd] ?? theme.colors.primary }}>{stop.kind}</Text>
-      {`  ${[stop.city, stop.district].filter(Boolean).join(' ')}`}
+      <Text style={{ color: KIND_COLORS[stop.kdcd] ?? theme.colors.primary }}>{translate(stop.kind)}</Text>
+      {`  ${formatRegion(stop.city, stop.district)}`}
     </Text>
   );
 
@@ -177,7 +190,7 @@ const StopPickerMap = ({ candidates, query, selected, onToggle }: Props) => {
               stacked
               ringColor="#FFFFFF"
               primary={theme.colors.primary}
-              label={`국가유산 ${cluster.count}곳, 눌러서 확대`}
+              label={t('국가유산 {count}곳, 눌러서 확대', { count: cluster.count })}
               onPress={() => zoomCluster(cluster)}
             />
           );
@@ -198,7 +211,11 @@ const StopPickerMap = ({ candidates, query, selected, onToggle }: Props) => {
               stacked={false}
               ringColor={hasSelected ? theme.colors.primary : '#FFFFFF'}
               primary={theme.colors.primary}
-              label={spot.items.length > 1 ? `${lead.name} 외 ${spot.items.length - 1}곳` : lead.name}
+              label={
+                spot.items.length > 1
+                  ? t('{name} 외 {count}곳', { name: heritageName(lead), count: spot.items.length - 1 })
+                  : heritageName(lead)
+              }
               onPress={() => openSpot(spot)}
             />
           );
@@ -210,7 +227,7 @@ const StopPickerMap = ({ candidates, query, selected, onToggle }: Props) => {
             longitude={stop.lng}
             number={index + 1}
             color={theme.colors.primary}
-            label={`코스 ${index + 1}번째 ${stop.name}`}
+            label={t('코스 {index}번째 {name}', { index: index + 1, name: heritageName(stop) })}
             onPress={() => setActiveItems([stop])}
           />
         ))}
@@ -227,7 +244,7 @@ const StopPickerMap = ({ candidates, query, selected, onToggle }: Props) => {
           {renderThumb(activeItems[0], styles.cardImage)}
           <View style={styles.cardBody}>
             <Text numberOfLines={2} style={[styles.cardName, { color: theme.colors.black }]}>
-              {activeItems[0].name}
+              {heritageName(activeItems[0])}
             </Text>
             {meta(activeItems[0])}
             {renderToggle(activeItems[0])}
@@ -239,11 +256,11 @@ const StopPickerMap = ({ candidates, query, selected, onToggle }: Props) => {
         <View style={[styles.card, styles.listCard, { backgroundColor: theme.colors.background }]}>
           <View style={styles.listHeader}>
             <Text style={[styles.listTitle, { color: theme.colors.black }]}>
-              {`이 자리의 국가유산 ${activeItems.length}곳`}
+              {t('이 자리의 국가유산 {count}곳', { count: activeItems.length })}
             </Text>
             <TouchableOpacity
               accessibilityRole="button"
-              accessibilityLabel="닫기"
+              accessibilityLabel={t('닫기')}
               hitSlop={8}
               onPress={() => setActiveItems(null)}
             >
@@ -259,7 +276,7 @@ const StopPickerMap = ({ candidates, query, selected, onToggle }: Props) => {
                 {renderThumb(item, styles.listImage)}
                 <View style={styles.cardBody}>
                   <Text numberOfLines={1} style={[styles.listName, { color: theme.colors.black }]}>
-                    {item.name}
+                    {heritageName(item)}
                   </Text>
                   {meta(item)}
                 </View>

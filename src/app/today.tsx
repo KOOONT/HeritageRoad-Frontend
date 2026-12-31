@@ -29,6 +29,9 @@ import {
   SCHEDULE_DAYS,
 } from '../utils/dailyNotification';
 import { formatDay, treasureOfDay } from '../utils/todayHeritage';
+import { t } from '../i18n';
+import { heritageName } from '../i18n/heritage';
+import { formatRegion } from '../utils/region';
 
 const PAST_DAYS = [1, 2, 3, 4, 5, 6, 7];
 
@@ -86,13 +89,13 @@ const Today = () => {
   if (isError || !today) {
     return (
       <View style={[styles.center, { backgroundColor: theme.colors.grey5 }]}>
-        <Text style={[styles.message, { color: theme.colors.black }]}>오늘의 국보를 불러오지 못했어요.</Text>
-        <Button onPress={() => refetch()}>다시 시도</Button>
+        <Text style={[styles.message, { color: theme.colors.black }]}>{t('오늘의 국보를 불러오지 못했어요.')}</Text>
+        <Button onPress={() => refetch()}>{t('다시 시도')}</Button>
       </View>
     );
   }
 
-  const region = [today.city, today.district].filter(Boolean).join(' ');
+  const region = formatRegion(today.city, today.district);
   const notifying = enabled && permission === 'granted';
   const blocked = permission === 'denied';
 
@@ -104,7 +107,7 @@ const Today = () => {
     >
       <TouchableOpacity
         accessibilityRole="button"
-        accessibilityLabel={`오늘의 국보 ${today.name}, ${region}`}
+        accessibilityLabel={t('오늘의 국보 {name}, {region}', { name: heritageName(today), region })}
         activeOpacity={0.85}
         onPress={() => openHeritageDetail(router, today)}
         style={[styles.card, { backgroundColor: theme.colors.background }]}
@@ -117,14 +120,14 @@ const Today = () => {
         <View style={styles.cardBody}>
           <Text style={[styles.date, { color: KIND_COLORS['11'] }]}>{formatDay(day)}</Text>
           <Text lineBreakStrategyIOS="hangul-word" style={[styles.name, { color: theme.colors.black }]}>
-            {today.name}
+            {heritageName(today)}
           </Text>
           <View style={styles.regionRow}>
             <Icon name="location-sharp" size={15} color={theme.colors.primary} />
             <Text style={[styles.region, { color: theme.colors.black }]}>{region}</Text>
           </View>
           <View style={[styles.readButton, { backgroundColor: theme.colors.primary }]}>
-            <Text style={styles.readText}>자세히 보기</Text>
+            <Text style={styles.readText}>{t('자세히 보기')}</Text>
           </View>
         </View>
       </TouchableOpacity>
@@ -134,13 +137,13 @@ const Today = () => {
       <View style={[styles.card, styles.padded, { backgroundColor: theme.colors.background }]}>
         <View style={styles.switchRow}>
           <View style={styles.switchBody}>
-            <Text style={[styles.switchTitle, { color: theme.colors.black }]}>매일 알림 받기</Text>
+            <Text style={[styles.switchTitle, { color: theme.colors.black }]}>{t('매일 알림 받기')}</Text>
             <Text style={[styles.switchText, { color: theme.colors.grey0 }]}>
-              하루에 한 번, 새로운 국보를 알려 드려요
+              {t('하루에 한 번, 새로운 국보를 알려 드려요')}
             </Text>
           </View>
           <Switch
-            accessibilityLabel="매일 알림 받기"
+            accessibilityLabel={t('매일 알림 받기')}
             value={notifying}
             disabled={!loaded || permission === null}
             onValueChange={toggle}
@@ -152,10 +155,10 @@ const Today = () => {
         {blocked && (
           <View style={[styles.notice, { backgroundColor: theme.colors.grey5 }]}>
             <Text style={[styles.noticeText, { color: theme.colors.black }]}>
-              휴대폰 설정에서 Heritage Road 알림이 꺼져 있어요. 알림을 허용하면 매일 받을 수 있어요.
+              {t('휴대폰 설정에서 Heritage Road 알림이 꺼져 있어요. 알림을 허용하면 매일 받을 수 있어요.')}
             </Text>
             <TouchableOpacity accessibilityRole="button" hitSlop={8} onPress={() => Linking.openSettings()}>
-              <Text style={[styles.settingsLink, { color: theme.colors.primary }]}>설정 열기</Text>
+              <Text style={[styles.settingsLink, { color: theme.colors.primary }]}>{t('설정 열기')}</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -173,13 +176,13 @@ const Today = () => {
               ))}
             </View>
             <Text lineBreakStrategyIOS="hangul-word" style={[styles.hint, { color: theme.colors.grey0 }]}>
-              {`앱을 ${SCHEDULE_DAYS}일 동안 열지 않으면 알림이 멈추고, 다시 열면 이어져요.`}
+              {t('앱을 {days}일 동안 열지 않으면 알림이 멈추고, 다시 열면 이어져요.', { days: SCHEDULE_DAYS })}
             </Text>
           </>
         )}
       </View>
 
-      <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>지난 국보</Text>
+      <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('지난 국보')}</Text>
       {past.map(({ day: pastDay, item }) => (
         <View key={pastDay}>
           <Text style={[styles.pastDate, { color: theme.colors.grey0, backgroundColor: theme.colors.background }]}>

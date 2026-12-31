@@ -15,6 +15,7 @@ import { findQuest, Quest, questStepKey } from '../../constants/quests';
 import { useQuests } from '../../hooks/quests/useQuests';
 import { useTextScale } from '../../hooks/settings/useTextScale';
 import { QuestMode } from '../../types';
+import { t, translate } from '../../i18n';
 
 /** 그 장소로 가는 중 */
 const TRAVEL = -1;
@@ -49,9 +50,9 @@ const QuestPlayer = ({ quest }: { quest: Quest }) => {
       begin();
       return;
     }
-    Alert.alert('처음부터 다시 할까요?', '지금까지 한 이야기는 지워져요. 방문 도장은 그대로 남아요.', [
-      { text: '취소', style: 'cancel' },
-      { text: '처음부터', style: 'destructive', onPress: begin },
+    Alert.alert(t('처음부터 다시 할까요?'), t('지금까지 한 이야기는 지워져요. 방문 도장은 그대로 남아요.'), [
+      { text: t('취소'), style: 'cancel' },
+      { text: t('처음부터'), style: 'destructive', onPress: begin },
     ]);
   };
 
@@ -107,15 +108,15 @@ const QuestPlayer = ({ quest }: { quest: Quest }) => {
   const canGoNext = chapter ? step?.kind === 'scene' || picked !== undefined : nameIndex !== undefined;
   const isChapterEnd = chapter && stepIndex === chapter.steps.length - 1;
   const nextLabel = !chapter
-    ? '기념 도장 받기'
+    ? t('기념 도장 받기')
     : !isChapterEnd
-      ? '다음'
+      ? t('다음')
       : chapterIndex === quest.chapters.length - 1
-        ? '마지막 장면으로'
+        ? t('마지막 장면으로')
         : mode === 'walk'
-          ? '다음 장소로'
-          : '다음 이야기로';
-  const label = chapter ? `${chapterIndex + 1}번째 장소 · ${chapter.title}` : quest.title;
+          ? t('다음 장소로')
+          : t('다음 이야기로');
+  const label = chapter ? t('{index}번째 장소 · {title}', { index: chapterIndex + 1, title: chapter.title }) : quest.title;
 
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
@@ -123,7 +124,7 @@ const QuestPlayer = ({ quest }: { quest: Quest }) => {
       <View
         accessible
         accessibilityLabel={
-          chapter ? `${quest.chapters.length}곳 중 ${chapterIndex + 1}번째 장소` : '모든 장소를 마쳤어요'
+          chapter ? t('{count}곳 중 {index}번째 장소', { count: quest.chapters.length, index: chapterIndex + 1 }) : t('모든 장소를 마쳤어요')
         }
         style={styles.progress}
       >
@@ -190,7 +191,7 @@ const QuestPlayer = ({ quest }: { quest: Quest }) => {
               </Text>
             ))}
             <QuestChoices
-              labels={quest.ending.names}
+              labels={quest.ending.names.map(translate)}
               picked={nameIndex}
               textScale={textScale}
               onPick={setNameIndex}
@@ -211,7 +212,7 @@ const QuestPlayer = ({ quest }: { quest: Quest }) => {
       >
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel="이전"
+          accessibilityLabel={t('이전')}
           activeOpacity={0.7}
           onPress={goBack}
           style={[styles.back, { borderColor: theme.colors.grey3 }]}
@@ -224,7 +225,7 @@ const QuestPlayer = ({ quest }: { quest: Quest }) => {
             maxFontSizeMultiplier={1.6}
             style={[styles.waiting, { color: theme.colors.grey0 }]}
           >
-            도착하면 이야기가 이어져요
+            {t('도착하면 이야기가 이어져요')}
           </Text>
         ) : (
           <Button
@@ -254,9 +255,9 @@ const QuestScreen = () => {
 
   return (
     <View style={[styles.center, { backgroundColor: theme.colors.grey5 }]}>
-      <Text style={[styles.message, { color: theme.colors.black }]}>이야기를 찾을 수 없어요.</Text>
+      <Text style={[styles.message, { color: theme.colors.black }]}>{t('이야기를 찾을 수 없어요.')}</Text>
       <Button type="clear" onPress={() => router.navigate('/')}>
-        홈으로
+        {t('홈으로')}
       </Button>
     </View>
   );

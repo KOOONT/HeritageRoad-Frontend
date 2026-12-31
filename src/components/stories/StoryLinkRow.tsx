@@ -6,6 +6,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 
 import NetworkImage from '../common/NetworkImage';
 import { Story } from '../../constants/stories';
+import { t } from '../../i18n';
 
 type Props = {
   story: Story;
@@ -21,7 +22,7 @@ const StoryLinkRow = ({ story, text }: Props) => {
   return (
     <TouchableOpacity
       accessibilityRole="button"
-      accessibilityLabel={`숨은 이야기, ${story.title}`}
+      accessibilityLabel={t('숨은 이야기, {title}', { title: story.title })}
       activeOpacity={0.8}
       onPress={() => router.push({ pathname: '/stories/[id]', params: { id: story.id } })}
       style={styles.row}

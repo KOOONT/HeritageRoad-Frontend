@@ -9,6 +9,8 @@ import { Quest } from '../../constants/quests';
 import { QuestMode, QuestProgress } from '../../types';
 import { formatDistance } from '../../utils/geo';
 import { totalDistanceMeters } from '../../utils/road';
+import { t } from '../../i18n';
+import { heritageName } from '../../i18n/heritage';
 
 type Props = {
   quest: Quest;
@@ -44,13 +46,16 @@ const QuestCover = ({ quest, ready, progress, onContinue, onStart }: Props) => {
           maxFontSizeMultiplier={1.4}
           style={styles.title}
         >
-          {`당신은\n${quest.role}입니다`}
+          {t('당신은\n{role}입니다', { role: quest.role })}
         </Text>
         <Text lineBreakStrategyIOS="hangul-word" style={styles.hook}>
           {quest.hook}
         </Text>
         <Text lineBreakStrategyIOS="hangul-word" style={styles.info}>
-          {`${quest.region} ${quest.chapters.length}곳을 차례로 찾아가요. 직선거리로 모두 ${distance}예요. 주인공의 말과 선택에는 상상을 더했고, 풀이는 기록과 전해 오는 이야기로 나눠 알려드려요.`}
+          {t(
+            '{region} {count}곳을 차례로 찾아가요. 직선거리로 모두 {distance}예요. 주인공의 말과 선택에는 상상을 더했고, 풀이는 기록과 전해 오는 이야기로 나눠 알려드려요.',
+            { region: quest.region, count: quest.chapters.length, distance },
+          )}
         </Text>
 
         {progress ? (
@@ -62,15 +67,15 @@ const QuestCover = ({ quest, ready, progress, onContinue, onStart }: Props) => {
               buttonStyle={styles.buttonBody}
               titleStyle={styles.buttonText}
             >
-              {`이어서 하기 · ${here ? here.stop.name : '마지막 장면'}`}
+              {t('이어서 하기 · {name}', { name: here ? heritageName(here.stop) : t('마지막 장면') })}
             </Button>
             <View style={styles.restart}>
-              <Text style={styles.restartLabel}>처음부터</Text>
+              <Text style={styles.restartLabel}>{t('처음부터')}</Text>
               <TouchableOpacity accessibilityRole="button" hitSlop={10} onPress={() => onStart('walk')}>
-                <Text style={styles.restartLink}>걸으며 하기</Text>
+                <Text style={styles.restartLink}>{t('걸으며 하기')}</Text>
               </TouchableOpacity>
               <TouchableOpacity accessibilityRole="button" hitSlop={10} onPress={() => onStart('home')}>
-                <Text style={styles.restartLink}>집에서 하기</Text>
+                <Text style={styles.restartLink}>{t('집에서 하기')}</Text>
               </TouchableOpacity>
             </View>
           </>
@@ -83,7 +88,7 @@ const QuestCover = ({ quest, ready, progress, onContinue, onStart }: Props) => {
               buttonStyle={styles.buttonBody}
               titleStyle={styles.buttonText}
             >
-              {`${quest.region}에서 걸으며 하기`}
+              {t('{region}에서 걸으며 하기', { region: quest.region })}
             </Button>
             <TouchableOpacity
               accessibilityRole="button"
@@ -92,7 +97,7 @@ const QuestCover = ({ quest, ready, progress, onContinue, onStart }: Props) => {
               onPress={() => onStart('home')}
               style={styles.home}
             >
-              <Text style={styles.buttonText}>집에서 하기</Text>
+              <Text style={styles.buttonText}>{t('집에서 하기')}</Text>
             </TouchableOpacity>
           </>
         )}

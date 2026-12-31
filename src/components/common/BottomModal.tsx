@@ -6,7 +6,8 @@ import { Button, useTheme } from '@rneui/themed';
 import { BottomModalProps } from '../../types';
 import { LinearGradient } from 'expo-linear-gradient';
 import NetworkImage from './NetworkImage';
-import { openKakaoDirections } from '../../utils/directions';
+import { openDirections } from '../../utils/directions';
+import { t } from '../../i18n';
 
 const BottomModal = ({ lat, lng, title, subTitle, image, isVisible, onClose }: BottomModalProps) => {
   const { theme } = useTheme();
@@ -45,9 +46,9 @@ const BottomModal = ({ lat, lng, title, subTitle, image, isVisible, onClose }: B
                   start: { x: 0, y: 0.5 },
                   end: { x: 1, y: 0.5 },
                 }}
-                onPress={() => openKakaoDirections(title, lat, lng)}
+                onPress={() => openDirections(title, lat, lng)}
               >
-                길찾기
+                {t('길찾기')}
               </Button>
             )}
           </View>

@@ -36,6 +36,9 @@ Heritage Road는 한국의 국가유산을 더 쉽게 탐색하고 여행 동선
 
 Heritage Road는 공공데이터를 기반으로 국가유산 정보를 제공합니다. 일부 이미지와 위치 정보는 제공 기관의 데이터 상태에 따라 표시 여부가 달라질 수 있습니다. 현재 위치는 기기 안에서 거리 계산과 코스 만들기에만 쓰이며 서버로 전송되지 않습니다.
 
+## What's New (1.4.0)
+• 영어 지원: 휴대폰 언어에 맞춰 한국어나 영어로 볼 수 있어요. '내 기록 > 앱 정보'에서 언어를 바꿀 수도 있어요.
+
 ## What's New (1.3.0)
 • 새로워진 화면: 아래쪽 탭으로 홈, 내 주변, 둘러보기, 내 기록을 바로 오갈 수 있어요.
 • 이야기 속으로: 선덕여왕이 되어 경주를, 정조가 되어 수원 화성을 걸으며 수수께끼를 풀어 보세요. 집에서도 할 수 있어요.
@@ -52,6 +55,45 @@ Heritage Road는 공공데이터를 기반으로 국가유산 정보를 제공�
 ## Keywords
 국가유산,문화유산,국보,보물,사적,명승,천연기념물,여행,관광,지도,내주변
 
+## English (U.S.) — 1.4.0부터
+App Store Connect에서 영어(미국) 현지화를 추가하고 아래 글을 붙여 넣는다. 스크린샷도 영어 화면으로 새로 찍는다.
+
+### Subtitle
+Explore Korea's Heritage Sites
+
+### Promotional Text
+Find Korea's National Treasures near you, walk recommended routes, and collect a stamp at every place you visit. Now in English.
+
+### Description
+Heritage Road helps you discover Korea's heritage and turn it into a trip.
+
+Browse more than 4,000 National Treasures, Treasures, Historic Sites, Scenic Sites and Natural Monuments, each with photos and basic information. See what is near you, save the places you like, and put them in order to make your own route. When you visit, collect a stamp to remember the day.
+
+What you can do:
+- Nearby: heritage sites around you, in a list by distance or on a map
+- Step into the Story: become Queen Seondeok in Gyeongju or King Jeongjo in Suwon, solve riddles and earn a stamp, on location or at home
+- Hidden Stories: the people behind the places, told scene by scene, with records and legends marked separately
+- Recommended Routes: Gyeongju, the palaces of Seoul, the Baekje capitals and more
+- Routes for Your Time: choose 2 hours, half a day or a full day, and get a route of nearby places
+- My Heritage Routes: make your own route and share it with a link
+- Follow Route: see the distance to the next stop as you go
+- Stamp Book and Visit Map: collect stamps and color in the provinces you have visited
+- This Week's Missions: three small missions every Monday
+- Today's Treasure: one National Treasure a day, with an optional notification
+- Browse by Era: from prehistoric times to the modern era
+- Listen: have the description read aloud
+- Directions in the Maps app
+
+No sign-up is needed. Your location is used only on your device and is never sent to a server.
+
+Heritage Road is based on public data. English names and descriptions come from the Korea Heritage Service. Some places do not have an English description yet, so the Korean one is shown. Some photos and locations may be missing depending on the data. The web page that opens from a shared route link is in Korean.
+
+### What's New (1.4.0)
+• Heritage Road now speaks English. The app follows your phone's language, and you can change it in My Records > About.
+
+### Keywords
+korea,seoul,gyeongju,travel,palace,temple,history,culture,treasure,museum,map,tour,unesco
+
 ## Support URL
 https://api.heritageload.store/support.html
 
@@ -65,6 +107,9 @@ https://api.heritageload.store/privacy.html
 Heritage Road is an informational travel app for exploring Korean national heritage sites. No login, no account, no paid content. It shows public heritage data and opens external map navigation only when the user taps the directions button.
 
 All sites are in South Korea. Outside Korea (for example, during review in the United States), distances are very large and visit stamps cannot be collected; this is expected.
+
+NEW IN 1.4.0
+The app is now available in English. It follows the device language (Korean on Korean devices, English otherwise), and it can be changed in My Records > About > Language. English screen names are given in parentheses below. Descriptions without an official English text are shown in Korean with a note.
 
 NEW IN 1.3.0
 The app now has four tabs at the bottom: 홈 (Home), 내 주변 (Near me), 둘러보기 (Explore), 내 기록 (My records).

@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 import { STAMP_COLOR } from '../../constants/ui';
+import { t } from '../../i18n';
 
 type Props = {
   title: string;
@@ -17,7 +18,7 @@ const QuestStamp = ({ title, name, size = 190 }: Props) => {
   return (
     <View
       accessible
-      accessibilityLabel={`기념 도장, ${title}, ${name}`}
+      accessibilityLabel={t('기념 도장, {title}, {name}', { title, name })}
       style={[styles.outer, { width: size, height: size, borderRadius: size / 2, borderWidth: Math.max(2, 4 * scale) }]}
     >
       <View style={[styles.inner, { borderRadius: size / 2, margin: 5 * scale }]}>

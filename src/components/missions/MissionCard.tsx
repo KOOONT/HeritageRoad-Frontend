@@ -2,6 +2,7 @@ import React, { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
+import { t } from '../../i18n';
 
 type Props = {
   title: string;
@@ -21,7 +22,7 @@ const MissionCard = ({ title, text, count, goal, done, children }: Props) => {
       <View style={styles.header}>
         <View
           accessible
-          accessibilityLabel={`${title}, ${done ? '완료' : `${goal}개 중 ${count}개`}. ${text}`}
+          accessibilityLabel={`${title}, ${done ? t('완료') : t('{goal}개 중 {count}개', { goal, count })}. ${text}`}
           style={styles.headerBody}
         >
           <View style={styles.titleRow}>
@@ -31,7 +32,7 @@ const MissionCard = ({ title, text, count, goal, done, children }: Props) => {
             {done ? (
               <View style={styles.done}>
                 <Icon name="checkmark-circle" size={20} color={theme.colors.primary} />
-                <Text style={[styles.doneText, { color: theme.colors.primary }]}>완료</Text>
+                <Text style={[styles.doneText, { color: theme.colors.primary }]}>{t('완료')}</Text>
               </View>
             ) : (
               <Text style={[styles.count, { color: theme.colors.primary }]}>{`${count} / ${goal}`}</Text>

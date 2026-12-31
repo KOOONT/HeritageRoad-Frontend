@@ -3,13 +3,14 @@ import { Text } from 'react-native';
 import { Tabs } from 'expo-router';
 import { useTheme } from '@rneui/themed';
 import Icon from 'react-native-vector-icons/Ionicons';
+import { t } from '../../i18n';
 
 /** 아래쪽 탭. 새 기능은 홈에 쌓지 말고 성격에 맞는 탭에 넣는다. */
 const TABS = [
-  { name: 'index', title: '홈', icon: 'home' },
-  { name: 'nearby', title: '내 주변', icon: 'navigate' },
-  { name: 'explore', title: '둘러보기', icon: 'compass' },
-  { name: 'my', title: '내 기록', icon: 'ribbon' },
+  { name: 'index', title: t('홈'), icon: 'home' },
+  { name: 'nearby', title: t('내 주변'), icon: 'navigate' },
+  { name: 'explore', title: t('둘러보기'), icon: 'compass' },
+  { name: 'my', title: t('내 기록'), icon: 'ribbon' },
 ];
 
 export const unstable_settings = {

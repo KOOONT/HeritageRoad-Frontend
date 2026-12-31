@@ -13,6 +13,7 @@ import { useRoads } from '../../hooks/roads/useRoads';
 import { useVisits } from '../../hooks/visits/useVisits';
 import { RoadStop } from '../../types';
 import { stopKey } from '../../utils/road';
+import { t } from '../../i18n';
 
 type Props = {
   story: Story;
@@ -44,12 +45,12 @@ const StoryEndPage = ({ story, places }: Props) => {
     >
       {quest && (
         <>
-          <Text style={[styles.heading, { color: theme.colors.black }]}>주인공이 되어 보세요</Text>
+          <Text style={[styles.heading, { color: theme.colors.black }]}>{t('주인공이 되어 보세요')}</Text>
           <QuestBanner quest={quest} style={styles.quest} />
         </>
       )}
 
-      <Text style={[styles.heading, { color: theme.colors.black }]}>이어지는 이야기</Text>
+      <Text style={[styles.heading, { color: theme.colors.black }]}>{t('이어지는 이야기')}</Text>
       <View style={[styles.links, { backgroundColor: theme.colors.background }]}>
         {story.links.map((link) => {
           const next = findStory(link.id);
@@ -59,7 +60,7 @@ const StoryEndPage = ({ story, places }: Props) => {
 
       {places.length > 0 && (
         <>
-          <Text style={[styles.heading, { color: theme.colors.black }]}>이야기에 나온 곳</Text>
+          <Text style={[styles.heading, { color: theme.colors.black }]}>{t('이야기에 나온 곳')}</Text>
           {places.map((place) => (
             <HeritageRow
               key={stopKey(place)}
@@ -76,7 +77,7 @@ const StoryEndPage = ({ story, places }: Props) => {
             containerStyle={styles.button}
             buttonStyle={styles.buttonBody}
           >
-            {saved ? '담은 코스 보기' : '내 코스로 담기'}
+            {saved ? t('담은 코스 보기') : t('내 코스로 담기')}
           </Button>
           {story.visitNote && (
             <Text lineBreakStrategyIOS="hangul-word" style={[styles.note, { color: theme.colors.grey0 }]}>
@@ -86,7 +87,7 @@ const StoryEndPage = ({ story, places }: Props) => {
         </>
       )}
 
-      <Text style={[styles.heading, { color: theme.colors.black }]}>참고한 자료</Text>
+      <Text style={[styles.heading, { color: theme.colors.black }]}>{t('참고한 자료')}</Text>
       {story.sources.map((source) => (
         <Text
           key={source}
@@ -95,7 +96,7 @@ const StoryEndPage = ({ story, places }: Props) => {
         >{`· ${source}`}</Text>
       ))}
       <Text lineBreakStrategyIOS="hangul-word" style={[styles.source, { color: theme.colors.grey0 }]}>
-        · 사진: 국가유산청
+        {t('· 사진: 국가유산청')}
       </Text>
     </ScrollView>
   );

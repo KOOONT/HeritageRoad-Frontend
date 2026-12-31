@@ -6,6 +6,8 @@ import { Router } from 'expo-router';
 
 import NetworkImage from './NetworkImage';
 import { STAMP_COLOR } from '../../constants/ui';
+import { t, translate } from '../../i18n';
+import { heritageName } from '../../i18n/heritage';
 
 export type HeritageRowItem = {
   kdcd: string;
@@ -60,17 +62,19 @@ const HeritageRow = ({ item, imageUrl, distance, visited, right, onPress }: Prop
       activeOpacity={0.8}
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${item.name}, ${item.kind}${distance ? `, ${distance}` : ''}${visited ? ', 방문함' : ''}`}
+      accessibilityLabel={[heritageName(item), translate(item.kind), distance, visited && t('방문함')]
+        .filter(Boolean)
+        .join(', ')}
       style={[styles.row, { backgroundColor: theme.colors.background }]}
     >
       <NetworkImage uri={imageUrl} style={styles.image} proxyWidth={360} />
       <View style={styles.body}>
         <Text numberOfLines={2} style={[styles.name, { color: theme.colors.black }]}>
-          {item.name}
+          {heritageName(item)}
         </Text>
         <View style={styles.metaRow}>
           <View style={[styles.kindBadge, { borderColor: kindColor }]}>
-            <Text style={[styles.kindText, { color: kindColor }]}>{item.kind}</Text>
+            <Text style={[styles.kindText, { color: kindColor }]}>{translate(item.kind)}</Text>
           </View>
           <Text numberOfLines={1} style={[styles.region, { color: theme.colors.grey0 }]}>
             {formatRegion(item.city, item.district)}
@@ -79,7 +83,7 @@ const HeritageRow = ({ item, imageUrl, distance, visited, right, onPress }: Prop
         {(distance || visited) && (
           <Text style={[styles.distance, { color: theme.colors.primary }]}>
             {distance}
-            {visited && <Text style={{ color: STAMP_COLOR }}>{distance ? '  ✓ 방문' : '✓ 방문'}</Text>}
+            {visited && <Text style={{ color: STAMP_COLOR }}>{distance ? t('  ✓ 방문') : t('✓ 방문')}</Text>}
           </Text>
         )}
       </View>

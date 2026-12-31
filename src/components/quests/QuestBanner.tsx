@@ -7,6 +7,8 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import NetworkImage from '../common/NetworkImage';
 import { Quest } from '../../constants/quests';
 import { useQuests } from '../../hooks/quests/useQuests';
+import { t } from '../../i18n';
+import { heritageName } from '../../i18n/heritage';
 
 /** 이야기 속으로 들어가는 큰 카드. 하는 중이면 이어서 할 곳을 알려준다. */
 const QuestBanner = ({ quest, style }: { quest: Quest; style?: StyleProp<ViewStyle> }) => {
@@ -15,14 +17,14 @@ const QuestBanner = ({ quest, style }: { quest: Quest; style?: StyleProp<ViewSty
   const current = progress[quest.id];
   const chapter = current && quest.chapters[current.chapter];
 
-  let action = '주인공이 되어 보기';
-  if (current) action = chapter ? `이어서 하기 · ${chapter.stop.name}` : '이어서 하기 · 마지막 장면';
-  else if (done[quest.id]) action = '기념 도장을 받았어요';
+  let action = t('주인공이 되어 보기');
+  if (current) action = chapter ? t('이어서 하기 · {name}', { name: heritageName(chapter.stop) }) : t('이어서 하기 · 마지막 장면');
+  else if (done[quest.id]) action = t('기념 도장을 받았어요');
 
   return (
     <TouchableOpacity
       accessibilityRole="button"
-      accessibilityLabel={`이야기 속으로, 당신은 ${quest.role}입니다, ${quest.title}, ${action}`}
+      accessibilityLabel={t('이야기 속으로, 당신은 {role}입니다, {title}, {action}', { role: quest.role, title: quest.title, action })}
       activeOpacity={0.85}
       onPress={() => router.push({ pathname: '/quests/[id]', params: { id: quest.id } })}
       style={style}
@@ -34,13 +36,13 @@ const QuestBanner = ({ quest, style }: { quest: Quest; style?: StyleProp<ViewSty
           style={StyleSheet.absoluteFill}
         />
         <View style={styles.body}>
-          <Text maxFontSizeMultiplier={CARD_TEXT_SCALE} style={styles.meta}>{`${quest.region} · ${quest.chapters.length}곳`}</Text>
+          <Text maxFontSizeMultiplier={CARD_TEXT_SCALE} style={styles.meta}>{t('{region} · {count}곳', { region: quest.region, count: quest.chapters.length })}</Text>
           <Text
             lineBreakStrategyIOS="hangul-word"
             maxFontSizeMultiplier={CARD_TEXT_SCALE}
             style={styles.title}
           >
-            {`당신은 ${quest.role}입니다`}
+            {t('당신은 {role}입니다', { role: quest.role })}
           </Text>
           <View style={styles.action}>
             <Text numberOfLines={1} maxFontSizeMultiplier={CARD_TEXT_SCALE} style={styles.actionText}>

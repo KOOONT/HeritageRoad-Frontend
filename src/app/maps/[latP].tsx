@@ -10,6 +10,8 @@ import { RootState } from '../../redux/store';
 import { LATITUDE_DELTA, LONGITUDE_DELTA } from '../../constants/options';
 import { MapProps } from '../../types';
 import BottomModal from '../../components/common/BottomModal';
+import { itemName } from '../../i18n/heritage';
+import { translate } from '../../i18n';
 
 const Maps = () => {
   const markerRefs = useRef<{ [key: string]: MapMarker | null }>({}); // Set default type to MapMarker | null
@@ -104,15 +106,15 @@ const Maps = () => {
               setModalData({
                 lat: selectedData.latitude,
                 lng: selectedData.longitude,
-                title: selectedData.ccbaMnm1, 
-                subTitle: selectedData.ccmaName,
+                title: itemName(selectedData), 
+                subTitle: translate(selectedData.ccmaName),
                 image: selectedData.images?.[0]?.imageUrl ?? selectedData.imageUrl ?? ''
               })
             }
           >
             {/** 실제 마커 */}
             <Callout tooltip>
-              <Text style={styles.markerTitle}>{selectedData.ccbaMnm1}</Text>
+              <Text style={styles.markerTitle}>{itemName(selectedData)}</Text>
             </Callout>
           </Marker>
         }

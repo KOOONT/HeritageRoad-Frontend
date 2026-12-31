@@ -11,6 +11,7 @@ import { KIND_COLORS } from '../components/common/HeritageRow';
 import ResultItem from '../components/search/ResultItem';
 import { ERAS, ERA_KINDS, Era, findEra } from '../constants/eras';
 import { HeritageAll, HeritageItem } from '../types';
+import { pick, t } from '../i18n';
 
 const PAGE_SIZE = 10;
 const apiBaseUrl = process.env.EXPO_PUBLIC_API_BASE_URL;
@@ -43,7 +44,13 @@ const Eras = () => {
   const kindLabel = ERA_KINDS.find((item) => item.code === kind)?.label ?? '';
   // 받침에 맞춰 '국보나 보물을', '보물이나 사적을'처럼 쓴다. (국보만 받침이 없다)
   const [first, second] = ERA_KINDS.filter((item) => item.code !== kind).map((item) => item.label);
-  const otherKinds = `${first}${first === '국보' ? '나' : '이나'} ${second}${second === '국보' ? '를' : '을'}`;
+  const isTreasure = (label: string) => label === ERA_KINDS[0].label;
+  const otherKinds = t('{first}{or} {second}{object}', {
+    first,
+    or: pick(isTreasure(first) ? '나' : '이나', ''),
+    second,
+    object: pick(isTreasure(second) ? '를' : '을', ''),
+  });
   const periodLabel = era.periods.length > 1 ? era.periods.find((item) => item.code === period)?.label : era.name;
 
   const scrollTop = () => listRef.current?.scrollToOffset({ offset: 0, animated: false });
@@ -111,7 +118,13 @@ const Eras = () => {
       </View>
 
       <Text style={[styles.count, { color: theme.colors.grey0 }]}>
-        {total === undefined ? ' ' : `${periodLabel} ${kindLabel} ${total.toLocaleString()}건`}
+        {total === undefined
+          ? ' '
+          : t('{period} {kind} {count}건', {
+              period: periodLabel ?? '',
+              kind: kindLabel,
+              count: total.toLocaleString(),
+            })}
       </Text>
     </View>
   );
@@ -122,10 +135,10 @@ const Eras = () => {
   } else if (isError) {
     empty = (
       <View style={styles.state}>
-        <Text style={[styles.stateText, { color: theme.colors.grey0 }]}>목록을 불러오지 못했어요.</Text>
+        <Text style={[styles.stateText, { color: theme.colors.grey0 }]}>{t('목록을 불러오지 못했어요.')}</Text>
         <TouchableOpacity accessibilityRole="button" onPress={() => refetch()} style={styles.retry}>
           <Icon name="refresh" size={16} color={theme.colors.primary} />
-          <Text style={[styles.retryText, { color: theme.colors.primary }]}>다시 시도</Text>
+          <Text style={[styles.retryText, { color: theme.colors.primary }]}>{t('다시 시도')}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -133,7 +146,12 @@ const Eras = () => {
     empty = (
       <View style={styles.state}>
         <Text style={[styles.stateText, { color: theme.colors.grey0 }]}>
-          {`${periodLabel} ${kindLabel}${kindLabel === '국보' ? '는' : '은'} 목록에 없어요.\n${otherKinds} 골라 보세요.`}
+          {t('{period} {kind}{topic} 목록에 없어요.\n{others} 골라 보세요.', {
+            period: periodLabel ?? '',
+            kind: kindLabel,
+            topic: pick(isTreasure(kindLabel) ? '는' : '은', ''),
+            others: otherKinds,
+          })}
         </Text>
       </View>
     );

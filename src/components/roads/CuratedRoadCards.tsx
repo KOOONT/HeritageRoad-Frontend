@@ -6,8 +6,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 import NetworkImage from '../common/NetworkImage';
-import { CURATED_ROADS } from '../../constants/curatedRoads';
+import { CURATED_ROADS, TRAVEL_LABELS } from '../../constants/curatedRoads';
 import { useThumbnailMap, withImageWidth } from '../../hooks/nearby/useThumbnails';
+import { t } from '../../i18n';
 
 const CARD_WIDTH = 248;
 const CARD_GAP = 12;
@@ -36,7 +37,7 @@ const CuratedRoadCards = ({ inset = 20 }: { inset?: number }) => {
           <TouchableOpacity
             key={road.id}
             accessibilityRole="button"
-            accessibilityLabel={`${road.title}, ${road.region}, ${road.stops.length}곳`}
+            accessibilityLabel={t('{title}, {region}, {count}곳', { title: road.title, region: road.region, count: road.stops.length })}
             activeOpacity={0.85}
             onPress={() => router.push({ pathname: '/curated/[id]', params: { id: road.id } })}
             style={[
@@ -54,7 +55,7 @@ const CuratedRoadCards = ({ inset = 20 }: { inset?: number }) => {
                 <Icon name="location" size={11} color="#FFFFFF" />
                 <Text numberOfLines={1} maxFontSizeMultiplier={CARD_TEXT_SCALE} style={styles.regionText}>{road.region}</Text>
               </View>
-              <Text numberOfLines={1} maxFontSizeMultiplier={CARD_TEXT_SCALE} style={styles.coverMeta}>{`${road.stops.length}곳 · ${road.travel}`}</Text>
+              <Text numberOfLines={1} maxFontSizeMultiplier={CARD_TEXT_SCALE} style={styles.coverMeta}>{t('{count}곳 · {travel}', { count: road.stops.length, travel: TRAVEL_LABELS[road.travel] })}</Text>
             </NetworkImage>
             <View style={styles.body}>
               <Text numberOfLines={1} maxFontSizeMultiplier={CARD_TEXT_SCALE} style={[styles.title, { color: theme.colors.black }]}>

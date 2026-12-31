@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 import NetworkImage from '../common/NetworkImage';
 import { STORIES } from '../../constants/stories';
+import { t } from '../../i18n';
 
 const CARD_WIDTH = 196;
 const CARD_HEIGHT = 256;
@@ -29,7 +30,7 @@ const StoryCards = () => {
         <TouchableOpacity
           key={story.id}
           accessibilityRole="button"
-          accessibilityLabel={`숨은 이야기, ${story.title}, ${story.who}`}
+          accessibilityLabel={t('숨은 이야기, {title}, {who}', { title: story.title, who: story.who })}
           activeOpacity={0.85}
           onPress={() => router.push({ pathname: '/stories/[id]', params: { id: story.id } })}
           style={index < STORIES.length - 1 && styles.gap}

@@ -22,6 +22,7 @@ import {
 } from '../utils/coursePlan';
 import { distanceMeters, isInKorea, LatLng } from '../utils/geo';
 import { roadShareMessage, stopKey } from '../utils/road';
+import { t, translate } from '../i18n';
 
 /** 위치가 이만큼 달라졌을 때만 출발지를 옮긴다. 보고 있던 코스가 자꾸 바뀌지 않게 한다. */
 const MOVED_M = 500;
@@ -86,7 +87,7 @@ const Plan = () => {
 
   const optionBar = (
     <PlanOptions
-      from={region ? region.name : '현재 위치'}
+      from={region ? translate(region.name) : t('현재 위치')}
       time={time}
       travel={travel}
       onChangeTime={changeTime}
@@ -100,16 +101,16 @@ const Plan = () => {
     body = waiting ? (
       <View style={styles.center}>
         <ActivityIndicator color={theme.colors.primary} />
-        <Text style={[styles.message, { color: theme.colors.grey0 }]}>현재 위치를 확인하고 있어요</Text>
+        <Text style={[styles.message, { color: theme.colors.grey0 }]}>{t('현재 위치를 확인하고 있어요')}</Text>
       </View>
     ) : (
       <ScrollView contentContainerStyle={styles.regions}>
         <Text lineBreakStrategyIOS="hangul-word" style={[styles.message, { color: theme.colors.black }]}>
-          어디에서 출발할까요?
+          {t('어디에서 출발할까요?')}
         </Text>
         <View style={styles.chips}>
           {NEARBY_REGIONS.map((item) => (
-            <Chip key={item.name} label={item.name} onPress={() => setRegion(item)} />
+            <Chip key={item.name} label={translate(item.name)} onPress={() => setRegion(item)} />
           ))}
         </View>
       </ScrollView>
@@ -117,9 +118,9 @@ const Plan = () => {
   } else if (isError) {
     body = (
       <View style={styles.center}>
-        <Text style={[styles.message, { color: theme.colors.black }]}>국가유산 위치를 불러오지 못했어요.</Text>
+        <Text style={[styles.message, { color: theme.colors.black }]}>{t('국가유산 위치를 불러오지 못했어요.')}</Text>
         <Button type="clear" onPress={() => refetch()}>
-          다시 시도
+          {t('다시 시도')}
         </Button>
       </View>
     );
@@ -136,17 +137,17 @@ const Plan = () => {
         <View style={styles.center}>
           <Text lineBreakStrategyIOS="hangul-word" style={[styles.message, { color: theme.colors.black }]}>
             {travel === 'walk'
-              ? '걸어서 이어 볼 만한 곳이 가까이에 없어요.'
-              : '이 시간 안에 이어 볼 만한 곳을 찾지 못했어요.'}
+              ? t('걸어서 이어 볼 만한 곳이 가까이에 없어요.')
+              : t('이 시간 안에 이어 볼 만한 곳을 찾지 못했어요.')}
           </Text>
           {travel === 'walk' ? (
             <Button type="outline" containerStyle={styles.button} onPress={() => changeTravel('car')}>
-              차로 바꿔 보기
+              {t('차로 바꿔 보기')}
             </Button>
           ) : (
             time !== 'day' && (
               <Button type="outline" containerStyle={styles.button} onPress={() => changeTime('day')}>
-                하루로 늘려 보기
+                {t('하루로 늘려 보기')}
               </Button>
             )
           )}
@@ -155,7 +156,7 @@ const Plan = () => {
     );
   } else {
     const { stops } = plan;
-    const title = planTitle(stops, time, region?.name);
+    const title = planTitle(stops, time, region ? translate(region.name) : undefined);
     const saveAsMine = () => {
       const saved = saveRoad({ title, stops });
       router.replace({ pathname: '/roads/[id]', params: { id: saved.id } });
@@ -163,23 +164,23 @@ const Plan = () => {
     body = (
       <RoadView
         header={optionBar}
-        label={travel === 'walk' ? '걸어서 둘러보는 코스' : '차로 둘러보는 코스'}
+        label={travel === 'walk' ? t('걸어서 둘러보는 코스') : t('차로 둘러보는 코스')}
         title={title}
-        meta={`${stops.length}곳 · ${formatMinutes(plan.minutes)} (이동 ${formatMinutes(plan.travelMinutes)})`}
+        meta={t('{count}곳 · {minutes} (이동 {minutes2})', { count: stops.length, minutes: formatMinutes(plan.minutes), minutes2: formatMinutes(plan.travelMinutes) })}
         stops={stops}
         actions={[
-          { icon: 'shuffle', label: '다른 코스', onPress: showAnother },
-          { icon: 'download-outline', label: '내 코스로 저장', onPress: saveAsMine },
+          { icon: 'shuffle', label: t('다른 코스'), onPress: showAnother },
+          { icon: 'download-outline', label: t('내 코스로 저장'), onPress: saveAsMine },
           {
             icon: 'share-outline',
-            label: '공유',
+            label: t('공유'),
             onPress: () => Share.share({ message: roadShareMessage(title, stops) }).catch(() => {}),
           },
         ]}
         footer={
           <Text lineBreakStrategyIOS="hangul-word" style={[styles.note, { color: theme.colors.grey0 }]}>
             {
-              '시간은 직선거리로 어림한 값이라 실제와 다를 수 있고, 돌아오는 시간은 들어 있지 않아요. 쉬는 날과 관람 시간은 가기 전에 확인해 주세요.'
+              t('시간은 직선거리로 어림한 값이라 실제와 다를 수 있고, 돌아오는 시간은 들어 있지 않아요. 쉬는 날과 관람 시간은 가기 전에 확인해 주세요.')
             }
           </Text>
         }
@@ -189,7 +190,7 @@ const Plan = () => {
 
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.grey5 }]}>
-      <Stack.Screen options={{ title: '시간에 맞춘 코스' }} />
+      <Stack.Screen options={{ title: t('시간에 맞춘 코스') }} />
       {body}
     </View>
   );

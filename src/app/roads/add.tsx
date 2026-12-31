@@ -8,6 +8,7 @@ import { MAX_ROAD_STOPS, useRoads } from '../../hooks/roads/useRoads';
 import { useHeritageLocations } from '../../hooks/nearby/useHeritageLocations';
 import { Road } from '../../types';
 import { resolveStops, stopKey } from '../../utils/road';
+import { t } from '../../i18n';
 
 /** 상세 화면의 "코스에 담기": 어느 코스에 넣을지 고른다. params.key = kdcd-asno-ctcd */
 const AddToRoad = () => {
@@ -21,16 +22,19 @@ const AddToRoad = () => {
   const addTo = (road: Road) => {
     if (!stop) return;
     if (road.stops.some((item) => stopKey(item) === key)) {
-      Alert.alert('이미 들어 있어요', `'${road.title}' 코스에 이미 있는 곳이에요.`);
+      Alert.alert(t('이미 들어 있어요'), t("'{title}' 코스에 이미 있는 곳이에요.", { title: road.title }));
       return;
     }
     if (road.stops.length >= MAX_ROAD_STOPS) {
-      Alert.alert('더 넣을 수 없어요', `코스에는 최대 ${MAX_ROAD_STOPS}곳까지 넣을 수 있어요.`);
+      Alert.alert(t('더 넣을 수 없어요'), t('코스에는 최대 {max}곳까지 넣을 수 있어요.', { max: MAX_ROAD_STOPS }));
       return;
     }
     saveRoad({ ...road, stops: [...road.stops, stop] });
     router.back();
-    Alert.alert('코스에 담았어요', `'${road.title}' 코스 ${road.stops.length + 1}번째로 넣었어요.`);
+    Alert.alert(
+      t('코스에 담았어요'),
+      t("'{title}' 코스 {index}번째로 넣었어요.", { title: road.title, index: road.stops.length + 1 }),
+    );
   };
 
   const createWith = () => router.replace({ pathname: '/roads/edit', params: { add: key } });
@@ -39,7 +43,7 @@ const AddToRoad = () => {
     return (
       <View style={[styles.center, { backgroundColor: theme.colors.grey5 }]}>
         <Text style={[styles.emptyText, { color: theme.colors.grey0 }]}>
-          {`${name ?? '이 국가유산'}은(는) 위치 정보가 없어 코스에 넣을 수 없어요.`}
+          {t('{name}은(는) 위치 정보가 없어 코스에 넣을 수 없어요.', { name: name ?? t('이 국가유산') })}
         </Text>
       </View>
     );
@@ -54,9 +58,9 @@ const AddToRoad = () => {
       ListHeaderComponent={
         <>
           {Boolean(name) && (
-            <Text
-              style={[styles.subtitle, { color: theme.colors.grey0 }]}
-            >{`'${name}'을(를) 넣을 코스를 골라 주세요.`}</Text>
+            <Text style={[styles.subtitle, { color: theme.colors.grey0 }]}>
+              {t("'{name}'을(를) 넣을 코스를 골라 주세요.", { name: name ?? '' })}
+            </Text>
           )}
           <TouchableOpacity
             accessibilityRole="button"
@@ -68,7 +72,7 @@ const AddToRoad = () => {
             <View style={[styles.icon, { backgroundColor: theme.colors.primary }]}>
               <Icon name="add" size={22} color="#FFFFFF" />
             </View>
-            <Text style={[styles.rowTitle, { color: theme.colors.primary }]}>새 코스 만들기</Text>
+            <Text style={[styles.rowTitle, { color: theme.colors.primary }]}>{t('새 코스 만들기')}</Text>
           </TouchableOpacity>
         </>
       }
@@ -90,7 +94,9 @@ const AddToRoad = () => {
                 {item.title}
               </Text>
               <Text style={[styles.rowMeta, { color: theme.colors.grey0 }]}>
-                {included ? `${item.stops.length}곳 · 이미 들어 있음` : `${item.stops.length}곳`}
+                {included
+                  ? t('{count}곳 · 이미 들어 있음', { count: item.stops.length })
+                  : t('{count}곳', { count: item.stops.length })}
               </Text>
             </View>
             {included && <Icon name="checkmark-circle" size={22} color={theme.colors.primary} />}

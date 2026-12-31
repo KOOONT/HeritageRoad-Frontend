@@ -1,5 +1,7 @@
 import { HeritageLocation, RoadStop } from '../types';
 import { distanceMeters } from './geo';
+import { t } from '../i18n';
+import { heritageName } from '../i18n/heritage';
 
 const apiBaseUrl = process.env.EXPO_PUBLIC_API_BASE_URL;
 
@@ -58,8 +60,8 @@ export const legDistanceMeters = (stops: RoadStop[], index: number) =>
 /** 공유 메시지: 코스 이름, 순서대로 장소, 링크 */
 export const roadShareMessage = (title: string, stops: RoadStop[]) =>
   [
-    `[나만의 국보로드] ${title}`,
-    ...stops.map((stop, i) => `${i + 1}. ${stop.name}`),
+    t('[나만의 국보로드] {title}', { title }),
+    ...stops.map((stop, i) => `${i + 1}. ${heritageName(stop)}`),
     '',
     buildRoadLink(title, stops),
   ].join('\n');

@@ -9,6 +9,7 @@ import { useTheme } from '@rneui/themed';
 import TitleContainer from '../common/TitleContainer';
 import useSearchHistory from '../../hooks/search/useSearchHistory';
 import { selectSearchData } from '../../redux/selectors/searchSelectors';
+import { t } from '../../i18n';
 
 const HistoryList = ({requerySearch}: {requerySearch: (query: string) => void}) => {
   const { theme } = useTheme();
@@ -23,9 +24,9 @@ const HistoryList = ({requerySearch}: {requerySearch: (query: string) => void}) 
   return (
     <View style={styles.container}>
       <TitleContainer 
-        title='최근검색어' 
+        title={t('최근검색어')} 
         titleSize={18}
-        sideButton='모두지우기' 
+        sideButton={t('모두지우기')} 
         buttonPress={clearHistory}
       />
       {/* 최근 검색어 리스트 */}

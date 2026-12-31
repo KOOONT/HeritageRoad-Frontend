@@ -9,6 +9,7 @@ import { Quest } from '../../constants/quests';
 import { findStory } from '../../constants/stories';
 import { QuestDone, QuestMode } from '../../types';
 import { formatVisitDate } from '../../utils/visit';
+import { t, translate } from '../../i18n';
 
 type Props = {
   quest: Quest;
@@ -33,19 +34,22 @@ const QuestFinish = ({ quest, result, onRestart }: Props) => {
       contentContainerStyle={styles.content}
     >
       <View style={[styles.card, styles.stampCard, { backgroundColor: theme.colors.background }]}>
-        <QuestStamp title={quest.title} name={result.name} />
+        <QuestStamp title={quest.title} name={translate(result.name)} />
         <Text
           accessibilityRole="header"
           lineBreakStrategyIOS="hangul-word"
           style={[styles.title, { color: theme.colors.black }]}
         >
-          {`당신은 '${result.name}'이에요`}
+          {t("당신은 '{name}'이에요", { name: translate(result.name) })}
         </Text>
         <Text lineBreakStrategyIOS="hangul-word" style={[styles.text, { color: theme.colors.grey0 }]}>
-          {`선택의 순간 ${choices}번 중 ${result.matched}번, 이야기 속 주인공과 같은 길을 골랐어요.`}
+          {t('선택의 순간 {choices}번 중 {matched}번, 이야기 속 주인공과 같은 길을 골랐어요.', {
+            choices,
+            matched: result.matched,
+          })}
         </Text>
         <Text style={[styles.date, { color: theme.colors.grey0 }]}>
-          {`${formatVisitDate(result.completedAt)} · ${result.mode === 'walk' ? `${quest.region}에서 걸으며` : '집에서'}`}
+          {`${formatVisitDate(result.completedAt)} · ${result.mode === 'walk' ? t('{region}에서 걸으며', { region: quest.region }) : t('집에서')}`}
         </Text>
         <Button
           onPress={() => router.push('/stamps')}
@@ -53,7 +57,7 @@ const QuestFinish = ({ quest, result, onRestart }: Props) => {
           buttonStyle={styles.buttonBody}
           titleStyle={styles.buttonText}
         >
-          도장첩 보기
+          {t('도장첩 보기')}
         </Button>
         <TouchableOpacity
           accessibilityRole="button"
@@ -62,21 +66,23 @@ const QuestFinish = ({ quest, result, onRestart }: Props) => {
           style={styles.again}
         >
           <Text lineBreakStrategyIOS="hangul-word" style={[styles.againText, { color: theme.colors.primary }]}>
-            {result.mode === 'home' ? `이번에는 ${quest.region}에서 걸어 보기` : '집에서 다시 해 보기'}
+            {result.mode === 'home'
+              ? t('이번에는 {region}에서 걸어 보기', { region: quest.region })
+              : t('집에서 다시 해 보기')}
           </Text>
         </TouchableOpacity>
       </View>
 
       {story && (
         <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
-          <Text style={[styles.heading, { color: theme.colors.black }]}>더 깊이 알고 싶다면</Text>
+          <Text style={[styles.heading, { color: theme.colors.black }]}>{t('더 깊이 알고 싶다면')}</Text>
           <StoryLinkRow story={story} />
         </View>
       )}
 
       <View style={styles.sources}>
-        <Text style={[styles.source, { color: theme.colors.grey0 }]}>참고한 자료</Text>
-        {[...quest.sources, '사진: 국가유산청'].map((source) => (
+        <Text style={[styles.source, { color: theme.colors.grey0 }]}>{t('참고한 자료')}</Text>
+        {[...quest.sources, t('사진: 국가유산청')].map((source) => (
           <Text
             key={source}
             lineBreakStrategyIOS="hangul-word"

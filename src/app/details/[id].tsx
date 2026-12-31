@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useDispatch } from 'react-redux';
 import Icon from 'react-native-vector-icons/Ionicons';
 
-import { HeritageDetails } from '../../types';
+import { HeritageDetails, HeritageEnglish } from '../../types';
 import { setSelectedData } from '../../redux/slices/mapSlice';
 import Images from '../../components/details/Images';
 import NarrationBar from '../../components/details/NarrationBar';
@@ -18,10 +18,12 @@ import PlaceStories from '../../components/stories/PlaceStories';
 import { KIND_COLORS } from '../../components/common/HeritageRow';
 import { useNarration } from '../../hooks/narration/useNarration';
 import { useTextScale } from '../../hooks/settings/useTextScale';
-import { openKakaoDirections } from '../../utils/directions';
+import { openDirections } from '../../utils/directions';
 import { toParagraphs } from '../../utils/narration';
 import { formatRegion } from '../../utils/region';
 import { isVisitPlace, isWildlife } from '../../utils/visit';
+import { isEnglish, pick, t, translate } from '../../i18n';
+import { districtName, heritageName, itemName } from '../../i18n/heritage';
 
 const APP_STORE_URL = 'https://apps.apple.com/app/id6785554395';
 const COLLAPSED_PARAGRAPHS = 2;
@@ -32,9 +34,19 @@ const formatDate = (raw?: string) => {
   const year = raw.substring(0, 4);
   const month = Number(raw.substring(4, 6));
   const day = Number(raw.substring(6, 8));
-  if (!month || !day) return `${year}년`;
+  if (!month || !day) return t('{year}년', { year });
+  if (isEnglish) {
+    return new Date(Number(year), month - 1, day).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+  }
   return `${year}년 ${month}월 ${day}일`;
 };
+
+/** 'science technology' → 'Science technology' */
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 const Details = () => {
   const [expanded, setExpanded] = useState(false);
@@ -65,10 +77,25 @@ const Details = () => {
     },
   });
 
+  // 영어 이름과 설명. 아직 영어가 없는 곳이 있어서, 없는 값은 한국어로 보여준다.
+  const { data: english, isLoading: isEnglishLoading } = useQuery({
+    queryKey: ['details-english', kdcd, id, ctcd],
+    queryFn: async (): Promise<HeritageEnglish> => {
+      const response = await fetch(`${apiBaseUrl}/api/heritage-detail-english/${id}/${kdcd}/${ctcd}`);
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      return response.json();
+    },
+    enabled: isEnglish,
+  });
+
   const hasLocation = Boolean(data) && Number(data?.latitude) !== 0 && Number(data?.longitude) !== 0;
-  const paragraphs = useMemo(() => toParagraphs(data?.content), [data?.content]);
+  const content = english?.content || data?.content;
+  const contentLanguage = english?.content ? 'en' : 'ko';
+  const paragraphs = useMemo(() => toParagraphs(content, contentLanguage), [content, contentLanguage]);
   const sentences = useMemo(() => paragraphs.flat(), [paragraphs]);
-  const narration = useNarration(sentences);
+  const narration = useNarration(sentences, contentLanguage);
   const narrating = narration.status === 'playing' || narration.status === 'paused';
 
   const startNarration = () => {
@@ -77,8 +104,8 @@ const Details = () => {
   };
 
   useEffect(() => {
-    navigation.setOptions({ title: name });
-  }, [name]);
+    navigation.setOptions({ title: heritageName({ kdcd, asno: id, name }) });
+  }, [kdcd, id, name]);
 
   // 저장(♡)과 방문 도장에 남기는 정보
   const summary = data && {
@@ -103,7 +130,7 @@ const Details = () => {
     });
   }, [data]);
 
-  if (isPending) {
+  if (isPending || isEnglishLoading) {
     return (
       <View style={[styles.skeletonContainer, { backgroundColor: theme.colors.background }]}>
         <Skeleton animation="pulse" height={300} style={styles.skeleton} />
@@ -117,7 +144,7 @@ const Details = () => {
   if (isError || !data || !summary) {
     return (
       <View style={[styles.errorContainer, { backgroundColor: theme.colors.background }]}>
-        <Text style={[styles.errorText, { color: theme.colors.black }]}>국가유산 상세 정보를 불러오지 못했습니다.</Text>
+        <Text style={[styles.errorText, { color: theme.colors.black }]}>{t('국가유산 상세 정보를 불러오지 못했습니다.')}</Text>
       </View>
     );
   }
@@ -134,18 +161,24 @@ const Details = () => {
       : [];
 
   const kindColor = KIND_COLORS[data.ccbaKdcd] ?? theme.colors.primary;
-  const kindLabel = data.crltsnoNm ? `${data.ccmaName} 제${data.crltsnoNm}호` : data.ccmaName;
+  const title = english?.name || itemName(data);
+  const address = english?.address || data.ccbaLcad;
+  const kind = translate(data.ccmaName);
+  const kindLabel = data.crltsnoNm ? t('{kind} 제{number}호', { kind, number: data.crltsnoNm }) : kind;
   const region = formatRegion(data.ccbaCtcdNm, data.ccsiName);
-  const category = [data.gcodeName, data.bcodeName, data.mcodeName, data.scodeName].filter(Boolean).join(' · ');
+  const category = english?.categories.length
+    ? english.categories.map(capitalize).join(' · ')
+    : pick([data.gcodeName, data.bcodeName, data.mcodeName, data.scodeName].filter(Boolean).join(' · '), '');
   const designatedAt = formatDate(data.ccbaAsdt);
 
+  // 영어 자료가 없으면 옮길 수 있는 값만 옮기고, 분류와 수량처럼 한국어로만 있는 값은 뺀다.
   const infoRows = [
-    { icon: 'time-outline', label: '시대', value: data.ccceName },
-    { icon: 'pricetag-outline', label: '분류', value: category },
-    { icon: 'ribbon-outline', label: '지정일', value: designatedAt },
-    { icon: 'location-outline', label: '소재지', value: data.ccbaLcad },
-    { icon: 'cube-outline', label: '수량', value: data.ccbaQuan },
-    { icon: 'business-outline', label: '관리', value: data.ccbaAdmin },
+    { icon: 'time-outline', label: t('시대'), value: english?.era || translate(data.ccceName ?? '') },
+    { icon: 'pricetag-outline', label: t('분류'), value: category },
+    { icon: 'ribbon-outline', label: t('지정일'), value: designatedAt },
+    { icon: 'location-outline', label: t('소재지'), value: address },
+    { icon: 'cube-outline', label: t('수량'), value: english?.quantity || pick(data.ccbaQuan, '') },
+    { icon: 'business-outline', label: t('관리'), value: english?.admin || districtName(data.ccbaCtcdNm, data.ccbaAdmin) },
   ].filter((row) => row.value && row.value.trim());
 
   const visibleParagraphs = expanded ? paragraphs : paragraphs.slice(0, COLLAPSED_PARAGRAPHS);
@@ -161,30 +194,30 @@ const Details = () => {
         latP: data.latitude,
         lngP: data.longitude,
         idP: data.ccbaAsno,
-        titleP: data.ccbaMnm1,
-        subTitleP: data.ccmaName,
+        titleP: title,
+        subTitleP: translate(data.ccmaName),
         imageP: data.images?.[0]?.imageUrl ?? data.imageUrl ?? '',
       },
     });
   };
 
   const share = () => {
-    const lines = [`${data.ccbaMnm1} (${kindLabel})`, data.ccbaLcad, '', `Heritage Road에서 보기: ${APP_STORE_URL}`];
+    const lines = [`${title} (${kindLabel})`, address, '', t('Heritage Road에서 보기: {url}', { url: APP_STORE_URL })];
     Share.share({ message: lines.filter((line) => line !== undefined).join('\n') }).catch(() => {});
   };
 
   const actions = [
     ...(hasLocation
       ? [
-          { icon: 'map-outline', label: '지도', onPress: openMap },
+          { icon: 'map-outline', label: t('지도'), onPress: openMap },
         ]
       : []),
     ...(hasLocation && !wildlife
       ? [
           {
             icon: 'navigate-outline',
-            label: '길찾기',
-            onPress: () => openKakaoDirections(data.ccbaMnm1, data.latitude, data.longitude),
+            label: t('길찾기'),
+            onPress: () => openDirections(data.ccbaMnm1, data.latitude, data.longitude),
           },
         ]
       : []),
@@ -193,19 +226,19 @@ const Details = () => {
       ? [
           {
             icon: 'trail-sign-outline',
-            label: '코스에 담기',
+            label: t('코스에 담기'),
             onPress: () =>
               router.push({
                 pathname: '/roads/add',
                 params: {
                   key: `${summary.kdcd}-${summary.asno}-${summary.ctcd}`,
-                  name: data.ccbaMnm1,
+                  name: title,
                 },
               }),
           },
         ]
       : []),
-    { icon: 'share-outline', label: '공유', onPress: share },
+    { icon: 'share-outline', label: t('공유'), onPress: share },
   ];
 
   const bodySize = 17 * textScale;
@@ -223,16 +256,18 @@ const Details = () => {
             </View>
             {data.ccbaCncl === 'Y' && (
               <View style={[styles.kindBadge, { backgroundColor: theme.colors.grey3 }]}>
-                <Text style={styles.kindText}>지정 해제</Text>
+                <Text style={styles.kindText}>{t('지정 해제')}</Text>
               </View>
             )}
           </View>
           <Text
+            // 'Cheomseongdae'처럼 긴 영어 이름이 낱말 중간에서 끊기지 않게 한다.
+            maxFontSizeMultiplier={pick(undefined, 1.4)}
             style={[styles.name, { color: theme.colors.black, fontSize: 25 * textScale, lineHeight: 33 * textScale }]}
           >
-            {data.ccbaMnm1}
+            {title}
           </Text>
-          {Boolean(data.ccbaMnm2) && (
+          {!isEnglish && Boolean(data.ccbaMnm2) && (
             <Text style={[styles.subName, { color: theme.colors.grey0, fontSize: 14 * textScale }]}>
               {data.ccbaMnm2}
             </Text>
@@ -257,7 +292,13 @@ const Details = () => {
                 <View style={[styles.actionIcon, { backgroundColor: theme.colors.grey5 }]}>
                   <Icon name={action.icon} size={21} color={theme.colors.primary} />
                 </View>
-                <Text style={[styles.actionLabel, { color: theme.colors.black }]}>{action.label}</Text>
+                <Text
+                  lineBreakStrategyIOS="hangul-word"
+                  maxFontSizeMultiplier={pick(1.5, 1.2)}
+                  style={[styles.actionLabel, { color: theme.colors.black }]}
+                >
+                  {action.label}
+                </Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -271,7 +312,7 @@ const Details = () => {
           <View style={[styles.wildlife, { backgroundColor: theme.colors.background }]}>
             <Icon name="paw-outline" size={20} color={theme.colors.primary} />
             <Text lineBreakStrategyIOS="hangul-word" style={[styles.wildlifeText, { color: theme.colors.black }]}>
-              동물이 사는 곳이에요. 직접 찾아가기보다 사진과 소개로 만나 주세요.
+              {t('동물이 사는 곳이에요. 직접 찾아가기보다 사진과 소개로 만나 주세요.')}
             </Text>
           </View>
         )}
@@ -283,7 +324,7 @@ const Details = () => {
         {/* 기본 정보 */}
         {infoRows.length > 0 && (
           <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
-            <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>기본 정보</Text>
+            <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('기본 정보')}</Text>
             {infoRows.map((row, index) => (
               <View
                 key={row.label}
@@ -315,7 +356,7 @@ const Details = () => {
         {paragraphs.length > 0 && (
           <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
             <View style={styles.sectionHeader}>
-              <Text style={[styles.sectionTitle, styles.sectionTitleInline, { color: theme.colors.black }]}>소개</Text>
+              <Text style={[styles.sectionTitle, styles.sectionTitleInline, { color: theme.colors.black }]}>{t('소개')}</Text>
               <TextSizeControl />
             </View>
             <NarrationBar
@@ -326,6 +367,11 @@ const Details = () => {
               onReset={narration.reset}
               onChangeRate={narration.changeRate}
             />
+            {isEnglish && contentLanguage === 'ko' && (
+              <Text style={[styles.koreanOnly, { color: theme.colors.grey0, fontSize: 14 * textScale }]}>
+                {t('아직 영어 소개가 없어서 한국어 소개를 보여드려요.')}
+              </Text>
+            )}
             {visibleParagraphs.map((paragraph, index) => (
               <Text
                 key={index}
@@ -355,7 +401,7 @@ const Details = () => {
                 onPress={() => setExpanded(!expanded)}
               >
                 <Text style={[styles.moreText, { color: theme.colors.primary }]}>
-                  {expanded ? '접기' : '소개 전체 보기'}
+                  {expanded ? t('접기') : t('소개 전체 보기')}
                 </Text>
                 <Icon name={expanded ? 'chevron-up' : 'chevron-down'} size={16} color={theme.colors.primary} />
               </TouchableOpacity>
@@ -363,13 +409,17 @@ const Details = () => {
           </View>
         )}
 
-        <Text style={[styles.source, { color: theme.colors.grey3 }]}>자료 출처: 국가유산청</Text>
+        <Text style={[styles.source, { color: theme.colors.grey3 }]}>{t('자료 출처: 국가유산청')}</Text>
       </ScrollView>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
+  koreanOnly: {
+    marginTop: 12,
+    lineHeight: 20,
+  },
   wildlife: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -446,6 +496,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 4,
     minWidth: 72,
+    flexShrink: 1,
   },
   actionIcon: {
     width: 44,
@@ -457,6 +508,7 @@ const styles = StyleSheet.create({
   actionLabel: {
     fontSize: 13,
     fontWeight: '600',
+    textAlign: 'center',
     marginTop: 6,
   },
   sectionHeader: {
@@ -483,7 +535,7 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   infoLabel: {
-    width: 56,
+    width: pick(56, 86),
     marginTop: 1,
   },
   infoValue: {

@@ -5,6 +5,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 
 import { useSaved } from '../../hooks/saved/useSaved';
 import { SavedHeritage } from '../../types';
+import { t } from '../../i18n';
 
 type Props = {
   item: Omit<SavedHeritage, 'savedAt'>;
@@ -23,7 +24,7 @@ const SaveButton = ({ item, size = 19, circle = true }: Props) => {
     <TouchableOpacity
       activeOpacity={0.75}
       accessibilityRole="button"
-      accessibilityLabel={saved ? '저장 취소' : '저장하기'}
+      accessibilityLabel={saved ? t('저장 취소') : t('저장하기')}
       accessibilityState={{ selected: saved }}
       hitSlop={8}
       style={

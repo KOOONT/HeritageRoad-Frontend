@@ -5,13 +5,14 @@ import { useTheme } from '@rneui/themed'
 
 import { RECOMMEND } from '../../constants/options'
 import TitleContainer from '../common/TitleContainer'
+import { t } from '../../i18n';
 
 const Recommend = ({requerySearch}: {requerySearch: (query: string) => void}) => {
   const { theme } = useTheme();
   
   return (
     <View style={styles.container}>
-      <TitleContainer title='추천검색어' titleSize={18} />
+      <TitleContainer title={t('추천검색어')} titleSize={18} />
       <FlashList
         data={RECOMMEND}
         extraData={theme} // 테마를 의존성으로 전달

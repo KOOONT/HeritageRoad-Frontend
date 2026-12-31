@@ -5,16 +5,17 @@ import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { useFocusEffect } from 'expo-router';
 import * as Speech from 'expo-speech';
 
-import { toSpeech } from '../../utils/narration';
+import { toEnglishSpeech, toSpeech } from '../../utils/narration';
+import { Language, t } from '../../i18n';
 
 const RATE_KEY = 'narrationRate:v1';
 const KEEP_AWAKE_TAG = 'narration';
 
 /** 읽는 속도. 1 = 휴대폰 기본 속도 */
 export const NARRATION_RATES = [
-  { value: 1, label: '보통' },
-  { value: 1.15, label: '빠르게' },
-  { value: 0.85, label: '느리게' },
+  { value: 1, label: t('보통') },
+  { value: 1.15, label: t('빠르게') },
+  { value: 0.85, label: t('느리게') },
 ];
 
 export type NarrationStatus = 'idle' | 'playing' | 'paused' | 'unsupported' | 'error';
@@ -23,7 +24,7 @@ export type NarrationStatus = 'idle' | 'playing' | 'paused' | 'unsupported' | 'e
  * 소개 글을 문장 단위로 읽어 준다.
  * Android에는 일시정지가 없어서, 멈출 때 읽던 문장을 기억해 두고 이어 들을 때 그 문장 처음부터 읽는다.
  */
-export const useNarration = (sentences: string[]) => {
+export const useNarration = (sentences: string[], language: Language = 'ko') => {
   const [status, setStatus] = useState<NarrationStatus>('idle');
   const [index, setIndex] = useState(0);
   const [rate, setRate] = useState(1);
@@ -32,7 +33,7 @@ export const useNarration = (sentences: string[]) => {
   const position = useRef(0);
   const playing = useRef(false);
 
-  const speech = useMemo(() => sentences.map(toSpeech), [sentences]);
+  const speech = useMemo(() => sentences.map(language === 'en' ? toEnglishSpeech : toSpeech), [sentences, language]);
 
   useEffect(() => {
     AsyncStorage.getItem(RATE_KEY)
@@ -68,7 +69,7 @@ export const useNarration = (sentences: string[]) => {
       await Speech.stop().catch(() => {});
       const voices = await Speech.getAvailableVoicesAsync().catch((): Speech.Voice[] => []);
       if (!isCurrent()) return;
-      if (voices.length > 0 && !voices.some(({ language }) => language.toLowerCase().startsWith('ko'))) {
+      if (voices.length > 0 && !voices.some((voice) => voice.language.toLowerCase().startsWith(language))) {
         halt('unsupported');
         return;
       }
@@ -78,7 +79,7 @@ export const useNarration = (sentences: string[]) => {
       for (let i = from; i < speech.length; i += 1) {
         const isLast = i === speech.length - 1;
         Speech.speak(speech[i], {
-          language: 'ko-KR',
+          language: language === 'en' ? 'en-US' : 'ko-KR',
           rate: speed,
           onStart: () => {
             if (isCurrent()) move(i);
@@ -95,7 +96,7 @@ export const useNarration = (sentences: string[]) => {
         });
       }
     },
-    [speech, move, halt],
+    [speech, language, move, halt],
   );
 
   const play = useCallback(() => start(position.current, rate), [start, rate]);

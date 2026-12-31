@@ -6,6 +6,10 @@ import PagerView from 'react-native-pager-view';
 import { HeritageImage } from '../../types';
 import NetworkImage from '../common/NetworkImage';
 import { prefetchImageUrls } from '../../utils/imagePrefetch';
+import { isEnglish } from '../../i18n';
+
+/** 사진 설명은 한국어로만 있어서 영어에서는 보여주지 않는다. */
+const showsCaption = !isEnglish;
 
 const Images = ({imageArr, videoUrl}: {imageArr: HeritageImage[], videoUrl: string | null}) => {
   const videoRef = useRef<Video | null>(null);
@@ -89,11 +93,13 @@ const Images = ({imageArr, videoUrl}: {imageArr: HeritageImage[], videoUrl: stri
           {visibleImages.map((imageItem, index) => (
             <View key={`${imageItem.imageUrl}-${index}`} style={styles.page} collapsable={false}>
               <NetworkImage uri={imageItem.imageUrl} style={styles.page} proxyWidth={900}>
-                <View style={styles.overlay}>
-                  <Text style={styles.text} numberOfLines={2}>
-                    {imageItem.description}
-                  </Text>
-                </View>
+                {showsCaption && (
+                  <View style={styles.overlay}>
+                    <Text style={styles.text} numberOfLines={2}>
+                      {imageItem.description}
+                    </Text>
+                  </View>
+                )}
               </NetworkImage>
             </View>
             ))
@@ -108,11 +114,13 @@ const Images = ({imageArr, videoUrl}: {imageArr: HeritageImage[], videoUrl: stri
           {visibleImages.map((imageItem, index) => (
             <View key={`${imageItem.imageUrl}-${index}`} style={styles.page} collapsable={false}>
               <NetworkImage uri={imageItem.imageUrl} style={styles.page} proxyWidth={900}>
-                <View style={styles.overlay}>
-                  <Text style={styles.text} numberOfLines={2}>
-                    {imageItem.description}
-                  </Text>
-                </View>
+                {showsCaption && (
+                  <View style={styles.overlay}>
+                    <Text style={styles.text} numberOfLines={2}>
+                      {imageItem.description}
+                    </Text>
+                  </View>
+                )}
               </NetworkImage>
             </View>
             ))

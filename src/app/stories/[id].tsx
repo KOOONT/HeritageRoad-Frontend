@@ -15,6 +15,7 @@ import { findStory, Story } from '../../constants/stories';
 import { useHeritageLocations } from '../../hooks/nearby/useHeritageLocations';
 import { useTextScale } from '../../hooks/settings/useTextScale';
 import { resolveStops, stopKey } from '../../utils/road';
+import { t } from '../../i18n';
 
 /** 이야기 한 편을 첫 장, 장면들, 마지막 장 순서로 옆으로 넘겨 읽는다. */
 const StoryReader = ({ story }: { story: Story }) => {
@@ -29,14 +30,14 @@ const StoryReader = ({ story }: { story: Story }) => {
 
   const lastPage = story.scenes.length + 1;
   const isScene = page > 0 && page < lastPage;
-  const nextLabel = page === 0 ? '이야기 시작하기' : page === lastPage - 1 ? '이야기 마치기' : '다음';
+  const nextLabel = page === 0 ? t('이야기 시작하기') : page === lastPage - 1 ? t('이야기 마치기') : t('다음');
 
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
       <Stack.Screen options={{ headerRight: () => (isScene ? <TextSizeControl /> : null) }} />
       <View
         accessible
-        accessibilityLabel={`전체 ${lastPage + 1}쪽 중 ${page + 1}쪽`}
+        accessibilityLabel={t('전체 {lastPage}쪽 중 {page}쪽', { lastPage: lastPage + 1, page: page + 1 })}
         style={[styles.progress, { backgroundColor: theme.colors.background }]}
       >
         {Array.from({ length: lastPage + 1 }, (_, index) => (
@@ -101,7 +102,7 @@ const StoryReader = ({ story }: { story: Story }) => {
         {page > 0 && (
           <TouchableOpacity
             accessibilityRole="button"
-            accessibilityLabel="이전"
+            accessibilityLabel={t('이전')}
             activeOpacity={0.7}
             onPress={() => pager.current?.setPage(page - 1)}
             style={[styles.back, { borderColor: theme.colors.grey3 }]}
@@ -115,7 +116,7 @@ const StoryReader = ({ story }: { story: Story }) => {
           buttonStyle={styles.nextBody}
           titleStyle={styles.nextText}
         >
-          {page === lastPage ? '닫기' : nextLabel}
+          {page === lastPage ? t('닫기') : nextLabel}
         </Button>
       </View>
     </View>
@@ -133,9 +134,9 @@ const StoryScreen = () => {
 
   return (
     <View style={[styles.center, { backgroundColor: theme.colors.grey5 }]}>
-      <Text style={[styles.message, { color: theme.colors.black }]}>이야기를 찾을 수 없어요.</Text>
+      <Text style={[styles.message, { color: theme.colors.black }]}>{t('이야기를 찾을 수 없어요.')}</Text>
       <Button type="clear" onPress={() => router.navigate('/')}>
-        홈으로
+        {t('홈으로')}
       </Button>
     </View>
   );
@@ -222,7 +223,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   nextBody: {
-    height: 48,
+    minHeight: 48,
   },
   nextText: {
     fontSize: 16,

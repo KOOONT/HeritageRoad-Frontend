@@ -17,8 +17,10 @@ import { useMissionRecords } from '../hooks/missions/useMissionRecords';
 import { useQuests } from '../hooks/quests/useQuests';
 import { useVisits } from '../hooks/visits/useVisits';
 import { Visit } from '../types';
-import { formatWeek, yearOfWeek } from '../utils/missions';
+import { formatWeek, missionStampName, yearOfWeek } from '../utils/missions';
 import { formatVisitDate, isVisitPlace } from '../utils/visit';
+import { pick, t, tParts, translate } from '../i18n';
+import { heritageName } from '../i18n/heritage';
 
 const COLUMNS = 3;
 
@@ -68,12 +70,12 @@ const Stamps = () => {
         <View style={[styles.emptyStamp, { borderColor: theme.colors.grey3 }]}>
           <Icon name="footsteps-outline" size={34} color={theme.colors.grey3} />
         </View>
-        <Text style={[styles.emptyTitle, { color: theme.colors.black }]}>첫 도장을 찍어 보세요</Text>
+        <Text style={[styles.emptyTitle, { color: theme.colors.black }]}>{t('첫 도장을 찍어 보세요')}</Text>
         <Text style={[styles.emptyText, { color: theme.colors.grey0 }]}>
-          {"국가유산 가까이에서 상세 화면의\n'도장 찍기'를 누르면 여기에 모여요."}
+          {t('국가유산 가까이에서 상세 화면의\n\'도장 찍기\'를 누르면 여기에 모여요.')}
         </Text>
         <Button containerStyle={styles.button} onPress={() => router.navigate('/nearby')}>
-          내 주변 국가유산 보기
+          {t('내 주변 국가유산 보기')}
         </Button>
       </View>
     );
@@ -82,15 +84,17 @@ const Stamps = () => {
       <>
         <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
           <Text style={[styles.total, { color: theme.colors.black }]}>
-            {'지금까지 '}
-            <Text style={{ color: STAMP_COLOR }}>{`${items.length}곳`}</Text>
-            {'을 다녀왔어요'}
+            {tParts('지금까지 <b>{count}곳</b>을 다녀왔어요', { count: items.length }).map(({ text, bold }) => (
+              <Text key={text} style={bold && { color: STAMP_COLOR }}>
+                {text}
+              </Text>
+            ))}
           </Text>
           {kinds.map((kind) => (
             <View
               key={kind.code}
               accessible
-              accessibilityLabel={`${kind.label} ${kind.total}곳 중 ${kind.visited}곳 방문`}
+              accessibilityLabel={t('{label} {total}곳 중 {visited}곳 방문', { label: kind.label, total: kind.total, visited: kind.visited })}
               style={styles.kindRow}
             >
               <Text style={[styles.kindLabel, { color: KIND_COLORS[kind.code] }]}>{kind.label}</Text>
@@ -117,7 +121,7 @@ const Stamps = () => {
             <View style={[styles.regions, { borderColor: theme.colors.grey4 }]}>
               {regions.map(([name, count]) => (
                 <View key={name} style={[styles.region, { backgroundColor: theme.colors.grey5 }]}>
-                  <Text style={[styles.regionText, { color: theme.colors.black }]}>{`${name} ${count}`}</Text>
+                  <Text style={[styles.regionText, { color: theme.colors.black }]}>{`${translate(name)} ${count}`}</Text>
                 </View>
               ))}
             </View>
@@ -125,7 +129,7 @@ const Stamps = () => {
         </View>
         {finished.length > 0 && (
           <>
-            <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>이야기 기념 도장</Text>
+            <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('이야기 기념 도장')}</Text>
             <View style={[styles.card, styles.quests, { backgroundColor: theme.colors.background }]}>
               {finished.map((quest) => (
                 <TouchableOpacity
@@ -135,7 +139,7 @@ const Stamps = () => {
                   onPress={() => router.push({ pathname: '/quests/[id]', params: { id: quest.id } })}
                   style={styles.quest}
                 >
-                  <QuestStamp title={quest.title} name={done[quest.id].name} size={130} />
+                  <QuestStamp title={quest.title} name={translate(done[quest.id].name)} size={130} />
                   <Text style={[styles.date, styles.questDate, { color: theme.colors.grey0 }]}>
                     {formatVisitDate(done[quest.id].completedAt)}
                   </Text>
@@ -146,13 +150,18 @@ const Stamps = () => {
         )}
         {missionWeeks.length > 0 && (
           <>
-            <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>주간 미션 도장</Text>
+            <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('주간 미션 도장')}</Text>
             <View style={[styles.card, styles.quests, { backgroundColor: theme.colors.background }]}>
               {missionWeeks.map(([week, record]) => (
                 <View key={week} style={styles.quest}>
-                  <QuestStamp title={formatWeek(Number(week))} name={record.name} size={130} />
+                  <QuestStamp title={formatWeek(Number(week))} name={missionStampName(record.name)} size={130} />
                   <Text style={[styles.date, styles.questDate, { color: theme.colors.grey0 }]}>
-                    {`${yearOfWeek(Number(week))}년 · ${record.done.length >= MISSION_IDS.length ? '모두 완료' : `${record.done.length}개 완료`}`}
+                    {[
+                      t('{year}년', { year: yearOfWeek(Number(week)) }),
+                      record.done.length >= MISSION_IDS.length
+                        ? t('모두 완료')
+                        : t('{count}개 완료', { count: record.done.length }),
+                    ].join(' · ')}
                   </Text>
                 </View>
               ))}
@@ -160,7 +169,7 @@ const Stamps = () => {
           </>
         )}
         {items.length > 0 && (
-          <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>모은 도장</Text>
+          <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('모은 도장')}</Text>
         )}
       </>
     );
@@ -175,7 +184,7 @@ const Stamps = () => {
         renderItem={({ item }: { item: Visit }) => (
           <TouchableOpacity
             accessibilityRole="button"
-            accessibilityLabel={`${item.name}, ${item.kind}, ${formatVisitDate(item.visitedAt)} 방문`}
+            accessibilityLabel={t('{name}, {kind}, {date} 방문', { name: heritageName(item), kind: translate(item.kind), date: formatVisitDate(item.visitedAt) })}
             activeOpacity={0.8}
             onPress={() => openHeritageDetail(router, item)}
             style={styles.cell}
@@ -184,7 +193,7 @@ const Stamps = () => {
               <NetworkImage uri={item.imageUrl} style={styles.photo} proxyWidth={240} />
             </View>
             <Text numberOfLines={2} style={[styles.name, { color: theme.colors.black }]}>
-              {item.name}
+              {heritageName(item)}
             </Text>
             <Text style={[styles.date, { color: theme.colors.grey0 }]}>{formatVisitDate(item.visitedAt)}</Text>
           </TouchableOpacity>
@@ -195,7 +204,7 @@ const Stamps = () => {
 
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.grey5 }]}>
-      <Stack.Screen options={{ title: '국보 도장첩' }} />
+      <Stack.Screen options={{ title: t('국보 도장첩') }} />
       {body}
     </View>
   );
@@ -256,9 +265,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 6,
   },
-  // 가장 긴 '천연기념물'이 들어가는 너비로 막대 시작 위치를 맞춘다.
+  // 가장 긴 '천연기념물', 'Natural Monuments'가 들어가는 너비로 막대 시작 위치를 맞춘다.
   kindLabel: {
-    minWidth: 70,
+    minWidth: pick(70, 140),
     fontSize: 14,
     fontWeight: 'bold',
   },
