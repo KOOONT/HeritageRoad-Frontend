@@ -2,16 +2,21 @@ import { useCallback, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { STORAGE_KEYS } from '../../constants/storageKeys';
 import { RootState } from '../../redux/store';
 import { setSavedItems } from '../../redux/slices/savedSlice';
 import { SavedHeritage } from '../../types';
+import { onRestore } from '../../utils/restore';
 
-const STORAGE_KEY = 'savedHeritage:v1';
+const STORAGE_KEY = STORAGE_KEYS.saved;
 
 export const savedKey = (item: { kdcd: string; asno: string; ctcd: string }) =>
   `${item.kdcd}-${item.asno}-${item.ctcd}`;
 
 let loadPromise: Promise<SavedHeritage[]> | null = null;
+onRestore(() => {
+  loadPromise = null;
+});
 const loadFromStorage = () => {
   if (!loadPromise) {
     loadPromise = AsyncStorage.getItem(STORAGE_KEY)

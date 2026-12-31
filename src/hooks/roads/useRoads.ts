@@ -2,17 +2,22 @@ import { useCallback, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { STORAGE_KEYS } from '../../constants/storageKeys';
 import { RootState } from '../../redux/store';
 import { setRoads } from '../../redux/slices/roadsSlice';
 import { Road, RoadStop } from '../../types';
+import { onRestore } from '../../utils/restore';
 import { pick } from '../../i18n';
 
-const STORAGE_KEY = 'roads:v1';
+const STORAGE_KEY = STORAGE_KEYS.roads;
 export const MAX_ROAD_STOPS = 20;
 export const MAX_ROAD_TITLE = 40;
 export const DEFAULT_ROAD_TITLE = pick('나만의 국보로드', 'My Heritage Route');
 
 let loadPromise: Promise<Road[]> | null = null;
+onRestore(() => {
+  loadPromise = null;
+});
 const loadFromStorage = () => {
   if (!loadPromise) {
     loadPromise = AsyncStorage.getItem(STORAGE_KEY)

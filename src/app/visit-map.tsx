@@ -7,11 +7,14 @@ import { captureRef } from 'react-native-view-shot';
 
 import Chip from '../components/common/Chip';
 import HeritageRow, { openHeritageDetail } from '../components/common/HeritageRow';
+import Avatar from '../components/profile/Avatar';
 import ProvinceMap from '../components/visitMap/ProvinceMap';
 import { provinceOfCode, PROVINCES } from '../constants/regions';
+import { honorOf } from '../constants/profile';
 import { STAMP_COLOR } from '../constants/ui';
 import { useHeritageLocations } from '../hooks/nearby/useHeritageLocations';
 import { heritageKey } from '../hooks/nearby/useThumbnails';
+import { useProfile } from '../hooks/profile/useProfile';
 import { useVisits } from '../hooks/visits/useVisits';
 import { isVisitPlace } from '../utils/visit';
 import { t, tParts, translate } from '../i18n';
@@ -32,6 +35,9 @@ const VisitMap = () => {
   const router = useRouter();
   const { theme } = useTheme();
   const { items, loaded } = useVisits();
+  const { profile } = useProfile();
+  // 프로필을 꾸민 사람의 지도에만 그림과 칭호를 넣는다.
+  const hasProfile = Boolean(profile.nickname || profile.photo || profile.picture);
   const { data: locations } = useHeritageLocations();
   const cardRef = useRef<View>(null);
   const scrollRef = useRef<ScrollView>(null);
@@ -109,7 +115,17 @@ const VisitMap = () => {
       <Stack.Screen options={{ title: t('방문 지도') }} />
 
       <View ref={cardRef} collapsable={false} style={[styles.card, { backgroundColor: theme.colors.background }]}>
-        <Text style={[styles.title, { color: theme.colors.black }]}>{t('나의 국가유산 지도')}</Text>
+        {hasProfile && (
+          <View style={styles.profile}>
+            <Avatar profile={profile} size={64} />
+            <Text style={styles.honor}>{honorOf(items.length).title}</Text>
+          </View>
+        )}
+        <Text lineBreakStrategyIOS="hangul-word" style={[styles.title, { color: theme.colors.black }]}>
+          {profile.nickname
+            ? t('{name}의 국가유산 지도', { name: profile.nickname })
+            : t('나의 국가유산 지도')}
+        </Text>
         <Text lineBreakStrategyIOS="hangul-word" style={[styles.summary, { color: theme.colors.grey0 }]}>
           {items.length > 0 ? (
             tParts('{total}개 시도 중 <b>{provinces}곳</b>, 국가유산 <b>{count}곳</b>을 다녀왔어요', {
@@ -231,6 +247,16 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     paddingHorizontal: 18,
     borderRadius: 14,
+  },
+  profile: {
+    alignItems: 'center',
+    marginBottom: 4,
+  },
+  honor: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: STAMP_COLOR,
+    marginTop: 8,
   },
   title: {
     fontSize: 20,

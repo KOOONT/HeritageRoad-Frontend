@@ -139,9 +139,25 @@ export interface Visit {
   district: string;
   imageUrl?: string;
   visitedAt: number;
+  /** 방문 일기: 한 줄 글 */
+  note?: string;
+  /** 방문 일기: 사진 파일 이름(utils/photos) */
+  photo?: string;
 }
 export interface VisitsState {
   items: Visit[];
+  loaded: boolean;
+}
+/** 내 프로필. 휴대폰(AsyncStorage)에만 저장한다. */
+export interface Profile {
+  nickname?: string;
+  /** 고른 유산 그림(constants/profile) */
+  picture?: string;
+  /** 내 사진 파일 이름(utils/photos). 있으면 그림 대신 보여준다. */
+  photo?: string;
+}
+export interface ProfileState {
+  profile: Profile;
   loaded: boolean;
 }
 /** 나만의 국보로드: 코스에 들어간 한 곳. 좌표 목록(HeritageLocation)과 같은 모양이다. */

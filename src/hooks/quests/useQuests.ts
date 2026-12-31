@@ -2,14 +2,19 @@ import { useCallback, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { STORAGE_KEYS } from '../../constants/storageKeys';
 import { RootState } from '../../redux/store';
 import { setQuests } from '../../redux/slices/questsSlice';
 import { QuestDone, QuestProgress, QuestRecords } from '../../types';
+import { onRestore } from '../../utils/restore';
 
-const STORAGE_KEY = 'quests:v1';
+const STORAGE_KEY = STORAGE_KEYS.quests;
 
 // 항상 마지막으로 저장한 내용을 가리킨다.
 let loadPromise: Promise<QuestRecords> | null = null;
+onRestore(() => {
+  loadPromise = null;
+});
 const loadFromStorage = () => {
   if (!loadPromise) {
     loadPromise = AsyncStorage.getItem(STORAGE_KEY)

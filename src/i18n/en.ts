@@ -547,6 +547,114 @@ const en = {
   '데이터 출처': 'Data Sources',
   '문의 및 지원': 'Contact and Support',
   '지원 페이지': 'Support Page (Korean)',
+
+  // 내 프로필
+  '내 프로필': 'My Profile',
+  '프로필 고치기': 'Edit profile',
+  '프로필 사진 바꾸기': 'Change profile photo',
+  별명: 'Nickname',
+  '별명을 정해 보세요': 'Add a nickname',
+  '이 휴대폰에만 저장돼요. 방문 지도를 공유하면 별명과 그림도 함께 나가요.':
+    'Kept only on this phone. When you share your visit map, your nickname and picture are included.',
+  '유산 그림': 'Heritage Pictures',
+  첨성대: 'Cheomseongdae',
+  석탑: 'Stone Pagoda',
+  성문: 'City Gate',
+  범종: 'Temple Bell',
+  청자: 'Celadon Vase',
+  '얼굴무늬 수막새': 'Smiling Roof Tile',
+  '유산 그림으로 바꿀까요?': 'Use a heritage picture?',
+  '지금 쓰는 사진은 앱에서 지워져요. 앨범의 원본은 그대로 있어요.':
+    'Your current photo will be removed from the app. The original stays in your album.',
+  바꾸기: 'Change',
+  칭호: 'Titles',
+  '설레는 여행자': 'Eager Traveler',
+  '첫발을 뗀 여행자': 'First Steps',
+  '동네 답사꾼': 'Local Explorer',
+  '유산 탐험가': 'Heritage Explorer',
+  '유산 길잡이': 'Heritage Guide',
+  '유산 박사': 'Heritage Scholar',
+  '유산 지킴이': 'Heritage Keeper',
+  누구나: 'Everyone',
+  '도장 {count}개': { one: '{count} stamp', other: '{count} stamps' },
+  "'{title}'까지 도장 {count}개": {
+    one: '{count} stamp to "{title}"',
+    other: '{count} stamps to "{title}"',
+  },
+  '가장 높은 칭호를 받았어요': 'You have the highest title',
+  '{name}의 국가유산 지도': "{name}'s Heritage Map",
+
+  // 사진 넣기
+  '사진 넣기': 'Add a Photo',
+  '사진은 이 휴대폰에만 저장돼요.': 'Photos are kept only on this phone.',
+  '앨범에서 고르기': 'Choose from Album',
+  '사진 찍기': 'Take Photo',
+  '카메라 권한이 필요해요': 'Camera Access Needed',
+  '설정에서 카메라를 켜거나 앨범에서 사진을 골라 주세요.':
+    'Turn on the camera in Settings, or choose a photo from your album.',
+  '사진을 넣지 못했어요': "Couldn't add the photo",
+  '다른 사진을 고르거나 잠시 뒤에 다시 시도해 주세요.': 'Choose another photo or try again in a moment.',
+
+  // 방문 일기
+  '방문 일기': 'Visit Diary',
+  '일기 {count}편을 썼어요': {
+    one: '{count} entry written',
+    other: '{count} entries written',
+  },
+  '다녀온 곳에 사진과 한 줄 글을 남겨 보세요': 'Add a photo and a short note to places you visited',
+  '일기로 보기': 'View Diary',
+  '일기 쓰기': 'Write an Entry',
+  '일기 고치기': 'Edit entry',
+  '첫 일기를 기다리고 있어요': 'No diary entries yet',
+  '다녀온 곳에서 방문 도장을 찍으면 사진과 한 줄 글을 남길 수 있어요.':
+    'Collect a visit stamp at a site, then add a photo and a short note.',
+  '다녀온 {total}곳 중 {count}곳에 일기를 썼어요': 'Entries for {count} of {total} places',
+  '도장을 찍은 곳에만 일기를 쓸 수 있어요.': 'You can write only about places you have a stamp for.',
+  '{date}에 다녀왔어요': 'Visited {date}',
+  '국가유산 자세히 보기': 'View heritage site details',
+  '내 사진': 'My photo',
+  '그날의 사진 한 장 넣기': 'Add a Photo from the Day',
+  '사진 바꾸기': 'Change Photo',
+  '사진 빼기': 'Remove Photo',
+  '일기에서 사진을 뺄까요? 앨범의 원본은 그대로 있어요.':
+    'Remove the photo from this entry? The original stays in your album.',
+  '한 줄 글': 'Note',
+  '무엇이 가장 기억에 남았나요?': 'What do you remember most?',
+  '쓰는 대로 이 휴대폰에만 저장돼요.': 'Saved on this phone only, as you type.',
+  '사진과 한 줄 일기 남기기': 'Add a photo and a note',
+  '한 줄 글도 남겨 보세요': 'Add a note too',
+  '이곳에 쓴 일기와 사진도 함께 지워져요.': 'Your diary entry and photo for this place will be removed too.',
+
+  // 기록 백업
+  '기록 백업': 'Backup',
+  '새 휴대폰으로 옮기거나 파일로 보관해요': 'Move to a new phone or keep a file',
+  '지금 이 휴대폰의 기록': 'On This Phone',
+  '방문 도장': 'Visit Stamps',
+  '프로필과 이야기·미션 도장도 함께 담겨요. 앱을 지우면 기록도 사라지니 가끔 백업해 두세요.':
+    'Your profile and your story and mission stamps are included too. Deleting the app erases your records, so back up from time to time.',
+  '백업 파일 만들기': 'Create Backup File',
+  "공유 창에서 '파일에 저장'을 고르거나 나에게 보내 두세요. 파일에는 일기와 사진이 들어 있으니 다른 사람에게 보내지 않도록 주의해 주세요.":
+    "Choose 'Save to Files' or send the file to yourself. It contains your diary and photos, so be careful not to send it to someone else.",
+  '백업 불러오기': 'Restore',
+  '새 휴대폰에서 백업 파일을 고르면 기록이 합쳐져요. 지금 기록은 지워지지 않아요.':
+    'Choose your backup file on your new phone to add its records. Nothing already here is deleted.',
+  '백업 파일 고르기': 'Choose Backup File',
+  '백업 파일을 만들지 못했어요': "Couldn't create the backup file",
+  '이 백업을 불러올까요?': 'Restore this backup?',
+  '{date}에 만든 파일': 'Created {date}',
+  '도장 {visits}개 · 일기 {diaries}편 · 저장 {saved}곳 · 코스 {roads}개':
+    'Stamps {visits} · Diary {diaries} · Saved {saved} · Routes {roads}',
+  '지금 기록은 지워지지 않고, 없는 것만 더해져요.': 'Your current records stay. Only what is missing is added.',
+  불러오기: 'Restore',
+  '기록을 불러왔어요': 'Backup restored',
+  '지금 기록에 백업한 기록을 합쳤어요.': 'Your backup was added to the records on this phone.',
+  '기록을 불러오지 못했어요': "Couldn't restore the backup",
+  '앱을 먼저 업데이트해 주세요': 'Please update the app first',
+  '새 버전의 앱에서 만든 백업 파일이에요.': 'This backup was made with a newer version of the app.',
+  '백업 파일이 아니에요': 'Not a backup file',
+  "이름이 'heritage-road'로 시작하는 파일을 골라 주세요.": "Choose a file whose name starts with 'heritage-road'.",
+  '프로필의 별명과 사진, 방문 일기의 글과 사진도 기기에만 저장되며 서버로 전송되지 않습니다. 사진은 사용자가 직접 고르거나 찍은 것만 쓰고, 앨범의 다른 사진은 읽지 않습니다. 백업 파일은 기기 안에서 만들어지며 사용자가 고른 곳에만 저장되거나 전달됩니다.':
+    'Your profile nickname and photo and the notes and photos in your visit diary are also kept only on your device and are never sent to a server. The app uses only the photos you choose or take and does not read other photos in your album. Backup files are created on your device and are saved or sent only where you choose.',
 } satisfies Record<string, string | { one: string; other: string }>;
 
 export default en;

@@ -3,16 +3,21 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { STAMP_MISSIONS } from '../../constants/missions';
+import { STORAGE_KEYS } from '../../constants/storageKeys';
 import { setMissionWeeks } from '../../redux/slices/missionsSlice';
 import { RootState } from '../../redux/store';
 import { MissionsState, MissionWeek } from '../../types';
+import { onRestore } from '../../utils/restore';
 
-const STORAGE_KEY = 'missions:v1';
+const STORAGE_KEY = STORAGE_KEYS.missions;
 
 type Weeks = MissionsState['weeks'];
 
 // 항상 마지막으로 저장한 내용을 가리킨다. 바꿀 때는 뒤에 이어 붙여서, 거의 동시에 두 번 바꿔도 하나가 사라지지 않는다.
 let latest: Promise<Weeks> | null = null;
+onRestore(() => {
+  latest = null;
+});
 const loadFromStorage = () => {
   if (!latest) {
     latest = AsyncStorage.getItem(STORAGE_KEY)

@@ -56,7 +56,7 @@ export default {
         CFBundleDevelopmentRegion: "en",
         CFBundleLocalizations: ["ko", "en"],
         CFBundleAllowMixedLocalizations: true,
-        // 방문 지도를 공유할 때 '이미지 저장'을 고르면 필요하다. 사진을 읽지는 않는다.
+        // 방문 지도를 공유할 때 '이미지 저장'을 고르면 필요하다.
         NSPhotoLibraryAddUsageDescription: "방문 지도 이미지를 사진 앱에 저장하기 위해 사용합니다.",
       },
     },
@@ -87,6 +87,12 @@ export default {
         locationWhenInUsePermission: "현재 위치에서 가까운 국가유산을 거리순으로 보여주고, 시간에 맞춘 코스를 만들고, 코스를 따라갈 때 남은 거리를 알려주고, 방문한 곳에 도장을 찍을 때 가까이 있는지 확인하기 위해 위치를 사용합니다. 위치는 기기 안에서만 쓰이고 서버로 전송되지 않습니다.",
         isIosBackgroundLocationEnabled: false,
         isAndroidBackgroundLocationEnabled: false,
+      }],
+      // 프로필과 방문 일기에 넣을 사진 한 장을 고르거나 찍는다. 동영상은 쓰지 않는다.
+      ["expo-image-picker", {
+        photosPermission: "프로필과 방문 일기에 넣을 사진을 고르기 위해 사용합니다. 고른 사진은 기기 안에만 저장되고 서버로 전송되지 않습니다.",
+        cameraPermission: "프로필과 방문 일기에 넣을 사진을 찍기 위해 카메라를 사용합니다. 찍은 사진은 기기 안에만 저장되고 서버로 전송되지 않습니다.",
+        microphonePermission: false,
       }],
       withoutPushEntitlement,
     ],

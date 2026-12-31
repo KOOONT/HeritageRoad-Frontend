@@ -5,22 +5,26 @@ import { useTheme } from '@rneui/themed';
 
 import ScreenTitle from '../../components/common/ScreenTitle';
 import MenuCard from '../../components/home/MenuCard';
+import ProfileCard from '../../components/profile/ProfileCard';
 import { useRoads } from '../../hooks/roads/useRoads';
 import { useSaved } from '../../hooks/saved/useSaved';
 import { useVisits } from '../../hooks/visits/useVisits';
+import { hasDiary } from '../../utils/visit';
 import { t } from '../../i18n';
 
-/** 내 기록: 다녀온 곳, 저장한 곳, 만든 코스 */
+/** 내 기록: 프로필, 다녀온 곳과 일기, 저장한 곳, 만든 코스 */
 const My = () => {
   const router = useRouter();
   const { theme } = useTheme();
   const { items: visits } = useVisits();
   const { items: saved } = useSaved();
   const { items: roads } = useRoads();
+  const diaries = visits.filter(hasDiary).length;
 
   return (
     <ScrollView style={{ backgroundColor: theme.colors.grey5 }} contentContainerStyle={styles.content}>
       <ScreenTitle title={t('내 기록')} />
+      <ProfileCard visits={visits.length} />
       <MenuCard
         icon="ribbon"
         color="#B7791F"
@@ -31,6 +35,17 @@ const My = () => {
             : t('다녀온 곳에서 방문 도장을 모아 보세요')
         }
         onPress={() => router.push('/stamps')}
+      />
+      <MenuCard
+        icon="book"
+        color="#4C7A5B"
+        title={t('방문 일기')}
+        text={
+          diaries > 0
+            ? t('일기 {count}편을 썼어요', { count: diaries })
+            : t('다녀온 곳에 사진과 한 줄 글을 남겨 보세요')
+        }
+        onPress={() => router.push('/diary')}
       />
       <MenuCard
         icon="map"
@@ -60,6 +75,13 @@ const My = () => {
             : t('가고 싶은 곳을 코스로 묶어 공유해 보세요')
         }
         onPress={() => router.push('/roads')}
+      />
+      <MenuCard
+        icon="archive"
+        color="#6B4FA0"
+        title={t('기록 백업')}
+        text={t('새 휴대폰으로 옮기거나 파일로 보관해요')}
+        onPress={() => router.push('/backup')}
       />
       <MenuCard
         icon="information"

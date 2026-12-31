@@ -1,6 +1,7 @@
 import * as Location from 'expo-location';
 
 import { HERITAGE_KINDS } from '../constants/regions';
+import { Visit } from '../types';
 import { distanceMeters, LatLng } from './geo';
 import { isEnglish } from '../i18n';
 
@@ -70,3 +71,15 @@ export const formatVisitDate = (time: number) => {
   const pad = (value: number) => String(value).padStart(2, '0');
   return `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`;
 };
+
+/** 1765411200000 → "2025년 12월" */
+export const formatVisitMonth = (time: number) => {
+  const date = new Date(time);
+  if (isEnglish) return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+  return `${date.getFullYear()}년 ${date.getMonth() + 1}월`;
+};
+
+export const MAX_DIARY_NOTE = 200;
+
+/** 방문 일기를 남긴 도장인지 */
+export const hasDiary = (visit: Pick<Visit, 'note' | 'photo'>) => Boolean(visit.note || visit.photo);
