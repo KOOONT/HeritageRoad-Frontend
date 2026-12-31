@@ -169,7 +169,12 @@ const Stamps = () => {
           </>
         )}
         {items.length > 0 && (
-          <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('모은 도장')}</Text>
+          <View style={styles.sectionRow}>
+            <Text style={[styles.sectionTitle, { color: theme.colors.black }]}>{t('모은 도장')}</Text>
+            <TouchableOpacity accessibilityRole="button" hitSlop={8} onPress={() => router.push('/diary')}>
+              <Text style={[styles.sectionLink, { color: theme.colors.primary }]}>{t('일기로 보기')}</Text>
+            </TouchableOpacity>
+          </View>
         )}
       </>
     );
@@ -316,6 +321,16 @@ const styles = StyleSheet.create({
     marginTop: 22,
     marginBottom: 8,
     marginLeft: 4,
+  },
+  sectionRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+  },
+  sectionLink: {
+    fontSize: 14,
+    fontWeight: '600',
+    marginRight: 4,
   },
   quests: {
     flexDirection: 'row',

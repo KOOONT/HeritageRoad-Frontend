@@ -9,7 +9,9 @@ import { useStamp } from '../../hooks/visits/useStamp';
 import { useVisits } from '../../hooks/visits/useVisits';
 import { Visit } from '../../types';
 import { formatDistance, LatLng } from '../../utils/geo';
-import { formatVisitDate, visitRadiusMeters } from '../../utils/visit';
+import { heritageKey } from '../../hooks/nearby/useThumbnails';
+import { formatVisitDate, hasDiary, visitRadiusMeters } from '../../utils/visit';
+import DiaryPhoto from '../diary/DiaryPhoto';
 import { t } from '../../i18n';
 import { heritageName } from '../../i18n/heritage';
 
@@ -35,7 +37,9 @@ const VisitCard = ({ item, location }: Props) => {
   };
 
   const confirmRemove = () => {
-    Alert.alert(t('도장 지우기'), t("'{name}' 방문 도장을 지울까요?", { name: heritageName(item) }), [
+    const question = t("'{name}' 방문 도장을 지울까요?", { name: heritageName(item) });
+    const text = visit && hasDiary(visit) ? `${question}\n${t('이곳에 쓴 일기와 사진도 함께 지워져요.')}` : question;
+    Alert.alert(t('도장 지우기'), text, [
       { text: t('취소'), style: 'cancel' },
       { text: t('지우기'), style: 'destructive', onPress: () => removeVisit(item) },
     ]);
@@ -45,29 +49,53 @@ const VisitCard = ({ item, location }: Props) => {
 
   if (visit) {
     return (
-      <View style={[styles.card, { backgroundColor: theme.colors.background }]}>
-        <Animated.View style={[styles.stamp, { transform: [{ scale }, { rotate: '-10deg' }] }]}>
-          <Text style={styles.stampText}>{t('방문')}</Text>
-        </Animated.View>
+      <View style={[styles.group, { backgroundColor: theme.colors.background }]}>
+        <View style={styles.row}>
+          <Animated.View style={[styles.stamp, { transform: [{ scale }, { rotate: '-10deg' }] }]}>
+            <Text style={styles.stampText}>{t('방문')}</Text>
+          </Animated.View>
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel={t('{date} 방문, 도장첩 보기', { date: formatVisitDate(visit.visitedAt) })}
+            activeOpacity={0.7}
+            style={styles.body}
+            onPress={() => router.push('/stamps')}
+          >
+            <Text style={[styles.title, { color: theme.colors.black }]}>{t('다녀온 곳이에요')}</Text>
+            <Text style={[styles.text, { color: theme.colors.grey0 }]}>
+              {t('{date} · 도장첩 보기', { date: formatVisitDate(visit.visitedAt) })}
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel={t('방문 도장 지우기')}
+            hitSlop={10}
+            onPress={confirmRemove}
+          >
+            <Icon name="trash-outline" size={19} color={theme.colors.grey3} />
+          </TouchableOpacity>
+        </View>
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel={t('{date} 방문, 도장첩 보기', { date: formatVisitDate(visit.visitedAt) })}
           activeOpacity={0.7}
-          style={styles.body}
-          onPress={() => router.push('/stamps')}
+          onPress={() => router.push({ pathname: '/diary/[id]', params: { id: heritageKey(item) } })}
+          style={[styles.row, styles.diary, { borderColor: theme.colors.grey3 }]}
         >
-          <Text style={[styles.title, { color: theme.colors.black }]}>{t('다녀온 곳이에요')}</Text>
-          <Text style={[styles.text, { color: theme.colors.grey0 }]}>
-            {t('{date} · 도장첩 보기', { date: formatVisitDate(visit.visitedAt) })}
+          {visit.photo ? (
+            <DiaryPhoto name={visit.photo} style={styles.diaryPhoto} />
+          ) : (
+            <View style={styles.diaryIcon}>
+              <Icon name="create-outline" size={22} color={theme.colors.primary} />
+            </View>
+          )}
+          <Text
+            numberOfLines={2}
+            lineBreakStrategyIOS="hangul-word"
+            style={[styles.diaryText, { color: hasDiary(visit) ? theme.colors.black : theme.colors.primary }]}
+          >
+            {visit.note ?? (visit.photo ? t('한 줄 글도 남겨 보세요') : t('사진과 한 줄 일기 남기기'))}
           </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          accessibilityRole="button"
-          accessibilityLabel={t('방문 도장 지우기')}
-          hitSlop={10}
-          onPress={confirmRemove}
-        >
-          <Icon name="trash-outline" size={19} color={theme.colors.grey3} />
+          <Icon name="chevron-forward" size={18} color={theme.colors.grey3} />
         </TouchableOpacity>
       </View>
     );
@@ -111,6 +139,38 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     paddingHorizontal: 18,
     paddingVertical: 14,
+  },
+  group: {
+    marginHorizontal: 12,
+    marginTop: 12,
+    borderRadius: 14,
+    paddingHorizontal: 18,
+    paddingVertical: 14,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  diary: {
+    marginTop: 14,
+    paddingTop: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  diaryPhoto: {
+    width: 50,
+    height: 50,
+    borderRadius: 8,
+  },
+  diaryIcon: {
+    width: 50,
+    alignItems: 'center',
+  },
+  diaryText: {
+    flex: 1,
+    fontSize: 15,
+    lineHeight: 21,
+    fontWeight: '600',
+    marginHorizontal: 12,
   },
   stamp: {
     width: 50,

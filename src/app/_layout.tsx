@@ -211,6 +211,34 @@ const Layout = () => {
                 }}
               />
               <Stack.Screen
+                name="profile"
+                options={{
+                  ...headerOptions,
+                  title: t('내 프로필'),
+                }}
+              />
+              <Stack.Screen
+                name="diary/index"
+                options={{
+                  ...headerOptions,
+                  title: t('방문 일기'),
+                }}
+              />
+              <Stack.Screen
+                name="diary/[id]"
+                options={{
+                  ...headerOptions,
+                  title: t('방문 일기'),
+                }}
+              />
+              <Stack.Screen
+                name="backup"
+                options={{
+                  ...headerOptions,
+                  title: t('기록 백업'),
+                }}
+              />
+              <Stack.Screen
                 name="road"
                 options={{
                   ...headerOptions,

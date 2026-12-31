@@ -28,16 +28,22 @@ Heritage Road는 한국의 국가유산을 더 쉽게 탐색하고 여행 동선
 - 코스 따라가기: 다음 장소까지 남은 거리를 보며 순서대로 둘러보기
 - 국보 도장첩: 다녀온 곳에서 방문 도장 찍기, 종류별·지역별 기록
 - 방문 지도: 다녀온 시도를 색으로 채우고 이미지로 공유하기
+- 방문 일기: 다녀온 곳에 사진 한 장과 짧은 글을 남기고 날짜순으로 다시 보기 (1.4.0부터)
+- 내 프로필: 별명과 사진이나 유산 그림을 정하고, 도장을 모아 칭호 얻기 (1.4.0부터)
+- 기록 백업: 도장과 일기를 파일로 보관하고 새 휴대폰에서 이어 쓰기 (1.4.0부터)
 - 시대별 둘러보기: 선사시대부터 근대까지 시대별 국보·보물·사적 보기
 - 오늘의 국보: 하루에 하나씩 만나는 국보와 매일 알림
 - 해설 듣기: 국가유산 소개 글을 소리로 듣기
 - 지도 기반 위치 확인과 길찾기
 - 검색과 전체보기로 원하는 국가유산 탐색
 
-Heritage Road는 공공데이터를 기반으로 국가유산 정보를 제공합니다. 일부 이미지와 위치 정보는 제공 기관의 데이터 상태에 따라 표시 여부가 달라질 수 있습니다. 현재 위치는 기기 안에서 거리 계산과 코스 만들기에만 쓰이며 서버로 전송되지 않습니다.
+Heritage Road는 공공데이터를 기반으로 국가유산 정보를 제공합니다. 일부 이미지와 위치 정보는 제공 기관의 데이터 상태에 따라 표시 여부가 달라질 수 있습니다. 현재 위치는 기기 안에서 거리 계산과 코스 만들기에만 쓰이며 서버로 전송되지 않습니다. 프로필과 일기, 사진도 기기 안에만 저장됩니다.
 
 ## What's New (1.4.0)
 • 영어 지원: 휴대폰 언어에 맞춰 한국어나 영어로 볼 수 있어요. '내 기록 > 앱 정보'에서 언어를 바꿀 수도 있어요.
+• 방문 일기: 다녀온 곳마다 사진 한 장과 짧은 글을 남겨 보세요. 날짜순으로 다시 볼 수 있어요.
+• 내 프로필: 별명과 사진, 직접 그린 유산 그림으로 나를 꾸며 보세요. 도장을 모으면 칭호가 바뀌고, 방문 지도를 공유할 때 함께 나와요.
+• 기록 백업: 도장, 일기, 코스를 파일 하나로 보관하고 새 휴대폰에서 불러올 수 있어요.
 
 ## What's New (1.3.0)
 • 새로워진 화면: 아래쪽 탭으로 홈, 내 주변, 둘러보기, 내 기록을 바로 오갈 수 있어요.
@@ -78,18 +84,24 @@ What you can do:
 - My Heritage Routes: make your own route and share it with a link
 - Follow Route: see the distance to the next stop as you go
 - Stamp Book and Visit Map: collect stamps and color in the provinces you have visited
+- Visit Diary: keep a photo and a short note for each place you have visited
+- My Profile: a nickname, a photo or a heritage picture, and titles you earn with stamps
+- Backup: save your stamps, diary and routes to a file and restore them on a new phone
 - This Week's Missions: three small missions every Monday
 - Today's Treasure: one National Treasure a day, with an optional notification
 - Browse by Era: from prehistoric times to the modern era
 - Listen: have the description read aloud
 - Directions in the Maps app
 
-No sign-up is needed. Your location is used only on your device and is never sent to a server.
+No sign-up is needed. Your location, profile, diary and photos stay on your device and are never sent to a server.
 
 Heritage Road is based on public data. English names and descriptions come from the Korea Heritage Service. Some places do not have an English description yet, so the Korean one is shown. Some photos and locations may be missing depending on the data. The web page that opens from a shared route link is in Korean.
 
 ### What's New (1.4.0)
 • Heritage Road now speaks English. The app follows your phone's language, and you can change it in My Records > About.
+• Visit Diary: add a photo and a short note to each place you have visited.
+• My Profile: choose a nickname and a photo or a heritage picture, and earn titles as you collect stamps. Your profile appears on the visit map you share.
+• Backup: save your records to a file and restore them on a new phone.
 
 ### Keywords
 korea,seoul,gyeongju,travel,palace,temple,history,culture,treasure,museum,map,tour,unesco
@@ -110,6 +122,10 @@ All sites are in South Korea. Outside Korea (for example, during review in the U
 
 NEW IN 1.4.0
 The app is now available in English. It follows the device language (Korean on Korean devices, English otherwise), and it can be changed in My Records > About > Language. English screen names are given in parentheses below. Descriptions without an official English text are shown in Korean with a note.
+- Profile: in the "내 기록" (My Records) tab, tap the card at the top. The user can set a nickname (up to 12 characters) and choose a photo or one of six drawings. Titles depend on the number of visit stamps.
+- Visit diary: "내 기록" > "방문 일기" (Visit Diary). One photo and a note of up to 200 characters for each place with a visit stamp. A stamp is needed first; see "Visit stamps" below for a location to simulate.
+- Backup: "내 기록" > "기록 백업" (Backup). "백업 파일 만들기" (Create Backup File) makes a JSON file on the device and opens the share sheet. "백업 파일 고르기" (Choose Backup File) adds the records in the file; nothing already on the device is deleted.
+- Photos and camera: a photo is chosen with the system photo picker, so the app does not ask for access to the library. Camera permission is asked only when the user taps "사진 찍기" (Take Photo). Photos stay on the device and are never uploaded.
 
 NEW IN 1.3.0
 The app now has four tabs at the bottom: 홈 (Home), 내 주변 (Near me), 둘러보기 (Explore), 내 기록 (My records).
@@ -129,7 +145,7 @@ OTHER FEATURES
 - "숨은 이야기" (Hidden stories), on the home screen: short stories read scene by scene.
 
 PRIVACY
-Location is requested only while using the app, for nearby sites, making or following a course, walking a story, and stamping a visit. It is used on the device only, never stored or sent to our server, and never used in the background. Courses, stamps, story progress, and mission progress are stored only on the device. A shared link contains only the course name (up to 40 characters) and site IDs, visible only to people who receive it. There is no public feed or search of user content.
+Location is requested only while using the app, for nearby sites, making or following a course, walking a story, and stamping a visit. It is used on the device only, never stored or sent to our server, and never used in the background. Courses, stamps, story progress, mission progress, the profile, and the visit diary with its photos are stored only on the device. A backup file is made on the device and goes only where the user sends it. A shared link contains only the course name (up to 40 characters) and site IDs, visible only to people who receive it. There is no public feed or search of user content.
 
 ## Category Recommendation
 Primary Category: Travel
