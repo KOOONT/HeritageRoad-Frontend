@@ -24,6 +24,7 @@ Heritage Road는 한국의 국가유산을 더 쉽게 탐색하고 여행 동선
 - 이순신의 바다: 이순신이 되어 여수에서 거북선을 띄우고 바다를 지키는 이야기 (1.4.0부터)
 - 국보 퀴즈: 사진을 보고 이름, 시대, 지역을 맞히는 하루 다섯 문제 (1.4.0부터)
 - 궁궐 산책: 네 궁궐과 종묘를 해설을 들으며 걷고, 숨은 용과 돌짐승 찾기 (1.4.0부터)
+- 닮은꼴 국보: 아홉 가지 질문으로 나와 닮은 국보를 찾고, 이미지로 공유하고, 친구와 맞춰 보기 (1.4.0부터)
 - 이번 주 미션: 매주 바뀌는 미션 3개, 2개만 마쳐도 주간 도장 받기
 - 숨은 이야기: 선덕여왕, 정조, 이순신 등 여러 국가유산에 얽힌 사람들의 이야기
 - 추천 국보로드: 경주, 서울 궁궐, 백제 왕도 등 미리 골라 둔 여행 코스
@@ -47,6 +48,7 @@ Heritage Road는 공공데이터를 기반으로 국가유산 정보를 제공�
 • 이순신의 바다: '이야기 속으로'에 새 이야기가 나왔어요. 이순신이 되어 여수의 바다를 지켜 보세요.
 • 국보 퀴즈: 사진을 보고 이름과 시대, 지역을 맞혀 보세요. 매일 새로운 다섯 문제가 나와요.
 • 궁궐 산책: 경복궁, 창덕궁, 창경궁, 덕수궁, 종묘를 해설을 들으며 걸어 보세요. 곳곳에 숨은 용과 돌짐승, 꽃무늬도 찾아보세요.
+• 닮은꼴 국보: 아홉 가지 질문에 답하면 나와 닮은 국보를 알려 드려요. 친구와는 어떤 사이인지도 맞춰 보세요.
 • 방문 일기: 다녀온 곳마다 사진 한 장과 짧은 글을 남겨 보세요. 날짜순으로 다시 볼 수 있어요.
 • 내 프로필: 별명과 사진, 직접 그린 유산 그림으로 나를 꾸며 보세요. 도장을 모으면 칭호가 바뀌고, 방문 지도를 공유할 때 함께 나와요.
 • 기록 백업: 도장, 일기, 코스를 파일 하나로 보관하고 새 휴대폰에서 불러올 수 있어요.
@@ -94,6 +96,8 @@ What you can do:
 - My Profile: a nickname, a photo or a heritage picture, and titles you earn with stamps
 - Backup: save your stamps, diary and routes to a file and restore them on a new phone
 - Treasure Quiz: five photo questions a day about names, periods and places
+- Palace Walks: guides to 42 spots in four palaces and Jongmyo Shrine in Seoul, with hidden details to find
+- Treasure Match: answer nine questions to find the National Treasure most like you, and compare with a friend
 - This Week's Missions: three small missions every Monday
 - Today's Treasure: one National Treasure a day, with an optional notification
 - Browse by Era: from prehistoric times to the modern era
@@ -108,6 +112,8 @@ Heritage Road is based on public data. English names and descriptions come from 
 • Heritage Road now speaks English. The app follows your phone's language, and you can change it in My Records > About.
 • The Sea of Yi Sun-sin: a new story in Step into the Story. Become the admiral and guard the sea at Yeosu.
 • Treasure Quiz: guess the name, period or place from a photo. Five new questions every day.
+• Palace Walks: listen to a guide as you walk the palaces of Seoul and Jongmyo Shrine, and look for hidden dragons and stone animals.
+• Treasure Match: which National Treasure are you? Answer nine questions, share the result and compare with a friend.
 • Visit Diary: add a photo and a short note to each place you have visited.
 • My Profile: choose a nickname and a photo or a heritage picture, and earn titles as you collect stamps. Your profile appears on the visit map you share.
 • Backup: save your records to a file and restore them on a new phone.
@@ -131,11 +137,12 @@ All sites are in South Korea. Outside Korea (for example, during review in the U
 
 NEW IN 1.4.0
 The app is now available in English. It follows the device language (Korean on Korean devices, English otherwise), and it can be changed in My Records > About > Language. English screen names are given in parentheses below. Descriptions without an official English text are shown in Korean with a note.
-- Profile: in the "내 기록" (My Records) tab, tap the card at the top. The user can set a nickname (up to 12 characters) and choose a photo or one of six drawings. Titles depend on the number of visit stamps.
+- Profile: in the "내 기록" (My Records) tab, tap the card at the top. The user can set a nickname (up to 12 characters) and choose a photo or one of ten drawings. Titles depend on the number of visit stamps.
 - Visit diary: "내 기록" > "방문 일기" (Visit Diary). One photo and a note of up to 200 characters for each place with a visit stamp. A stamp is needed first; see "Visit stamps" below for a location to simulate.
 - Backup: "내 기록" > "기록 백업" (Backup). "백업 파일 만들기" (Create Backup File) makes a JSON file on the device and opens the share sheet. "백업 파일 고르기" (Choose Backup File) adds the records in the file; nothing already on the device is deleted.
 - Quiz: on the home screen, tap "국보 퀴즈" (Treasure Quiz). Five multiple-choice questions a day about National Treasures, the same for everyone. No prizes, rankings, or accounts. A new set appears at midnight, device time. Results stay on the device.
 - Palace walks: in the "둘러보기" (Explore) tab, open a card under "궁궐 산책" (Palace Walks), then "산책 시작하기" (Start walking). Short guides to 42 spots in four palaces and Jongmyo Shrine in Seoul can be read or listened to. Each spot has something to look for, with a hint and a "찾았어요" (Found it) button. No location is used and nothing is checked; it can be tried anywhere. Texts are based on, and photos come from, open data of the Korea Heritage Service.
+- Treasure match: in the "둘러보기" (Explore) tab, tap "닮은꼴 국보" (Treasure Match); after the first result it stays in the "내 기록" (My Records) tab. Nine either-or questions about everyday choices lead to one of eight National Treasures. It is only for fun and is not a psychological assessment. Answers are not saved; only the result is kept, on the device. "이미지로 공유하기" (Share as Image) opens the share sheet. "친구와 맞춰 보기" (Compare with a Friend) uses only what the user taps; no contacts or other users are involved.
 - New story: under "이야기 속으로" (Step into the Story), a third story, "이순신의 바다" (The Sea of Yi Sun-sin), set in Yeosu. It works the same way as the two stories described in item 5 below, and can be played at home.
 - Photos and camera: a photo is chosen with the system photo picker, so the app does not ask for access to the library. Camera permission is asked only when the user taps "사진 찍기" (Take Photo). Photos stay on the device and are never uploaded.
 

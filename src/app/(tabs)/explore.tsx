@@ -8,6 +8,7 @@ import ScreenTitle from '../../components/common/ScreenTitle';
 import TitleContainer from '../../components/common/TitleContainer';
 import EraCards from '../../components/home/EraCards';
 import KindPicks from '../../components/home/KindPicks';
+import LookalikeCard from '../../components/lookalike/LookalikeCard';
 import PalaceCards from '../../components/palaces/PalaceCards';
 import CuratedRoadCards from '../../components/roads/CuratedRoadCards';
 import { t } from '../../i18n';
@@ -36,6 +37,7 @@ const Explore = () => {
         </Text>
       </TouchableOpacity>
       <KindPicks />
+      <LookalikeCard onlyNew />
       <TitleContainer title={t('궁궐 산책')} titleSize={18} />
       <PalaceCards />
       <TitleContainer title={t('추천 국보로드')} titleSize={18} />

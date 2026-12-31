@@ -11,7 +11,7 @@ const ts = require('typescript');
 
 const ROOT = path.join(__dirname, '..', '..');
 const HANGUL = /[가-힣]/;
-const CONTENT = ['stories', 'quests', 'missions', 'eras', 'curatedRoads', 'palaces'].map((name) => `src/constants/${name}.ts`);
+const CONTENT = ['stories', 'quests', 'missions', 'eras', 'curatedRoads', 'palaces', 'lookalikes'].map((name) => `src/constants/${name}.ts`);
 /** 화면에 보이지 않거나 늘 한국어로 두는 글이 있는 파일 */
 const KOREAN_DATA = [
   'src/constants/regions.ts',

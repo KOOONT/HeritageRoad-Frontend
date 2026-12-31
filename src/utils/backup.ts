@@ -1,3 +1,4 @@
+import { findLookalike } from '../constants/lookalikes';
 import { MISSION_IDS } from '../constants/missions';
 import { PALACES } from '../constants/palaces';
 import { MAX_NICKNAME } from '../constants/profile';
@@ -174,9 +175,11 @@ const readPalaces = (raw: Raw): Records['palaces'] =>
 
 const readProfile = (raw: Raw, photos: Record<string, string>): Profile => {
   const nickname = text(raw.nickname, MAX_NICKNAME).trim();
+  const lookalike = findLookalike(text(raw.lookalike))?.id;
   return {
     ...(nickname ? { nickname } : {}),
     ...(typeof raw.picture === 'string' ? { picture: text(raw.picture, 40) } : {}),
+    ...(lookalike ? { lookalike } : {}),
     ...(typeof raw.photo === 'string' && photos[raw.photo] ? { photo: raw.photo } : {}),
   };
 };
@@ -284,6 +287,7 @@ export const mergeRecords = (current: Records, backup: Records): Records => {
       nickname: current.profile.nickname ?? backup.profile.nickname,
       picture: hasAvatar ? current.profile.picture : backup.profile.picture,
       photo: hasAvatar ? current.profile.photo : backup.profile.photo,
+      lookalike: current.profile.lookalike ?? backup.profile.lookalike,
     },
     visits: [...visits.values()].sort((a, b) => b.visitedAt - a.visitedAt),
     saved: uniqueBy([...current.saved, ...backup.saved], keyOf).sort((a, b) => b.savedAt - a.savedAt),

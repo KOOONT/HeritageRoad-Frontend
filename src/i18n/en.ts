@@ -559,8 +559,8 @@ const en = {
   'Heritage Road는 국보·보물·사적·명승·천연기념물 등 국가유산 정보를 공공데이터로 정리해 보여주고, 가까운 국가유산을 찾아 저장할 수 있는 앱입니다.':
     "Heritage Road uses public data to introduce Korea's National Treasures, Treasures, Historic Sites, Scenic Sites and Natural Monuments, and helps you find and save heritage sites near you. English names and descriptions come from the Korea Heritage Service. A few recent names, the stories and the screens were translated for this app.",
   '개인정보 처리방침': 'Privacy',
-  "이 앱은 회원가입을 받지 않으며 이름, 전화번호, 이메일, 현재 위치와 같은 개인정보를 서버에 저장하지 않습니다. 검색 기록, 저장한 국가유산 목록, 만든 코스, 방문 도장은 사용자의 기기 내부 저장소에만 저장되며, 앱에서 삭제할 수 있습니다. '이야기 속으로', '이번 주 미션', '국보 퀴즈', '궁궐 산책'의 기록도 기기에만 저장되며, 앱을 삭제하면 지워집니다.":
-    "There is no sign-up, and the app does not store personal information such as your name, phone number, email or location on a server. Your search history, saved places, routes and visit stamps are kept only on your device, and you can delete them in the app. Records of Step into the Story, This Week's Missions, the Treasure Quiz and Palace Walks are also kept only on your device and are erased when you delete the app.",
+  "이 앱은 회원가입을 받지 않으며 이름, 전화번호, 이메일, 현재 위치와 같은 개인정보를 서버에 저장하지 않습니다. 검색 기록, 저장한 국가유산 목록, 만든 코스, 방문 도장은 사용자의 기기 내부 저장소에만 저장되며, 앱에서 삭제할 수 있습니다. '이야기 속으로', '이번 주 미션', '국보 퀴즈', '궁궐 산책', '닮은꼴 국보'의 기록도 기기에만 저장되며, 앱을 삭제하면 지워집니다.":
+    "There is no sign-up, and the app does not store personal information such as your name, phone number, email or location on a server. Your search history, saved places, routes and visit stamps are kept only on your device, and you can delete them in the app. Records of Step into the Story, This Week's Missions, the Treasure Quiz, Palace Walks and Treasure Match are also kept only on your device and are erased when you delete the app.",
   "'내 주변 국가유산'을 보거나 '시간에 맞춘 코스'를 만들거나 코스를 따라가거나 '이야기 속으로'를 걸으며 하거나 방문 도장을 찍을 때만 앱 사용 중 위치 권한을 요청합니다. 현재 위치는 기기 안에서 국가유산까지의 거리를 계산하고 가까운 곳을 묶어 코스를 만드는 데만 쓰이며 서버로 전송되거나 저장되지 않습니다. 위치 권한을 허용하지 않아도 지역을 직접 골라 국가유산을 둘러볼 수 있습니다. 지도는 플랫폼의 기본 지도 기능(iOS에서는 Apple Maps)을 사용합니다.":
     'The app asks for your location while in use only when you look at heritage sites nearby, make a route for your time, follow a route, play Step into the Story on location or collect a visit stamp. Your location is used only on your device to measure distances to heritage sites and to group nearby places into a route. It is never sent to or stored on a server. You can also choose a region and explore without allowing location access. Maps use the built-in maps of your platform (Apple Maps on iOS).',
   "'오늘의 국보' 알림은 사용자가 켰을 때만 휴대폰 안에서 예약되며, 알림을 위해 서버로 보내는 정보는 없습니다.":
@@ -576,8 +576,8 @@ const en = {
   '프로필 사진 바꾸기': 'Change profile photo',
   별명: 'Nickname',
   '별명을 정해 보세요': 'Add a nickname',
-  '이 휴대폰에만 저장돼요. 방문 지도를 공유하면 별명과 그림도 함께 나가요.':
-    'Kept only on this phone. When you share your visit map, your nickname and picture are included.',
+  '이 휴대폰에만 저장돼요. 방문 지도를 공유하면 별명과 그림이, 닮은꼴 국보를 공유하면 별명이 함께 나가요.':
+    'Kept only on this phone. Your nickname and picture are included when you share your visit map, and your nickname when you share your treasure match.',
   '유산 그림': 'Heritage Pictures',
   첨성대: 'Cheomseongdae',
   석탑: 'Stone Pagoda',
@@ -585,6 +585,10 @@ const en = {
   범종: 'Temple Bell',
   청자: 'Celadon Vase',
   '얼굴무늬 수막새': 'Smiling Roof Tile',
+  달항아리: 'Moon Jar',
+  다보탑: 'Dabotap Pagoda',
+  훈민정음: 'Hunminjeongeum',
+  팔만대장경: 'Tripitaka Koreana',
   '유산 그림으로 바꿀까요?': 'Use a heritage picture?',
   '지금 쓰는 사진은 앱에서 지워져요. 앨범의 원본은 그대로 있어요.':
     'Your current photo will be removed from the app. The original stays in your album.',
@@ -698,6 +702,25 @@ const en = {
   '궁궐을 찾을 수 없어요.': 'Palace not found.',
   '국가유산청의 궁궐 해설을 바탕으로 쉽게 풀어 썼어요. 사진도 국가유산청 자료예요. 공사나 행사로 볼 수 없는 곳이 있을 수 있어요.':
     'Written in plain language from the palace guides of the Korea Heritage Service, which also provided the photos. Some spots may be closed for repairs or events.',
+
+  // 닮은꼴 국보
+  '닮은꼴 국보': 'Treasure Match',
+  '{count}가지 질문으로 나와 닮은 국보를 찾아요': 'Answer {count} questions to find the treasure most like you',
+  '나와 닮은 국보는 무엇일까요?': 'Which National Treasure are you?',
+  '{count}가지 질문에 마음이 가는 대로 답해 보세요. 재미로 하는 테스트라 정답은 없어요.':
+    "Answer {count} questions with whatever feels right. It's just for fun, so there are no wrong answers.",
+  시작하기: 'Start',
+  '{count}개 중 {index}번째 질문': 'Question {index} of {count}',
+  '이전 질문': 'Previous question',
+  '{name}의 닮은꼴 국보': "{name}'s Treasure Match",
+  '나의 닮은꼴 국보': 'My Treasure Match',
+  '닮은꼴 국보 공유': 'Share treasure match',
+  '프로필 그림으로 쓰기': 'Use as profile picture',
+  '프로필 그림으로 쓰고 있어요': 'This is your profile picture',
+  '이런 점이 닮았어요': "Why you're alike",
+  '친구와 맞춰 보기': 'Compare with a Friend',
+  '친구의 닮은꼴 국보를 골라 보세요.': "Choose your friend's treasure match.",
+  '다시 해 보기': 'Take it again',
 } satisfies Record<string, string | { one: string; other: string }>;
 
 export default en;

@@ -153,6 +153,8 @@ export interface Profile {
   nickname?: string;
   /** 고른 유산 그림(constants/profile) */
   picture?: string;
+  /** 닮은꼴 국보(constants/lookalikes) */
+  lookalike?: string;
   /** 내 사진 파일 이름(utils/photos). 있으면 그림 대신 보여준다. */
   photo?: string;
 }
