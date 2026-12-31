@@ -28,6 +28,13 @@ const My = () => {
         onPress={() => router.push('/stamps')}
       />
       <MenuCard
+        icon="map"
+        color="#0B609D"
+        title="방문 지도"
+        text={visits.length > 0 ? '다녀온 시도가 색으로 채워졌어요' : '다녀온 시도를 색으로 채워 보세요'}
+        onPress={() => router.push('/visit-map')}
+      />
+      <MenuCard
         icon="heart"
         color="#D6336C"
         title="저장한 국가유산"

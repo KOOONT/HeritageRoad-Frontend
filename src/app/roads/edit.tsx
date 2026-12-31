@@ -122,7 +122,7 @@ const RoadEdit = () => {
           {stops.map((stop, index) => (
             <View key={stopKey(stop)} style={[styles.stopRow, { borderColor: theme.colors.grey4 }]}>
               <View style={[styles.number, { backgroundColor: theme.colors.primary }]}>
-                <Text style={styles.numberText}>{index + 1}</Text>
+                <Text allowFontScaling={false} style={styles.numberText}>{index + 1}</Text>
               </View>
               <View style={styles.stopBody}>
                 <Text numberOfLines={1} style={[styles.stopName, { color: theme.colors.black }]}>

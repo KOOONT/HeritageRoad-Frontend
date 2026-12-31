@@ -13,6 +13,7 @@ import { distanceMeters, formatDistance, isInKorea, LatLng } from '../../utils/g
 import { NEARBY_KINDS, NEARBY_RADII_KM, NEARBY_REGIONS } from '../../constants/regions';
 import HeritageRow, { KIND_COLORS, openHeritageDetail } from '../../components/common/HeritageRow';
 import NearbyMap, { NearbyItem } from '../../components/nearby/NearbyMap';
+import MenuCard from '../../components/home/MenuCard';
 import SaveButton from '../../components/details/SaveButton';
 import Chip from '../../components/common/Chip';
 
@@ -261,6 +262,16 @@ const Nearby = () => {
     </View>
   );
 
+  const planCard = (
+    <MenuCard
+      icon="time"
+      color="#01929F"
+      title="시간에 맞춘 코스 만들기"
+      text="2시간, 반나절, 하루 중에 골라 보세요"
+      onPress={() => router.push({ pathname: '/plan', params: region ? { region: region.name } : {} })}
+    />
+  );
+
   // --- 목록 데이터 상태 ------------------------------------------------------
   let body: React.ReactNode;
   if (locations.isPending) {
@@ -329,9 +340,12 @@ const Nearby = () => {
         keyExtractor={heritageKey}
         estimatedItemSize={97}
         ListHeaderComponent={
-          <Text style={[styles.countText, { color: theme.colors.grey0 }]}>
-            {`${nearbyItems.length.toLocaleString()}곳 · 가까운 순`}
-          </Text>
+          <>
+            {planCard}
+            <Text style={[styles.countText, { color: theme.colors.grey0 }]}>
+              {`${nearbyItems.length.toLocaleString()}곳 · 가까운 순`}
+            </Text>
+          </>
         }
         renderItem={({ item }) => (
           <HeritageRow

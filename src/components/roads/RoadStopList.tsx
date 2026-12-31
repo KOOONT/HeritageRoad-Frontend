@@ -48,7 +48,7 @@ const RoadStopList = ({ stops, onPressStop, currentIndex }: Props) => {
               style={[styles.row, index === currentIndex && { backgroundColor: theme.colors.grey5 }]}
             >
               <View style={[styles.number, { backgroundColor: theme.colors.primary }]}>
-                <Text style={styles.numberText}>{index + 1}</Text>
+                <Text allowFontScaling={false} style={styles.numberText}>{index + 1}</Text>
               </View>
               <NetworkImage uri={thumbnails[stopKey(stop)]} style={styles.image} proxyWidth={240} />
               <View style={styles.body}>
@@ -134,11 +134,11 @@ const styles = StyleSheet.create({
   leg: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 22,
+    minHeight: 22,
   },
   legLine: {
     width: 2,
-    height: 22,
+    alignSelf: 'stretch',
     marginLeft: 12,
     marginRight: 22,
   },
