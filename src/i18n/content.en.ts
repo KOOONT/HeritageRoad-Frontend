@@ -1057,6 +1057,449 @@ const content: Record<string, string> = {
   '서울시 내 손안에 서울 「훈민정음 해례본은 집 열 채 값?」':
     'Seoul Metropolitan Government, Seoul in My Hands, "Was the Hunminjeongeum Haerye Worth Ten Houses?"',
   '경향신문 2014년 3월 28일(간송의 수집품)': "Kyunghyang Shinmun, March 28, 2014 (Kansong's collection)",
+
+  // 궁궐 산책
+  경복궁: 'Gyeongbokgung Palace',
+  '조선의 첫 궁궐에서 돌짐승과 용을 찾아봐요.': 'Look for stone beasts and hidden dragons.',
+  '1395년에 지은 조선의 첫 궁궐이에요. 임진왜란 때 불탄 뒤 270여 년 동안 비어 있다가 고종 때 다시 지었어요.':
+    'Built in 1395, this was the first palace of Joseon. It burned down during the Japanese invasion of 1592 and lay empty for some 270 years until King Gojong had it rebuilt.',
+  '화요일에 쉬어요.': 'Closed on Tuesdays.',
+  광화문: 'Gwanghwamun Gate',
+  '경복궁의 정문이에요. 문이 세 개 나 있는데, 가운데로는 임금만 다녔어요.':
+    'This is the main gate of Gyeongbokgung. It has three openings, and only the king used the middle one.',
+  '임진왜란 때 불타고, 일제강점기에는 다른 곳으로 옮겨지고, 한국전쟁 때 또 부서졌어요. 지금 문은 2010년에 제자리에 다시 세웠어요.':
+    'It burned in the 1592 invasion, was moved elsewhere under Japanese rule, and was destroyed again in the Korean War. The gate you see was rebuilt on its original spot in 2010.',
+  '문 앞의 넓은 돌단은 월대예요. 전찻길을 놓으면서 사라졌다가 2023년에 100년 만에 돌아왔어요.':
+    'The wide stone platform in front is the woldae. It was lost when tram tracks were laid and came back in 2023, a century later.',
+  '문 앞에서 궁궐을 지키는 돌짐승 해치 두 마리를 찾아보세요. 옳고 그름을 가려낸다는 상상의 동물이에요.':
+    'Find the two haechi, stone beasts guarding the palace in front of the gate. This imaginary animal was said to tell right from wrong.',
+  '사진은 월대를 되살리기 전 모습이에요. 지금은 월대 앞쪽으로 자리를 옮겨 앉아 있어요.':
+    'This photo was taken before the platform was restored. The haechi now sit farther forward, at the front of the platform.',
+  영제교: 'Yeongjegyo Bridge',
+  '흥례문을 지나면 돌다리가 나와요.': 'Walk through Heungnyemun Gate and you will come to a stone bridge.',
+  '다리 밑을 흐르는 물을 금천이라고 해요. 함부로 건너지 말라는 뜻이에요.':
+    'The stream under the bridge is called Geumcheon, the "forbidden stream." It was not to be crossed lightly.',
+  '여기서부터는 임금의 공간이니, 다리를 건너며 말과 행동을 조심하라는 뜻이었어요.':
+    "The king's space began here, so crossing the bridge was a reminder to watch your words and actions.",
+  '물가에는 나쁜 기운을 막는 돌짐승 네 마리가 엎드려 물길을 노려보고 있어요.':
+    'Four stone beasts lie on the banks, glaring at the water to keep evil away.',
+  '네 마리 가운데 혀를 쏙 내민 장난꾸러기가 하나 있어요. 어느 녀석일까요?':
+    'One of the four is a joker with its tongue sticking out. Which one is it?',
+  '다리 양쪽 물가에 이렇게 엎드려 있어요. 입을 잘 살펴보세요.':
+    'They crouch on the banks on both sides of the bridge, like this one. Look closely at their mouths.',
+  '근정전 앞마당': 'Geunjeongjeon Courtyard',
+  '근정문으로 들어가면 넓은 돌마당이에요.': 'Go through Geunjeongmun Gate into a wide stone courtyard.',
+  '나라의 큰 행사가 열리던 마당이에요. 임금의 즉위식도, 다른 나라 사신을 맞는 일도 여기서 했어요.':
+    'Great state events were held in this courtyard. Kings were crowned and foreign envoys were received here.',
+  '줄지어 선 작은 비석은 품계석이에요. 신하들은 자기 벼슬이 적힌 돌 옆에 섰고, 벼슬이 높을수록 임금과 가까웠어요.':
+    'The small stones standing in rows are rank stones. Officials stood beside the stone marked with their rank, and the higher the rank, the closer they stood to the king.',
+  '바닥 돌은 일부러 울퉁불퉁하게 깔았다고 해요. 햇빛에 눈이 덜 부시고, 가죽신을 신어도 덜 미끄러워요.':
+    'The paving is said to be rough on purpose. It softens the glare of the sun and is less slippery in leather shoes.',
+  '바닥에 박힌 쇠고리를 찾아보세요. 햇빛을 가리는 큰 천막의 줄을 묶던 고리예요.':
+    'Find an iron ring set into the ground. Ropes for a huge sunshade were tied to it.',
+  '근정전에 가까운 쪽 바닥을 살펴보세요.': 'Look at the paving close to the throne hall.',
+  근정전: 'Geunjeongjeon Hall',
+  '계단을 올라 건물 앞까지 가 보세요.': 'Climb the steps and go right up to the hall.',
+  '경복궁에서 가장 중요한 건물이에요. 이름은 부지런히 다스린다는 뜻이에요.':
+    'This is the most important building in Gyeongbokgung. Its name means "to govern diligently."',
+  '밖에서 보면 2층인데, 안을 들여다보면 천장까지 하나로 트여 있어요.':
+    'It looks like two stories from outside, but inside it is one open space all the way up to the ceiling.',
+  '임금의 의자 뒤에는 해와 달, 다섯 봉우리를 그린 병풍이 있어요. 임금이 있는 자리를 나타내는 그림이에요.':
+    'Behind the throne is a screen painted with the sun, the moon, and five peaks. The picture marks the place of the king.',
+  '천장 한가운데에 금빛 용 두 마리가 숨어 있어요. 발톱이 몇 개인지 세어 보세요.':
+    'Two golden dragons hide in the middle of the ceiling. Count their claws.',
+  '발톱이 일곱 개예요. 문 앞에서 몸을 조금 숙이고 올려다보면 보여요.':
+    'They have seven claws on each foot. Bend down a little at the door and look up to see them.',
+  경회루: 'Gyeonghoeru Pavilion',
+  '근정전 서쪽으로 나가면 큰 연못이 보여요.': 'Leave Geunjeongjeon on the west side and you will see a large pond.',
+  '연못 위에 지은 누각이에요. 나라에 경사가 있거나 사신이 왔을 때 잔치를 열었어요.':
+    'This pavilion stands on a pond. Banquets were held here to celebrate happy events and welcome envoys.',
+  '임진왜란 때 불탄 것을 고종 때 다시 지었어요.': 'It burned in the 1592 invasion and was rebuilt under King Gojong.',
+  '1997년에 연못의 물을 뺐더니 청동으로 만든 용이 나왔어요. 불이 나지 않기를 바라며 넣은 용이에요.':
+    'When the pond was drained in 1997, a bronze dragon was found. It had been placed there in the hope of preventing fire.',
+  '지붕 모서리에 작은 인형들이 한 줄로 앉아 있어요. 몇 개인지 세어 보세요.':
+    'Small figures sit in a line on the corners of the roof. How many are there?',
+  '한 줄에 열한 개예요. 잡상이라고 하는데, 건물을 지키는 흙 인형이에요.':
+    'There are eleven in a line. They are clay figures called japsang, and they protect the building.',
+  '아미산 굴뚝': 'Chimneys of Amisan Garden',
+  '다시 안쪽으로 들어와 교태전 뒤로 돌아가 보세요.': 'Come back inside and walk around behind Gyotaejeon.',
+  '왕비가 살던 교태전의 뒤뜰이에요. 계단처럼 단을 쌓고 꽃과 나무를 심었어요.':
+    'This is the back garden of Gyotaejeon, where the queen lived. Flowers and trees were planted on stepped terraces.',
+  '경회루 연못을 팔 때 나온 흙으로 만들었다고 전해요.':
+    'It is said to have been made with earth dug out for the pond at Gyeonghoeru.',
+  '붉은 벽돌 기둥 네 개는 굴뚝이에요. 왕비의 방을 데운 연기가 땅 밑을 지나 여기로 나왔어요.':
+    "The four red brick towers are chimneys. Smoke from heating the queen's rooms traveled underground and came out here.",
+  '굴뚝에 새긴 동물을 세 가지 찾아보세요.': 'Find three animals on the chimneys.',
+  '학, 박쥐, 사슴, 해태가 있어요. 오래 살고 복을 받으라는 바람과 나쁜 기운을 막는 뜻을 담았어요.':
+    'There are cranes, bats, deer, and haetae. They stand for long life and good fortune, and keep evil away.',
+  '자경전 십장생 굴뚝': 'Ten Longevity Symbols Chimney at Jagyeongjeon',
+  '동쪽으로 가면 자경전이에요. 건물 뒤뜰로 가 보세요.': 'Walk east to Jagyeongjeon and go to its back yard.',
+  '자경전은 고종이 왕이 되도록 도운 신정왕후를 위해 지은 집이에요.':
+    'Jagyeongjeon was built for Queen Sinjeong, who helped Gojong become king.',
+  '뒷담의 넓은 그림판이 사실은 굴뚝이에요. 담장의 일부처럼 보이게 꾸몄어요.':
+    'The wide picture on the back wall is really a chimney, made to look like part of the wall.',
+  '해, 산, 물, 소나무, 거북, 사슴, 학처럼 오래 산다고 여긴 것을 새겨서 오래 사시기를 바랐어요.':
+    'It shows things believed to live long, such as the sun, mountains, water, pine trees, turtles, deer, and cranes, as a wish for her long life.',
+  '그림 속에 포도송이도 있어요. 어디에 있을까요?': 'There are grapes in the picture too. Where are they?',
+  '십장생 둘레를 천천히 살펴보세요. 연꽃과 오리도 함께 있어요.':
+    'Look slowly around the ten symbols of long life. There are lotus flowers and ducks as well.',
+  향원정: 'Hyangwonjeong Pavilion',
+  '북쪽으로 계속 걸으면 연못이 또 나와요.': 'Keep walking north to find another pond.',
+  '연못 한가운데 있는 육각형 정자예요. 고종과 명성황후가 즐겨 찾던 곳이에요.':
+    'This hexagonal pavilion stands in the middle of a pond. King Gojong and Empress Myeongseong loved to come here.',
+  '1887년, 이 연못의 물을 써서 우리나라에서 처음으로 전등을 켰어요. 사람들은 물불, 도깨비불이라고 불렀대요.':
+    'In 1887, Korea\'s first electric lights were lit using water from this pond. People called them "water fire" and "goblin fire."',
+  '하얀 나무다리는 2021년에 제자리로 돌아왔어요. 한국전쟁 때 부서진 뒤로 반대쪽에 놓여 있었거든요.':
+    'The white wooden bridge returned to its original place in 2021. After it was destroyed in the Korean War, it had been rebuilt on the opposite side.',
+  '다리를 건너면 어느 집으로 이어질까요?': 'Which house does the bridge lead to?',
+  '북쪽의 건청궁이에요. 고종과 명성황후가 살던 집이에요.':
+    'It leads north to Geoncheonggung, where King Gojong and Empress Myeongseong lived.',
+  건청궁: 'Geoncheonggung Residence',
+  '향원정 바로 뒤편이에요.': 'It is right behind Hyangwonjeong.',
+  '고종과 명성황후가 살던 집이에요. 궁궐 안에 있지만 양반집처럼 지었어요.':
+    "King Gojong and Empress Myeongseong lived here. It is inside the palace but built like a nobleman's house.",
+  '1895년, 명성황후가 이곳에서 일본인들에게 목숨을 잃었어요.':
+    'In 1895, Empress Myeongseong was killed here by Japanese assailants.',
+  '그 뒤 헐렸다가 2007년에 다시 지었어요.': 'The house was later torn down and was rebuilt in 2007.',
+  '지금까지 본 건물과 다른 점이 있어요. 기둥과 처마의 색을 비교해 보세요.':
+    'Something is different from the buildings you have seen so far. Compare the color of the pillars and eaves.',
+  '알록달록한 단청을 칠하지 않아서 나무색 그대로예요.':
+    'There is no bright dancheong paint, so you see the natural color of the wood.',
+  창덕궁: 'Changdeokgung Palace',
+  '산자락을 따라 걷다가 비밀스러운 후원까지 가요.': 'Follow the hillside all the way to the secret garden.',
+  '1405년에 지은 궁궐이에요. 산자락의 모양에 맞춰 건물을 놓았어요. 임금들이 오래 머문 궁궐이고, 유네스코 세계유산이에요.':
+    'Built in 1405, this palace was laid out to fit the shape of the hills. Kings lived here for a long time, and it is a UNESCO World Heritage Site.',
+  '월요일에 쉬어요. 후원은 시간을 정해 따로 예매해야 들어갈 수 있어요.':
+    'Closed on Mondays. The rear garden needs a separate ticket for a set time.',
+  돈화문: 'Donhwamun Gate',
+  '창덕궁의 정문이에요. 임진왜란 때 불탄 것을 광해군 때 다시 지었어요.':
+    'This is the main gate of Changdeokgung. It burned in the 1592 invasion and was rebuilt under King Gwanghaegun.',
+  '궁궐 정문은 보통 세 칸인데 돈화문은 다섯 칸이에요. 대신 양쪽 끝 칸은 막아 두었어요.':
+    'Palace main gates usually have three bays, but Donhwamun has five. The two end bays were kept walled up.',
+  '임금이 드나들거나 큰 행사가 있을 때 쓰던 문이에요. 신하들은 옆의 작은 문으로 다녔어요.':
+    'It was used when the king came and went and for great events. Officials used smaller gates to the side.',
+  '문 안마당에서 가지가 이리저리 뻗은 큰 나무를 찾아보세요.':
+    'Inside the gate, find a large tree with branches twisting every which way.',
+  '회화나무예요. 선비의 나무라고 해서 궁궐에 심었어요. 천연기념물로 지정돼 있어요.':
+    "It is a pagoda tree, known as the scholar's tree, which is why it was planted at palaces. It is a protected Natural Monument.",
+  금천교: 'Geumcheongyo Bridge',
+  '돈화문을 지나 오른쪽으로 꺾으면 돌다리가 있어요.': 'Go through Donhwamun and turn right to find a stone bridge.',
+  '1411년에 놓은 다리예요. 서울에 남은 옛 돌다리 가운데 가장 오래됐다고 해요.':
+    'This bridge was built in 1411. It is said to be the oldest stone bridge left in Seoul.',
+  '창덕궁은 정문에서 임금의 건물까지 길이 곧지 않아요. 여기서 오른쪽으로 꺾고, 인정문 앞에서 다시 왼쪽으로 꺾어요. 땅의 모양을 그대로 살렸기 때문이에요.':
+    "At Changdeokgung, the way from the main gate to the king's hall is not straight. You turn right here and left again in front of Injeongmun Gate, because the palace follows the shape of the land.",
+  '다리 아래 남쪽과 북쪽에 서로 다른 동물이 앉아 있어요. 무엇일까요?':
+    'Different animals sit under the south and north sides of the bridge. What are they?',
+  '남쪽에는 해치를 닮은 돌짐승이, 북쪽에는 거북이 있어요. 나쁜 기운을 막는 동물들이에요.':
+    'A stone beast like a haechi is on the south side, and a turtle is on the north. Both keep evil away.',
+  인정전: 'Injeongjeon Hall',
+  '진선문을 지나 왼쪽 인정문으로 들어가세요.': 'Go through Jinseonmun Gate, then through Injeongmun Gate on the left.',
+  '창덕궁에서 가장 중요한 건물이에요. 즉위식과 새해 인사, 사신을 맞는 일이 여기서 열렸어요.':
+    'This is the most important building in Changdeokgung. Coronations, New Year greetings, and receptions for envoys were held here.',
+  '안을 들여다보면 전등이 보여요. 마지막 황제 순종이 창덕궁에서 지내면서 서양식으로 바꾼 흔적이에요.':
+    'Look inside and you will see electric lights. They date from when Sunjong, the last emperor, lived here and had the hall changed in a Western style.',
+  '지붕 꼭대기에 똑같은 꽃무늬가 있어요. 몇 개일까요?':
+    'There is a row of matching flowers on the top of the roof. How many are there?',
+  '다섯 개예요. 대한제국 황실의 무늬인 오얏꽃, 곧 자두꽃이에요.':
+    'There are five. They are plum blossoms, the emblem of the imperial family of the Korean Empire.',
+  선정전: 'Seonjeongjeon Hall',
+  '인정전 동쪽으로 나오면 바로 옆이에요.': 'Come out on the east side of Injeongjeon. It is right next door.',
+  '임금이 신하들과 나랏일을 의논하던 곳이에요.': 'The king discussed state affairs with his officials here.',
+  '이 지붕의 기와는 아주 비싼 재료였어요. 광해군은 이 기와 때문에 사치스럽다는 말을 들었어요.':
+    'The tiles on this roof were very expensive. King Gwanghaegun was criticized for extravagance because of tiles like these.',
+  '지붕이 다른 건물과 달라요. 무엇이 다를까요?': 'This roof is different from the others. How?',
+  '푸른 기와를 얹었어요. 창덕궁에 하나뿐인 청기와 건물이에요.':
+    'It has blue-glazed tiles. It is the only building with them in Changdeokgung.',
+  대조전: 'Daejojeon Hall',
+  '희정당 뒤편으로 가면 나와요.': 'Go around behind Huijeongdang.',
+  '임금과 왕비가 잠을 자던 집이에요.': 'The king and queen slept here.',
+  '1917년에 불이 나서 모두 탔고, 그 뒤에 다시 지었어요. 이때 서양식으로 꾸며서 전등과 유리문이 있어요.':
+    'It burned down completely in 1917 and was rebuilt afterward. It was furnished in a Western style, so it has electric lights and glass doors.',
+  '지붕을 다른 건물과 비교해 보세요. 무엇이 없을까요?': 'Compare the roof with the other buildings. What is missing?',
+  '지붕 맨 위의 하얀 용마루가 없어요. 임금이 곧 용이라서, 용이 자는 집에 또 다른 용을 얹지 않았다는 이야기가 전해요.':
+    'The white ridge along the top is missing. One story says that the king himself was a dragon, so no other dragon was placed over the house where he slept.',
+  성정각: 'Seongjeonggak Hall',
+  '희정당 동쪽으로 나오면 있어요.': 'Come out on the east side of Huijeongdang.',
+  '세자가 공부하던 곳이에요. 하루에 세 번 수업을 듣고 시험도 봤어요.':
+    'The crown prince studied here. He had lessons three times a day and took tests too.',
+  '일제강점기에는 약을 짓는 내의원으로 쓰였어요. 안마당의 돌절구가 그때의 흔적이에요.':
+    'Under Japanese rule it was used as the royal clinic, where medicine was prepared. The stone mortars in the yard are left from that time.',
+  '높은 누각에 이름판이 두 개 걸려 있어요. 기쁜 비라는 뜻의 이름을 찾아보세요.':
+    'Two name boards hang on the tall pavilion. Find the one that means "joyful rain."',
+  '희우루(喜雨樓)예요. 오랜 가뭄이 이어지다가 정조가 이곳에 온 날 비가 쏟아져서 붙은 이름이라고 해요.':
+    'It is Huiuru (喜雨樓). It is said to have been named when rain poured down after a long drought on the day King Jeongjo came here.',
+  낙선재: 'Nakseonjae Residence',
+  '동쪽 끝으로 계속 걸어가세요.': 'Keep walking to the eastern end.',
+  '헌종이 지은 집이에요. 책과 그림을 좋아한 임금이 편하게 지내던 곳이에요.':
+    'King Heonjong built this house. He loved books and paintings and came here to relax.',
+  '단청을 칠하지 않아 수수하지만, 창살과 담장의 무늬가 아름다워요.':
+    'It is plain, with no dancheong paint, but its window lattices and wall patterns are beautiful.',
+  '대한제국의 마지막 황후와 덕혜옹주가 이 일대에서 마지막 날들을 보냈어요.':
+    'The last empress of the Korean Empire and Princess Deokhye spent their final days in this area.',
+  '담장에서 육각형이 이어진 무늬를 찾아보세요.': 'Find a pattern of linked hexagons on the wall.',
+  '거북 등껍질을 닮은 무늬예요. 오래 살기를 바라는 뜻이에요.':
+    "It looks like a turtle's shell and stands for a wish for long life.",
+  '후원 부용지': 'Rear Garden: Buyongji Pond',
+  '여기부터는 후원이에요. 예매한 시간에 맞춰 들어가요.':
+    'The rear garden starts here. Enter at the time on your ticket.',
+  '네모난 연못 안에 둥근 섬이 있어요. 땅은 네모나고 하늘은 둥글다는 옛 생각을 담았어요.':
+    'A round island sits in a square pond. It reflects the old idea that the earth is square and the sky is round.',
+  '정조는 신하들과 여기서 배를 띄우고 시를 지었어요. 시간 안에 시를 못 지으면 섬으로 귀양을 보냈대요.':
+    'King Jeongjo went boating and wrote poems with his officials here. Those who could not finish a poem in time were "exiled" to the island.',
+  '연못에 두 다리를 담근 듯 서 있는 정자가 부용정이에요.':
+    'The pavilion that seems to dip two legs in the pond is Buyongjeong.',
+  '연못을 두른 돌에 물고기 한 마리가 새겨져 있어요.': 'A fish is carved on one of the stones around the pond.',
+  '부용정 쪽의 돌을 살펴보세요.': 'Look at the stones near Buyongjeong Pavilion.',
+  '후원 존덕정': 'Rear Garden: Jondeokjeong Pavilion',
+  '애련지를 지나 숲길을 따라 더 들어가세요.': 'Pass Aeryeonji Pond and follow the forest path farther in.',
+  '물가에 서 있는 육각형 정자예요.': 'This hexagonal pavilion stands by the water.',
+  '정조는 자신을 만 개의 개울을 비추는 달에 빗댄 글을 써서 여기 걸었어요. 달빛처럼 백성을 고루 살피겠다는 다짐이에요.':
+    'King Jeongjo hung a text here comparing himself to the moon shining on ten thousand streams. It was a promise to care for all his people equally, like moonlight.',
+  '지붕이 몇 겹인지 세어 보세요.': 'Count the layers of the roof.',
+  '두 겹이에요. 바깥 지붕은 가는 기둥을 세 개씩 모아서 받쳤어요.':
+    'There are two. The outer roof rests on slim pillars in groups of three.',
+  '후원 옥류천': 'Rear Garden: Ongnyucheon Stream',
+  '길이 끝나는 가장 깊은 곳이에요.': 'This is the deepest part, where the path ends.',
+  '후원의 가장 깊은 곳이에요. 정자 이름 소요정은 마음 가는 대로 걷는다는 뜻이에요.':
+    'This is the deepest part of the rear garden. The name of the pavilion, Soyojeong, means "to stroll as you please."',
+  '정조와 신하들은 흐르는 물에 술잔을 띄우고, 잔이 돌아오는 동안 시를 지었어요.':
+    'King Jeongjo and his officials floated wine cups on the stream and wrote poems before the cups came around.',
+  '큰 바위에 새긴 글씨를 찾아보세요.': 'Find the writing carved on the large rock.',
+  '아래의 큰 글씨 ‘玉流川(옥류천)’은 인조가, 그 위의 시는 숙종이 썼어요.':
+    'King Injo wrote the large characters at the bottom, 玉流川 (Ongnyucheon), and King Sukjong wrote the poem above them.',
+  창경궁: 'Changgyeonggung Palace',
+  '왕실 가족이 살던 집과 연못, 유리 온실을 만나요.': 'See royal homes, a pond, and a glass greenhouse.',
+  '1484년에 성종이 왕실의 웃어른들을 모시려고 지은 궁궐이에요. 일제강점기에는 동물원이 되었다가 1980년대에 궁궐의 모습을 되찾았어요.':
+    'King Seongjong built this palace in 1484 for the elder women of the royal family. It was turned into a zoo under Japanese rule and became a palace again in the 1980s.',
+  '월요일에 쉬어요.': 'Closed on Mondays.',
+  홍화문: 'Honghwamun Gate',
+  '창경궁의 정문이에요. 경복궁과 창덕궁의 정문은 남쪽을 보는데, 이 문은 동쪽을 봐요.':
+    'This is the main gate of Changgyeonggung. The main gates of Gyeongbokgung and Changdeokgung face south, but this one faces east.',
+  '1750년에 영조는 세금을 줄이는 법을 만들기 전에 이 문 앞에서 백성의 생각을 물었어요.':
+    'In 1750, King Yeongjo asked the people for their opinions in front of this gate before making a law to cut taxes.',
+  '1795년에 정조는 어머니의 환갑을 맞아 여기서 가난한 백성에게 쌀을 나눠 줬어요.':
+    "In 1795, King Jeongjo handed out rice to the poor here to mark his mother's 60th birthday.",
+  '문을 지나 똑바로 앞을 보세요. 임금의 건물까지 문이 몇 개 남았을까요?':
+    "Go through the gate and look straight ahead. How many more gates are there before the king's hall?",
+  '명정문 하나예요. 경복궁은 문을 세 번 지나는데, 창경궁은 두 번만 지나요.':
+    'Just one, Myeongjeongmun. At Gyeongbokgung you pass three gates, but here only two.',
+  옥천교: 'Okcheongyo Bridge',
+  '홍화문을 들어서면 바로 앞이에요.': 'It is right in front of you after Honghwamun.',
+  '창경궁을 처음 지을 때 놓은 돌다리예요.': 'This stone bridge was laid when Changgyeonggung was first built.',
+  '임금이 있는 곳에 가기 전에 몸과 마음을 깨끗이 하라는 뜻을 담았어요.':
+    'It was a reminder to cleanse body and mind before approaching the king.',
+  '다리 아래에 도깨비 얼굴이 있어요.': 'There is a goblin face under the bridge.',
+  '다리 옆으로 비켜서서 아치 두 개가 만나는 곳을 보세요. 나쁜 기운이 물길을 타고 들어오지 못하게 막는 얼굴이에요.':
+    'Step to the side of the bridge and look where the two arches meet. The face stops evil from coming in along the water.',
+  명정전: 'Myeongjeongjeon Hall',
+  '다리를 건너 명정문으로 들어가세요.': 'Cross the bridge and go through Myeongjeongmun Gate.',
+  '임진왜란 때 불탄 것을 광해군 때 다시 지었어요. 지금 남은 궁궐의 중심 건물 가운데 가장 오래됐어요.':
+    'It burned in the 1592 invasion and was rebuilt under King Gwanghaegun. It is the oldest surviving main hall of any Joseon palace.',
+  '노인들을 모시고 잔치를 열거나, 과거 시험을 치르기도 했어요.':
+    'Banquets for the elderly and state examinations were held here too.',
+  '계단 한가운데 비스듬한 돌에 새가 새겨져 있어요.':
+    'Birds are carved on the sloping stone in the middle of the steps.',
+  '봉황이에요. 태평한 시대에 나타난다는 상상의 새예요. 임금의 가마가 이 돌 위로 지나갔어요.':
+    "They are phoenixes, imaginary birds said to appear in times of peace. The king's palanquin passed over this stone.",
+  문정전: 'Munjeongjeon Hall',
+  '명정전 바로 옆이에요.': 'It is right next to Myeongjeongjeon.',
+  '1762년 여름, 영조는 이 앞에서 아들 사도세자를 뒤주에 가두었어요. 훗날 영조는 지나쳤던 일을 뉘우쳤다고 해요.':
+    'In the summer of 1762, King Yeongjo shut his son, Crown Prince Sado, in a rice chest in front of this hall. He is said to have regretted it in later years.',
+  '일제강점기에 헐렸다가 1986년에 다시 지었어요.': 'It was torn down under Japanese rule and rebuilt in 1986.',
+  '명정전과 문정전은 바라보는 방향이 달라요. 문정전은 어느 쪽을 볼까요?':
+    'Myeongjeongjeon and Munjeongjeon face different ways. Which way does Munjeongjeon face?',
+  '남쪽이에요. 명정전은 동쪽을 봐요.': 'It faces south. Myeongjeongjeon faces east.',
+  통명전: 'Tongmyeongjeon Hall',
+  '빈양문을 지나 안쪽 끝까지 가세요.': 'Go through Binyangmun Gate to the far end.',
+  '왕비가 지내던 집이에요. 생활하던 건물 가운데 가장 으뜸이에요.':
+    'The queen lived here. It is the highest-ranking of the living quarters.',
+  '장희빈이 인현왕후를 저주하려고 이 둘레에 흉한 물건을 묻게 했다는 이야기가 전해요.':
+    'It is said that Jang Hui-bin had ugly objects buried around here to put a curse on Queen Inhyeon.',
+  '옆에는 돌난간을 두른 네모난 연못이 있어요.': 'Beside it is a square pond with a stone railing.',
+  '건물 뒤편에서 뚜껑을 덮은 우물을 찾아보세요.': 'Find a covered well behind the building.',
+  '‘열천’이라고 새긴 우물이에요. 찬 샘이라는 뜻이에요.': 'It is marked "Yeolcheon," which means "cold spring."',
+  '영춘헌과 집복헌': 'Yeongchunheon and Jipbokheon',
+  '양화당을 지나 동쪽으로 가면 나와요.': 'Pass Yanghwadang and walk east.',
+  '영춘헌은 정조가 지내던 소박한 집이에요. 비가 새도 크게 마음 쓰지 않았다고 전해요.':
+    'Yeongchunheon was the simple house where King Jeongjo lived. It is said that he did not much mind when the roof leaked.',
+  '1800년 여름, 정조는 이곳에서 세상을 떠났어요.': 'King Jeongjo died here in the summer of 1800.',
+  '옆에 붙은 집복헌도 찾아보세요. 누가 태어난 곳일까요?': 'Find Jipbokheon, which is joined to it. Who was born there?',
+  '사도세자와 순조예요. 정조의 아버지와 아들이 같은 집에서 태어났어요.':
+    "Crown Prince Sado and King Sunjo. Jeongjo's father and son were born in the same house.",
+  춘당지: 'Chundangji Pond',
+  '북쪽으로 숲길을 따라가면 연못이 나와요.': 'Follow the forest path north to the pond.',
+  '앞쪽의 큰 연못은 원래 논이었어요. 임금이 직접 쟁기를 잡고 풍년을 빌던 곳이에요.':
+    'The large pond in front was once rice fields. The king held a plow here himself and prayed for a good harvest.',
+  '일본이 이 논을 파서 연못으로 바꾸고, 창경궁에 동물원과 식물원을 만들었어요.':
+    'The Japanese dug up the fields to make a pond, and built a zoo and a botanical garden in Changgyeonggung.',
+  '연못이 두 개예요. 조선 시대부터 있던 춘당지는 어느 쪽일까요?':
+    'There are two ponds. Which one is the Chundangji of Joseon times?',
+  '뒤쪽의 작은 연못이에요.': 'The small one at the back.',
+  대온실: 'Grand Greenhouse',
+  '춘당지 북쪽 끝에 유리 건물이 보여요.': 'You will see a glass building at the north end of Chundangji.',
+  '1909년에 지은 우리나라 첫 서양식 온실이에요.': "Built in 1909, this was Korea's first Western-style greenhouse.",
+  '일본은 순종을 위로한다며 동물원과 함께 지었지만, 임금의 궁궐은 구경거리가 되고 말았어요.':
+    "The Japanese built it along with a zoo, saying it was to comfort Emperor Sunjong, but it turned the king's palace into a place for sightseeing.",
+  '지금은 우리나라에서 저절로 자라는 식물을 볼 수 있어요.': 'Today it shows plants that grow wild in Korea.',
+  '지붕 꼭대기에서 꽃무늬를 찾아보세요.': 'Find the flower pattern on the top of the roof.',
+  '황실의 무늬인 오얏꽃이에요. 창덕궁 인정전 지붕에도 같은 꽃이 있어요.':
+    'It is the plum blossom, the imperial emblem. The same flower is on the roof of Injeongjeon in Changdeokgung.',
+  덕수궁: 'Deoksugung Palace',
+  '한옥과 서양식 건물이 나란히 선 황제의 궁궐이에요.': 'Korean and Western buildings stand side by side.',
+  '원래 이름은 경운궁이에요. 고종이 대한제국의 황제로 지낸 궁궐이라서 한옥과 서양식 건물이 함께 있어요.':
+    'Its original name was Gyeongungung. Gojong lived here as emperor of the Korean Empire, so Korean and Western buildings stand together.',
+  '월요일에 쉬어요. 석조전 안은 예약해야 볼 수 있는 날이 많아요.':
+    'Closed on Mondays. On many days you need a reservation to go inside Seokjojeon.',
+  대한문: 'Daehanmun Gate',
+  '덕수궁의 정문이에요. 원래 이름은 대안문이었는데 1906년에 대한문으로 바꿨어요.':
+    'This is the main gate of Deoksugung. It was first called Daeanmun and was renamed Daehanmun in 1906.',
+  '처음에는 지금보다 33미터쯤 앞에 있었어요. 길을 넓히면서 뒤로 밀려났어요.':
+    'It once stood about 33 meters farther forward. It was moved back when the road was widened.',
+  '문 앞에서 이를 드러낸 돌짐승을 찾아보세요.': 'Find a stone animal baring its teeth in front of the gate.',
+  '서수라고 해요. 나쁜 기운을 쫓는 상서로운 동물이에요. 사진은 예전 모습이라 놓인 자리가 조금 다를 수 있어요.':
+    'It is a seosu, a lucky animal that drives away evil. The photo is an old one, so it may now sit in a slightly different place.',
+  광명문: 'Gwangmyeongmun Gate',
+  '금천교를 건너 오른쪽 앞에 보이는 문이에요.': 'Cross Geumcheongyo Bridge and look ahead to the right.',
+  '고종이 지내던 함녕전으로 들어가는 문이에요. 1919년 고종의 장례 때 관이 이 문으로 나갔어요.':
+    'This gate leads to Hamnyeongjeon, where Gojong lived. His coffin left through it at his funeral in 1919.',
+  '일제강점기에 엉뚱한 곳으로 옮겨져서, 종과 물시계를 보관하는 곳으로 쓰였어요. 2018년에야 제자리로 돌아왔어요.':
+    'Under Japanese rule it was moved to the wrong place and used to house a bell and a water clock. It returned to its original spot only in 2018.',
+  '문 사이로 똑바로 보이는 건물은 무엇일까요?': 'Which building do you see straight through the gate?',
+  '함녕전이에요. 이제 문을 지나 들어가 보세요.': 'It is Hamnyeongjeon. Now go through the gate.',
+  함녕전: 'Hamnyeongjeon Hall',
+  '광명문을 지나면 바로 앞이에요.': 'It is straight ahead after Gwangmyeongmun.',
+  '고종이 잠을 자고 지내던 집이에요.': 'Gojong lived and slept here.',
+  '1904년, 이 집에서 시작된 불이 덕수궁을 거의 다 태웠다고 해요.':
+    'In 1904, a fire that started here is said to have burned down most of Deoksugung.',
+  '고종은 1919년 1월 여기서 세상을 떠났어요. 그 슬픔은 3·1 운동이 온 나라로 퍼지는 계기가 되었어요.':
+    'Gojong died here in January 1919. The grief helped spread the March First Independence Movement across the country.',
+  '건물 아래쪽에서 방을 데우던 아궁이를 찾아보세요.': 'Find the firebox used to heat the rooms, low on the building.',
+  '나무 창살로 막아 둔 곳이에요.': 'It is the part closed off with a wooden lattice.',
+  정관헌: 'Jeonggwanheon Pavilion',
+  '함녕전 뒤쪽 언덕에 있어요.': 'It is on the hill behind Hamnyeongjeon.',
+  '고종이 쉬면서 손님을 맞던 곳이에요. 커피를 마시고 음악을 들었다고 전해요.':
+    'Gojong rested and received guests here. It is said that he drank coffee and listened to music.',
+  '서양식 건물인데 장식은 우리 무늬예요. 이름은 조용히 바라보는 집이라는 뜻이에요.':
+    'The building is Western in style, but its decorations are Korean. Its name means "a house for quiet contemplation."',
+  '초록색 기둥 위쪽에서 박쥐를 찾아보세요.': 'Find the bats near the top of the green pillars.',
+  '박쥐는 복을 뜻해요. 난간에는 소나무와 사슴도 있어요.':
+    'Bats stand for good fortune. There are pine trees and deer on the railing too.',
+  석어당: 'Seogeodang Hall',
+  '언덕을 내려와 서쪽으로 가세요.': 'Come down the hill and walk west.',
+  '옛날 임금이 머문 집이라는 뜻이에요. 임진왜란 때 피란에서 돌아온 선조가 여기서 지냈어요.':
+    'Its name means "the house where a king once stayed." King Seonjo lived here when he returned from fleeing the 1592 invasion.',
+  '광해군 때는 인목대비가 갇혀 지낸 곳이기도 해요. 지금 건물은 1904년에 불탄 뒤 다시 지은 거예요.':
+    'Queen Dowager Inmok was confined here under King Gwanghaegun. The present building was rebuilt after the fire of 1904.',
+  '덕수궁의 다른 한옥과 다른 점 두 가지를 찾아보세요.':
+    'Find two things that make it different from the other Korean-style buildings in Deoksugung.',
+  '단청을 칠하지 않았고, 2층이에요.': 'It has no dancheong paint, and it has two stories.',
+  중화전: 'Junghwajeon Hall',
+  '석어당 바로 앞쪽의 큰 건물이에요.': 'It is the large building just in front of Seogeodang.',
+  '덕수궁에서 가장 중요한 건물이에요. 황제가 신하와 외국 사신을 만났어요.':
+    'This is the most important building in Deoksugung. The emperor met his officials and foreign envoys here.',
+  '처음에는 2층 지붕이었는데, 1904년에 불탄 뒤 지금처럼 1층으로 다시 지었어요.':
+    'It first had a two-story roof but was rebuilt with a single one after the fire of 1904.',
+  '천장에는 발톱이 다섯 개인 황금 용 두 마리가 있어요. 황제를 나타내는 용이에요.':
+    'On the ceiling are two golden dragons with five claws. They stand for the emperor.',
+  '문과 창의 색을 다른 궁궐과 비교해 보세요.': 'Compare the color of the doors and windows with other palaces.',
+  '황금색이에요. 대한제국이 황제의 나라라는 뜻을 담았어요.':
+    'They are golden yellow, showing that the Korean Empire was a nation with an emperor.',
+  석조전: 'Seokjojeon Hall',
+  '중화전 서쪽에 돌로 지은 건물이 보여요.': 'West of Junghwajeon you will see a stone building.',
+  '나무 대신 돌로 지은 서양식 궁궐이에요.': 'This is a Western-style palace building made of stone instead of wood.',
+  '1900년에 짓기 시작해 1910년에 다 지었어요. 그해 나라를 빼앗겨서, 대한제국은 이 집을 거의 쓰지 못했어요.':
+    'Work began in 1900 and ended in 1910. Korea lost its independence that year, so the Korean Empire hardly used it.',
+  '광복 뒤에는 미국과 소련이 한반도의 앞날을 의논한 회의가 여기서 열렸어요.':
+    'After liberation, the United States and the Soviet Union met here to discuss the future of Korea.',
+  '정면의 세모 지붕 안에 새긴 무늬를 찾아보세요.': 'Find the emblem inside the triangle above the front.',
+  '대한제국 황실의 꽃, 오얏꽃이에요.': 'It is the plum blossom, the flower of the imperial family.',
+  중명전: 'Jungmyeongjeon Hall',
+  '덕수궁을 나와 돌담길을 따라 정동 쪽으로 걸어가세요.':
+    'Leave Deoksugung and follow the stone wall road toward Jeong-dong.',
+  '황실 도서관으로 쓰던 벽돌집이에요. 1904년 덕수궁에 큰불이 난 뒤 고종이 여기서 지냈어요.':
+    'This brick building was used as the imperial library. Gojong lived here after the great fire of 1904.',
+  '1905년, 일본은 대한제국의 외교권을 빼앗는 을사늑약을 이곳에서 억지로 맺게 했어요.':
+    "In 1905, Japan forced the Eulsa Treaty here, taking away Korea's right to conduct its own diplomacy.",
+  '고종은 이 조약의 부당함을 알리려고 네덜란드 헤이그에 특사를 보냈어요.':
+    'Gojong sent envoys to The Hague in the Netherlands to tell the world that the treaty was unjust.',
+  '건물 앞면에 똑같은 모양이 줄지어 있어요. 어떤 모양일까요?':
+    'The same shape repeats along the front of the building. What shape is it?',
+  '둥근 아치예요. 아치 안쪽으로 베란다가 있는 서양식 건물이에요.':
+    'Round arches. It is a Western-style building with a veranda behind the arches.',
+  종묘: 'Jongmyo Shrine',
+  '왕과 왕비를 모신 고요한 사당을 걸어요.': 'Walk through the quiet shrine of kings and queens.',
+  '조선의 왕과 왕비에게 제사를 지내는 사당이에요. 제사와 음악이 지금까지 이어지고, 유네스코 세계유산이에요.':
+    'This shrine honors the kings and queens of Joseon. Its rites and music continue to this day, and it is a UNESCO World Heritage Site.',
+  '화요일에 쉬어요. 평일에는 정해진 시간에 해설사와 함께 들어가는 날이 많아요.':
+    'Closed on Tuesdays. On many weekdays you enter at set times with a guide.',
+  외대문: 'Oedaemun Gate',
+  '종묘의 정문이에요. 화려한 궁궐 문과 달리 수수해요.':
+    'This is the main gate of Jongmyo. It is plain, unlike the colorful palace gates.',
+  '가운데 칸은 평소에 닫아 두었다가 제사 때 열어서 조상의 혼을 맞았어요.':
+    'The middle bay was usually kept closed and was opened for rites to welcome the spirits of the ancestors.',
+  '문 위쪽을 보세요. 무엇이 줄지어 꽂혀 있을까요?': 'Look above the doors. What stands there in a row?',
+  '화살처럼 뾰족한 붉은 나무 살이에요. 홍살이라고 하는데, 나쁜 기운을 막아요.':
+    'Red wooden spikes, pointed like arrows. They are called hongsal and keep evil away.',
+  '세 갈래 돌길': 'Three-Lane Stone Path',
+  '문을 들어서면 바로 시작돼요.': 'It begins as soon as you enter the gate.',
+  '가운데는 조상의 혼이 다니는 길이에요. 신로라고 해요.':
+    'The middle lane is for the spirits of the ancestors. It is called the spirit path.',
+  '동쪽은 임금이, 서쪽은 세자가 걷던 길이에요. 신하들은 길 옆으로 걸었어요.':
+    'The king walked on the east lane and the crown prince on the west. Officials walked beside the path.',
+  '가운데 길은 밟지 않고 옆으로 걸어 주세요.': 'Please walk beside the middle lane, not on it.',
+  '세 길 가운데 어느 길이 조금 더 높을까요?': 'Which of the three lanes is a little higher?',
+  '가운데 길이에요. 이 길은 정전과 영녕전의 문까지 이어져요.':
+    'The middle one. It leads to the gates of Jeongjeon and Yeongnyeongjeon.',
+  '공민왕 신당': 'Shrine of King Gongmin',
+  '오른쪽 망묘루 옆에 있는 작은 집이에요.': 'It is the small building next to Mangmyoru on the right.',
+  '조선 왕실의 사당에 고려의 공민왕을 모셨어요.':
+    'King Gongmin of Goryeo is honored here, in the shrine of the Joseon royal family.',
+  '종묘를 지을 때 함께 세웠다고 전하지만, 왜 모셨는지는 기록이 없어서 분명하지 않아요.':
+    'It is said to have been built along with Jongmyo, but there is no record that clearly explains why he is honored here.',
+  '안에는 공민왕과 아내 노국대장공주가 나란히 앉은 그림이 있어요.':
+    'Inside is a painting of King Gongmin and his wife, Princess Noguk, sitting side by side.',
+  '문이 열려 있으면 안쪽 벽에서 말 그림을 찾아보세요.':
+    'If the door is open, look for paintings of horses on the inner walls.',
+  '공민왕이 그렸다고 전하는 그림이에요.': 'They are said to have been painted by King Gongmin.',
+  재궁: 'Jaegung',
+  '돌길을 따라가면 담장을 두른 집이 나와요.': 'Follow the stone path to a group of walled buildings.',
+  '임금과 세자가 제사 전날 와서 몸과 마음을 가다듬던 곳이에요.':
+    'The king and crown prince came here the day before a rite to prepare body and mind.',
+  '제사 이레 전부터는 음악을 듣지 않고 문병도 가지 않았어요. 사흘 전부터는 제사 일만 했어요.':
+    'From seven days before, they did not listen to music or visit the sick. From three days before, they attended only to the rite.',
+  '물을 담아 두는 큰 그릇을 찾아보세요.': 'Find a large vessel for holding water.',
+  '드므예요. 불귀신이 물에 비친 제 얼굴을 보고 놀라 달아난다는 이야기가 있어요.':
+    'It is a deumeu. The story goes that the fire spirit sees its own face in the water and runs away in fright.',
+  전사청: 'Jeonsacheong',
+  '정전 쪽으로 더 걸어가세요.': 'Walk on toward Jeongjeon.',
+  '제사 음식을 만들던 부엌이에요. 마당을 네모나게 둘러싸고 있어요.':
+    'Food for the rites was made in this kitchen. Its buildings surround a square yard.',
+  '가까이에 제사에 쓸 물을 긷던 우물도 있어요. 물을 깨끗하게 지키려고 우물에도 담장을 둘렀어요.':
+    'Nearby is the well that supplied water for the rites. It has its own wall to keep the water clean.',
+  '마당에서 음식을 찧던 돌절구를 찾아보세요.': 'Find the stone mortars used to pound food in the yard.',
+  '모두 네 개예요. 음식을 익히던 아궁이도 남아 있어요.':
+    'There are four. The fireboxes used for cooking are still here too.',
+  정전: 'Jeongjeon Hall',
+  '전사청 옆 동문으로 들어가세요.': 'Go in through the east gate beside Jeonsacheong.',
+  '왕과 왕비 마흔아홉 분의 신주를 모신 곳이에요. 똑같은 방이 열아홉 개 이어져요.':
+    'The spirit tablets of 49 kings and queens are kept here, in a row of 19 identical rooms.',
+  '모실 분이 늘 때마다 옆으로 이어 지어서, 우리나라 옛 나무 건물 가운데 가장 길어요.':
+    "It was extended sideways as more were added, making it the longest of Korea's old wooden buildings.",
+  '5년 동안 고친 뒤 2025년 4월에 다시 문을 열었어요.': 'It reopened in April 2025 after five years of repairs.',
+  '지붕을 끝까지 따라가 보세요. 양쪽 끝에서 어떻게 달라질까요?':
+    'Follow the roof all the way along. How does it change at the ends?',
+  '가운데가 가장 높고, 양쪽 끝은 한 단 낮아져요.': 'It is highest in the middle and drops one step at each end.',
+  영녕전: 'Yeongnyeongjeon Hall',
+  '정전 서쪽으로 나와 걸어가세요.': 'Leave Jeongjeon on the west side and walk on.',
+  '정전에 자리가 모자라서 1421년에 따로 지은 사당이에요.':
+    'This separate shrine was built in 1421 because Jeongjeon had run out of room.',
+  '가운데 네 방에는 태조의 윗대 네 분을 모셨어요. 조선을 세우기 전의 조상들이에요.':
+    'The middle four rooms are for four generations of ancestors of King Taejo, from before Joseon was founded.',
+  '정종과 단종처럼 정전에 계속 모시지 못한 왕들도 여기 있어요.':
+    'Kings who could not remain in Jeongjeon, such as Jeongjong and Danjong, are here too.',
+  '정전과 지붕을 비교해 보세요. 어디가 가장 높을까요?': 'Compare the roof with that of Jeongjeon. Where is it highest?',
+  '가운데 네 방이에요. 태조의 윗대 네 분을 모신 곳이라 더 높게 꾸몄어요.':
+    "Above the middle four rooms. They are for Taejo's ancestors, so they were built higher.",
 };
 
 export default content;

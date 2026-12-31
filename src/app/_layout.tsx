@@ -197,6 +197,20 @@ const Layout = () => {
                 }}
               />
               <Stack.Screen
+                name="palaces/[id]"
+                options={{
+                  ...headerOptions,
+                  title: t('궁궐 산책'),
+                }}
+              />
+              <Stack.Screen
+                name="palaces/walk"
+                options={{
+                  ...headerOptions,
+                  title: t('궁궐 산책'),
+                }}
+              />
+              <Stack.Screen
                 name="curated/[id]"
                 options={{
                   ...headerOptions,

@@ -239,6 +239,11 @@ export interface QuizState {
   days: Record<string, QuizDay>;
   loaded: boolean;
 }
+export interface PalacesState {
+  /** 궁궐 산책에서 찾은 것. 키는 궁궐 id, 값은 장소 id(constants/palaces) */
+  found: Record<string, string[]>;
+  loaded: boolean;
+}
 /** 국가유산청의 영어 정보. 영어가 아직 없는 값은 빈 글이다. */
 export interface HeritageEnglish {
   name: string;

@@ -559,8 +559,8 @@ const en = {
   'Heritage Road는 국보·보물·사적·명승·천연기념물 등 국가유산 정보를 공공데이터로 정리해 보여주고, 가까운 국가유산을 찾아 저장할 수 있는 앱입니다.':
     "Heritage Road uses public data to introduce Korea's National Treasures, Treasures, Historic Sites, Scenic Sites and Natural Monuments, and helps you find and save heritage sites near you. English names and descriptions come from the Korea Heritage Service. A few recent names, the stories and the screens were translated for this app.",
   '개인정보 처리방침': 'Privacy',
-  "이 앱은 회원가입을 받지 않으며 이름, 전화번호, 이메일, 현재 위치와 같은 개인정보를 서버에 저장하지 않습니다. 검색 기록, 저장한 국가유산 목록, 만든 코스, 방문 도장은 사용자의 기기 내부 저장소에만 저장되며, 앱에서 삭제할 수 있습니다. '이야기 속으로', '이번 주 미션', '국보 퀴즈'의 기록도 기기에만 저장되며, 앱을 삭제하면 지워집니다.":
-    "There is no sign-up, and the app does not store personal information such as your name, phone number, email or location on a server. Your search history, saved places, routes and visit stamps are kept only on your device, and you can delete them in the app. Records of Step into the Story, This Week's Missions and the Treasure Quiz are also kept only on your device and are erased when you delete the app.",
+  "이 앱은 회원가입을 받지 않으며 이름, 전화번호, 이메일, 현재 위치와 같은 개인정보를 서버에 저장하지 않습니다. 검색 기록, 저장한 국가유산 목록, 만든 코스, 방문 도장은 사용자의 기기 내부 저장소에만 저장되며, 앱에서 삭제할 수 있습니다. '이야기 속으로', '이번 주 미션', '국보 퀴즈', '궁궐 산책'의 기록도 기기에만 저장되며, 앱을 삭제하면 지워집니다.":
+    "There is no sign-up, and the app does not store personal information such as your name, phone number, email or location on a server. Your search history, saved places, routes and visit stamps are kept only on your device, and you can delete them in the app. Records of Step into the Story, This Week's Missions, the Treasure Quiz and Palace Walks are also kept only on your device and are erased when you delete the app.",
   "'내 주변 국가유산'을 보거나 '시간에 맞춘 코스'를 만들거나 코스를 따라가거나 '이야기 속으로'를 걸으며 하거나 방문 도장을 찍을 때만 앱 사용 중 위치 권한을 요청합니다. 현재 위치는 기기 안에서 국가유산까지의 거리를 계산하고 가까운 곳을 묶어 코스를 만드는 데만 쓰이며 서버로 전송되거나 저장되지 않습니다. 위치 권한을 허용하지 않아도 지역을 직접 골라 국가유산을 둘러볼 수 있습니다. 지도는 플랫폼의 기본 지도 기능(iOS에서는 Apple Maps)을 사용합니다.":
     'The app asks for your location while in use only when you look at heritage sites nearby, make a route for your time, follow a route, play Step into the Story on location or collect a visit stamp. Your location is used only on your device to measure distances to heritage sites and to group nearby places into a route. It is never sent to or stored on a server. You can also choose a region and explore without allowing location access. Maps use the built-in maps of your platform (Apple Maps on iOS).',
   "'오늘의 국보' 알림은 사용자가 켰을 때만 휴대폰 안에서 예약되며, 알림을 위해 서버로 보내는 정보는 없습니다.":
@@ -652,8 +652,8 @@ const en = {
   '새 휴대폰으로 옮기거나 파일로 보관해요': 'Move to a new phone or keep a file',
   '지금 이 휴대폰의 기록': 'On This Phone',
   '방문 도장': 'Visit Stamps',
-  '프로필과 이야기·미션 도장, 퀴즈 기록도 함께 담겨요. 앱을 지우면 기록도 사라지니 가끔 백업해 두세요.':
-    'Your profile, story and mission stamps, and quiz results are included too. Deleting the app erases your records, so back up from time to time.',
+  '프로필과 이야기·미션 도장, 퀴즈와 궁궐 산책 기록도 함께 담겨요. 앱을 지우면 기록도 사라지니 가끔 백업해 두세요.':
+    'Your profile, story and mission stamps, quiz results and palace walks are included too. Deleting the app erases your records, so back up from time to time.',
   '백업 파일 만들기': 'Create Backup File',
   "공유 창에서 '파일에 저장'을 고르거나 나에게 보내 두세요. 파일에는 일기와 사진이 들어 있으니 다른 사람에게 보내지 않도록 주의해 주세요.":
     "Choose 'Save to Files' or send the file to yourself. It contains your diary and photos, so be careful not to send it to someone else.",
@@ -677,6 +677,27 @@ const en = {
   "이름이 'heritage-road'로 시작하는 파일을 골라 주세요.": "Choose a file whose name starts with 'heritage-road'.",
   '프로필의 별명과 사진, 방문 일기의 글과 사진도 기기에만 저장되며 서버로 전송되지 않습니다. 사진은 사용자가 직접 고르거나 찍은 것만 쓰고, 앨범의 다른 사진은 읽지 않습니다. 백업 파일은 기기 안에서 만들어지며 사용자가 고른 곳에만 저장되거나 전달됩니다.':
     'Your profile nickname and photo and the notes and photos in your visit diary are also kept only on your device and are never sent to a server. The app uses only the photos you choose or take and does not read other photos in your album. Backup files are created on your device and are saved or sent only where you choose.',
+
+  // 궁궐 산책
+  '궁궐 산책': 'Palace Walks',
+  '궁궐 산책 · {name}': 'Palace Walk · {name}',
+  '{total}곳 중 {count}곳에서 찾았어요': 'Found {count} of {total}',
+  '해설을 들으며 {count}곳을 걸어 보세요': 'Walk to {count} spots with an audio guide',
+  '해설을 듣고, 숨은 것도 찾아보세요': 'Listen to the guide and look for hidden details',
+  '{total}곳 중 {index}번째': 'Stop {index} of {total}',
+  찾아보세요: 'Can you find it?',
+  '힌트 보기': 'Show hint',
+  찾았어요: 'Found it',
+  '모두 찾았어요!': 'You found them all!',
+  '걷는 순서': 'Walking order',
+  '산책 시작하기': 'Start walking',
+  '이어서 걷기': 'Continue walking',
+  '다시 걷기': 'Walk again',
+  '산책 마치기': 'Finish',
+  '관람 시간과 예약 확인하기': 'Check hours and reservations',
+  '궁궐을 찾을 수 없어요.': 'Palace not found.',
+  '국가유산청의 궁궐 해설을 바탕으로 쉽게 풀어 썼어요. 사진도 국가유산청 자료예요. 공사나 행사로 볼 수 없는 곳이 있을 수 있어요.':
+    'Written in plain language from the palace guides of the Korea Heritage Service, which also provided the photos. Some spots may be closed for repairs or events.',
 } satisfies Record<string, string | { one: string; other: string }>;
 
 export default en;

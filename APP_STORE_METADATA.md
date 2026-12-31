@@ -23,6 +23,7 @@ Heritage Road는 한국의 국가유산을 더 쉽게 탐색하고 여행 동선
 - 이야기 속으로: 선덕여왕이 되어 경주를, 정조가 되어 수원 화성을 걸으며 수수께끼를 풀고 기념 도장 받기 (집에서도 가능)
 - 이순신의 바다: 이순신이 되어 여수에서 거북선을 띄우고 바다를 지키는 이야기 (1.4.0부터)
 - 국보 퀴즈: 사진을 보고 이름, 시대, 지역을 맞히는 하루 다섯 문제 (1.4.0부터)
+- 궁궐 산책: 네 궁궐과 종묘를 해설을 들으며 걷고, 숨은 용과 돌짐승 찾기 (1.4.0부터)
 - 이번 주 미션: 매주 바뀌는 미션 3개, 2개만 마쳐도 주간 도장 받기
 - 숨은 이야기: 선덕여왕, 정조, 이순신 등 여러 국가유산에 얽힌 사람들의 이야기
 - 추천 국보로드: 경주, 서울 궁궐, 백제 왕도 등 미리 골라 둔 여행 코스
@@ -45,6 +46,7 @@ Heritage Road는 공공데이터를 기반으로 국가유산 정보를 제공�
 • 영어 지원: 휴대폰 언어에 맞춰 한국어나 영어로 볼 수 있어요. '내 기록 > 앱 정보'에서 언어를 바꿀 수도 있어요.
 • 이순신의 바다: '이야기 속으로'에 새 이야기가 나왔어요. 이순신이 되어 여수의 바다를 지켜 보세요.
 • 국보 퀴즈: 사진을 보고 이름과 시대, 지역을 맞혀 보세요. 매일 새로운 다섯 문제가 나와요.
+• 궁궐 산책: 경복궁, 창덕궁, 창경궁, 덕수궁, 종묘를 해설을 들으며 걸어 보세요. 곳곳에 숨은 용과 돌짐승, 꽃무늬도 찾아보세요.
 • 방문 일기: 다녀온 곳마다 사진 한 장과 짧은 글을 남겨 보세요. 날짜순으로 다시 볼 수 있어요.
 • 내 프로필: 별명과 사진, 직접 그린 유산 그림으로 나를 꾸며 보세요. 도장을 모으면 칭호가 바뀌고, 방문 지도를 공유할 때 함께 나와요.
 • 기록 백업: 도장, 일기, 코스를 파일 하나로 보관하고 새 휴대폰에서 불러올 수 있어요.
@@ -133,6 +135,7 @@ The app is now available in English. It follows the device language (Korean on K
 - Visit diary: "내 기록" > "방문 일기" (Visit Diary). One photo and a note of up to 200 characters for each place with a visit stamp. A stamp is needed first; see "Visit stamps" below for a location to simulate.
 - Backup: "내 기록" > "기록 백업" (Backup). "백업 파일 만들기" (Create Backup File) makes a JSON file on the device and opens the share sheet. "백업 파일 고르기" (Choose Backup File) adds the records in the file; nothing already on the device is deleted.
 - Quiz: on the home screen, tap "국보 퀴즈" (Treasure Quiz). Five multiple-choice questions a day about National Treasures, the same for everyone. No prizes, rankings, or accounts. A new set appears at midnight, device time. Results stay on the device.
+- Palace walks: in the "둘러보기" (Explore) tab, open a card under "궁궐 산책" (Palace Walks), then "산책 시작하기" (Start walking). Short guides to 42 spots in four palaces and Jongmyo Shrine in Seoul can be read or listened to. Each spot has something to look for, with a hint and a "찾았어요" (Found it) button. No location is used and nothing is checked; it can be tried anywhere. Texts are based on, and photos come from, open data of the Korea Heritage Service.
 - New story: under "이야기 속으로" (Step into the Story), a third story, "이순신의 바다" (The Sea of Yi Sun-sin), set in Yeosu. It works the same way as the two stories described in item 5 below, and can be played at home.
 - Photos and camera: a photo is chosen with the system photo picker, so the app does not ask for access to the library. Camera permission is asked only when the user taps "사진 찍기" (Take Photo). Photos stay on the device and are never uploaded.
 
