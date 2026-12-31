@@ -527,6 +527,28 @@ const en = {
   '더 깊이 알고 싶다면': 'Want to Know More?',
   '기념 도장, {title}, {name}': 'Story stamp, {title}, {name}',
 
+  // 국보 퀴즈
+  '국보 퀴즈': 'Treasure Quiz',
+  '국보 퀴즈 · {count}일 연속': 'Treasure Quiz · {count}-day streak',
+  '사진을 보고 오늘의 다섯 문제를 풀어 보세요': 'Five photo questions for today',
+  '오늘은 {total}문제 중 {score}문제를 맞혔어요': 'You got {score} of {total} right today',
+  '이 국보의 이름은 무엇일까요?': 'What is this National Treasure called?',
+  '어느 시대의 국보일까요?': 'Which period is it from?',
+  '이 국보는 어디에 있을까요?': 'Where is this National Treasure?',
+  '{count}문제 중 {index}번째': 'Question {index} of {count}',
+  '아쉬워요. 정답: {answer}': 'Not quite. Answer: {answer}',
+  '결과 보기': 'See Results',
+  '{total}문제 중 {score}문제를 맞혔어요': 'You got {score} of {total} right',
+  '모두 맞혔어요! 국보 박사예요': 'All correct! You really know your treasures',
+  '잘했어요! 조금만 더 하면 만점이에요': "Well done! You're close to a perfect score",
+  '괜찮아요. 오늘 새로 알게 된 국보가 늘었어요': "That's okay. You met some new treasures today",
+  '{count}일 연속으로 풀었어요': '{count} days in a row',
+  '내일 새로운 다섯 문제가 나와요.': 'Five new questions arrive tomorrow.',
+  '오늘 나온 국보': "Today's Treasures",
+  '맞힌 문제': 'Correct',
+  '틀린 문제': 'Incorrect',
+  '{count}문제 남았어요': { one: '{count} question left', other: '{count} questions left' },
+
   // 앱 정보
   언어: 'Language',
   '언어를 바꿨어요': 'Language changed',
@@ -537,8 +559,8 @@ const en = {
   'Heritage Road는 국보·보물·사적·명승·천연기념물 등 국가유산 정보를 공공데이터로 정리해 보여주고, 가까운 국가유산을 찾아 저장할 수 있는 앱입니다.':
     "Heritage Road uses public data to introduce Korea's National Treasures, Treasures, Historic Sites, Scenic Sites and Natural Monuments, and helps you find and save heritage sites near you. English names and descriptions come from the Korea Heritage Service. A few recent names, the stories and the screens were translated for this app.",
   '개인정보 처리방침': 'Privacy',
-  "이 앱은 회원가입을 받지 않으며 이름, 전화번호, 이메일, 현재 위치와 같은 개인정보를 서버에 저장하지 않습니다. 검색 기록, 저장한 국가유산 목록, 만든 코스, 방문 도장은 사용자의 기기 내부 저장소에만 저장되며, 앱에서 삭제할 수 있습니다. '이야기 속으로'와 '이번 주 미션'의 기록도 기기에만 저장되며, 앱을 삭제하면 지워집니다.":
-    "There is no sign-up, and the app does not store personal information such as your name, phone number, email or location on a server. Your search history, saved places, routes and visit stamps are kept only on your device, and you can delete them in the app. Records of Step into the Story and This Week's Missions are also kept only on your device and are erased when you delete the app.",
+  "이 앱은 회원가입을 받지 않으며 이름, 전화번호, 이메일, 현재 위치와 같은 개인정보를 서버에 저장하지 않습니다. 검색 기록, 저장한 국가유산 목록, 만든 코스, 방문 도장은 사용자의 기기 내부 저장소에만 저장되며, 앱에서 삭제할 수 있습니다. '이야기 속으로', '이번 주 미션', '국보 퀴즈'의 기록도 기기에만 저장되며, 앱을 삭제하면 지워집니다.":
+    "There is no sign-up, and the app does not store personal information such as your name, phone number, email or location on a server. Your search history, saved places, routes and visit stamps are kept only on your device, and you can delete them in the app. Records of Step into the Story, This Week's Missions and the Treasure Quiz are also kept only on your device and are erased when you delete the app.",
   "'내 주변 국가유산'을 보거나 '시간에 맞춘 코스'를 만들거나 코스를 따라가거나 '이야기 속으로'를 걸으며 하거나 방문 도장을 찍을 때만 앱 사용 중 위치 권한을 요청합니다. 현재 위치는 기기 안에서 국가유산까지의 거리를 계산하고 가까운 곳을 묶어 코스를 만드는 데만 쓰이며 서버로 전송되거나 저장되지 않습니다. 위치 권한을 허용하지 않아도 지역을 직접 골라 국가유산을 둘러볼 수 있습니다. 지도는 플랫폼의 기본 지도 기능(iOS에서는 Apple Maps)을 사용합니다.":
     'The app asks for your location while in use only when you look at heritage sites nearby, make a route for your time, follow a route, play Step into the Story on location or collect a visit stamp. Your location is used only on your device to measure distances to heritage sites and to group nearby places into a route. It is never sent to or stored on a server. You can also choose a region and explore without allowing location access. Maps use the built-in maps of your platform (Apple Maps on iOS).',
   "'오늘의 국보' 알림은 사용자가 켰을 때만 휴대폰 안에서 예약되며, 알림을 위해 서버로 보내는 정보는 없습니다.":
@@ -630,8 +652,8 @@ const en = {
   '새 휴대폰으로 옮기거나 파일로 보관해요': 'Move to a new phone or keep a file',
   '지금 이 휴대폰의 기록': 'On This Phone',
   '방문 도장': 'Visit Stamps',
-  '프로필과 이야기·미션 도장도 함께 담겨요. 앱을 지우면 기록도 사라지니 가끔 백업해 두세요.':
-    'Your profile and your story and mission stamps are included too. Deleting the app erases your records, so back up from time to time.',
+  '프로필과 이야기·미션 도장, 퀴즈 기록도 함께 담겨요. 앱을 지우면 기록도 사라지니 가끔 백업해 두세요.':
+    'Your profile, story and mission stamps, and quiz results are included too. Deleting the app erases your records, so back up from time to time.',
   '백업 파일 만들기': 'Create Backup File',
   "공유 창에서 '파일에 저장'을 고르거나 나에게 보내 두세요. 파일에는 일기와 사진이 들어 있으니 다른 사람에게 보내지 않도록 주의해 주세요.":
     "Choose 'Save to Files' or send the file to yourself. It contains your diary and photos, so be careful not to send it to someone else.",

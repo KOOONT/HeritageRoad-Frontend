@@ -21,6 +21,7 @@ const KOREAN_DATA = [
   'src/i18n/heritage.ts',
   'src/utils/coursePlan.ts',
   'src/utils/narration.ts',
+  'src/utils/quiz.ts',
   'src/utils/region.ts',
   'src/utils/todayHeritage.ts',
   'src/utils/visit.ts',

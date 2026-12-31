@@ -13,10 +13,13 @@ import TodayTile from '../../components/home/TodayTile';
 import QuestCards from '../../components/quests/QuestCards';
 import StoryCards from '../../components/stories/StoryCards';
 import { QUESTS } from '../../constants/quests';
+import { QUIZ_LENGTH } from '../../constants/quiz';
 import { useRoadGuide } from '../../hooks/guide/useRoadGuide';
 import { useMissions } from '../../hooks/missions/useMissions';
 import { useQuests } from '../../hooks/quests/useQuests';
+import { useQuiz } from '../../hooks/quiz/useQuiz';
 import { useToday } from '../../hooks/today/useToday';
+import { quizStreak } from '../../utils/quizStreak';
 import { treasureOfDay } from '../../utils/todayHeritage';
 import { t } from '../../i18n';
 import { heritageName } from '../../i18n/heritage';
@@ -31,6 +34,10 @@ const Index = () => {
   const nextStop = guide?.stops[guide.index];
   const { progress } = useQuests();
   const { theme: missionTheme, missions, doneCount } = useMissions();
+  const { days: quizDays } = useQuiz();
+  const quiz = quizDays[day];
+  const quizLeft = QUIZ_LENGTH - (quiz?.picks.length ?? 0);
+  const streak = quizStreak(quizDays, day);
   // 걸으며 하는 이야기만 위쪽에 보여준다. 밖에서 휴대폰을 꺼냈을 때 바로 이어갈 수 있게 하려는 것이다.
   const walking = QUESTS.find((quest) => progress[quest.id]?.mode === 'walk');
   const walkingChapter = walking?.chapters[progress[walking.id].chapter];
@@ -94,6 +101,19 @@ const Index = () => {
           }
           text={doneCount === missions.length ? t('모두 마쳤어요!') : missionTheme.title}
           onPress={() => router.push('/missions')}
+        />
+        <TodayTile
+          icon="help-circle"
+          color={theme.colors.primary}
+          title={streak > 1 ? t('국보 퀴즈 · {count}일 연속', { count: streak }) : t('국보 퀴즈')}
+          text={
+            quizLeft === 0
+              ? t('오늘은 {total}문제 중 {score}문제를 맞혔어요', { total: QUIZ_LENGTH, score: quiz.score })
+              : quiz
+                ? t('{count}문제 남았어요', { count: quizLeft })
+                : t('사진을 보고 오늘의 다섯 문제를 풀어 보세요')
+          }
+          onPress={() => router.push('/quiz')}
         />
       </View>
       <TitleContainer title={t('이야기 속으로')} titleSize={18} />
