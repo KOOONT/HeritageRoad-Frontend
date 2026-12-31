@@ -24,19 +24,23 @@ Heritage Road는 한국의 국가유산을 더 쉽게 탐색하고 여행 동선
 - 이번 주 미션: 매주 바뀌는 미션 3개, 2개만 마쳐도 주간 도장 받기
 - 숨은 이야기: 선덕여왕, 정조, 이순신 등 여러 국가유산에 얽힌 사람들의 이야기
 - 추천 국보로드: 경주, 서울 궁궐, 백제 왕도 등 미리 골라 둔 여행 코스
+- 시간에 맞춘 코스: 2시간, 반나절, 하루 중에 고르면 가까운 국가유산을 묶어 코스 만들기
 - 코스 따라가기: 다음 장소까지 남은 거리를 보며 순서대로 둘러보기
 - 국보 도장첩: 다녀온 곳에서 방문 도장 찍기, 종류별·지역별 기록
+- 방문 지도: 다녀온 시도를 색으로 채우고 이미지로 공유하기
 - 시대별 둘러보기: 선사시대부터 근대까지 시대별 국보·보물·사적 보기
 - 오늘의 국보: 하루에 하나씩 만나는 국보와 매일 알림
 - 해설 듣기: 국가유산 소개 글을 소리로 듣기
 - 지도 기반 위치 확인과 길찾기
 - 검색과 전체보기로 원하는 국가유산 탐색
 
-Heritage Road는 공공데이터를 기반으로 국가유산 정보를 제공합니다. 일부 이미지와 위치 정보는 제공 기관의 데이터 상태에 따라 표시 여부가 달라질 수 있습니다. 현재 위치는 기기 안에서 거리 계산에만 쓰이며 서버로 전송되지 않습니다.
+Heritage Road는 공공데이터를 기반으로 국가유산 정보를 제공합니다. 일부 이미지와 위치 정보는 제공 기관의 데이터 상태에 따라 표시 여부가 달라질 수 있습니다. 현재 위치는 기기 안에서 거리 계산과 코스 만들기에만 쓰이며 서버로 전송되지 않습니다.
 
 ## What's New (1.3.0)
 • 새로워진 화면: 아래쪽 탭으로 홈, 내 주변, 둘러보기, 내 기록을 바로 오갈 수 있어요.
 • 이야기 속으로: 선덕여왕이 되어 경주를, 정조가 되어 수원 화성을 걸으며 수수께끼를 풀어 보세요. 집에서도 할 수 있어요.
+• 시간에 맞춘 코스: 2시간, 반나절, 하루 중에 고르면 가까운 국가유산을 묶어 코스를 만들어 드려요.
+• 방문 지도: 다녀온 지역이 색으로 채워져요. 이미지로 공유해 보세요.
 • 이번 주 미션: 매주 월요일에 새 미션 3개가 열려요. 2개만 마쳐도 주간 도장을 받아요.
 • 명승과 천연기념물: 이름난 계곡과 폭포, 오래된 나무와 동굴까지 약 490곳을 새로 만나 보세요.
 • 국보 도장첩: 직접 찾아간 곳에서 방문 도장을 찍어 모아 보세요.
@@ -71,6 +75,8 @@ The app now has four tabs at the bottom: 홈 (Home), 내 주변 (Near me), 둘�
 5. Into the story: tap a card under "이야기 속으로" on the home screen, then "집에서 하기" (Play at home). The user plays Queen Seondeok of Silla in Gyeongju or King Jeongjo of Joseon in Suwon through four sites with quizzes and choices, and gets a commemorative stamp. No location is needed. "경주에서 걸으며 하기" / "수원에서 걸으며 하기" (Walk there) opens each chapter within 200 m of the site; elsewhere tap "도착 확인 없이 이야기 열기" (Open without arrival check).
 6. Weekly missions: tap "이번 주 미션" on the home screen. Three missions change every Monday: open three sites of the week's theme, save three sites in the week's region with the heart button, and collect one visit stamp. Finishing any two gives a weekly stamp, so it can be completed without visiting a site.
 7. Scenic sites (명승) and natural monuments (천연기념물) are added to the lists, map, courses, and stamps. Wildlife habitats have no stamp, directions, or course button, to protect the animals.
+8. Course by time: in the "내 주변" tab, tap "시간에 맞춘 코스 만들기" and pick 2 hours, half a day, or a day, on foot or by car. Outside Korea, pick a region first. The course is made on the device.
+9. Visit map: in the "내 기록" tab, tap "방문 지도". Provinces with stamps are coloured in. With at least one stamp, "이미지로 공유하기" shares the map as an image; photo permission (add only) is asked only if the user chooses to save it.
 
 OTHER FEATURES
 - "내 주변" tab (Heritage near me): sites by distance. If location is denied or the device is outside Korea, pick a region such as "서울" (Seoul).
@@ -78,7 +84,7 @@ OTHER FEATURES
 - "숨은 이야기" (Hidden stories), on the home screen: short stories read scene by scene.
 
 PRIVACY
-Location is requested only while using the app, for nearby sites, following a course, walking a story, and stamping a visit. It is used on the device only, never stored or sent to our server, and never used in the background. Courses, stamps, story progress, and mission progress are stored only on the device. A shared link contains only the course name (up to 40 characters) and site IDs, visible only to people who receive it. There is no public feed or search of user content.
+Location is requested only while using the app, for nearby sites, making or following a course, walking a story, and stamping a visit. It is used on the device only, never stored or sent to our server, and never used in the background. Courses, stamps, story progress, and mission progress are stored only on the device. A shared link contains only the course name (up to 40 characters) and site IDs, visible only to people who receive it. There is no public feed or search of user content.
 
 ## Category Recommendation
 Primary Category: Travel
