@@ -15,8 +15,9 @@ import Icon from 'react-native-vector-icons/Ionicons';
 
 import Avatar from '../components/profile/Avatar';
 import HeritagePicture from '../components/profile/HeritagePicture';
-import { DEFAULT_PICTURE, honorOf, HONORS, MAX_NICKNAME, PictureId, PROFILE_PICTURES } from '../constants/profile';
+import { DEFAULT_PICTURE, honorOf, HONORS, MAX_NICKNAME, PROFILE_PICTURES } from '../constants/profile';
 import { STAMP_COLOR } from '../constants/ui';
+import { useChoosePicture } from '../hooks/profile/useChoosePicture';
 import { useProfile } from '../hooks/profile/useProfile';
 import { useVisits } from '../hooks/visits/useVisits';
 import { choosePhoto } from '../utils/choosePhoto';
@@ -28,6 +29,7 @@ const ProfileScreen = () => {
   const { theme } = useTheme();
   const { profile, loaded, updateProfile } = useProfile();
   const { items: visits } = useVisits();
+  const choosePicture = useChoosePicture();
   const [nickname, setNickname] = useState('');
   const [busy, setBusy] = useState(false);
   const honor = honorOf(visits.length);
@@ -52,17 +54,6 @@ const ProfileScreen = () => {
     } finally {
       setBusy(false);
     }
-  };
-
-  const choosePicture = (picture: PictureId) => {
-    if (!profile.photo) {
-      updateProfile({ picture });
-      return;
-    }
-    Alert.alert(t('유산 그림으로 바꿀까요?'), t('지금 쓰는 사진은 앱에서 지워져요. 앨범의 원본은 그대로 있어요.'), [
-      { text: t('취소'), style: 'cancel' },
-      { text: t('바꾸기'), onPress: () => updateProfile({ picture, photo: undefined }) },
-    ]);
   };
 
   return (
@@ -105,7 +96,7 @@ const ProfileScreen = () => {
           style={[styles.nickname, { color: theme.colors.black, borderColor: theme.colors.grey3 }]}
         />
         <Text lineBreakStrategyIOS="hangul-word" style={[styles.hint, { color: theme.colors.grey0 }]}>
-          {t('이 휴대폰에만 저장돼요. 방문 지도를 공유하면 별명과 그림도 함께 나가요.')}
+          {t('이 휴대폰에만 저장돼요. 방문 지도를 공유하면 별명과 그림이, 닮은꼴 국보를 공유하면 별명이 함께 나가요.')}
         </Text>
       </View>
 

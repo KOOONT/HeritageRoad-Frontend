@@ -10,6 +10,10 @@ export const PROFILE_PICTURES = [
   { id: 'bell', label: t('범종') },
   { id: 'celadon', label: t('청자') },
   { id: 'smile', label: t('얼굴무늬 수막새') },
+  { id: 'moon-jar', label: t('달항아리') },
+  { id: 'dabotap', label: t('다보탑') },
+  { id: 'book', label: t('훈민정음') },
+  { id: 'woodblock', label: t('팔만대장경') },
 ] as const;
 export type PictureId = (typeof PROFILE_PICTURES)[number]['id'];
 export const DEFAULT_PICTURE: PictureId = 'cheomseongdae';

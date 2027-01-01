@@ -127,6 +127,13 @@ const Layout = () => {
                 }}
               />
               <Stack.Screen
+                name="lookalike"
+                options={{
+                  ...headerOptions,
+                  title: t('닮은꼴 국보'),
+                }}
+              />
+              <Stack.Screen
                 name="missions"
                 options={{
                   ...headerOptions,

@@ -5,6 +5,7 @@ import { useTheme } from '@rneui/themed';
 
 import ScreenTitle from '../../components/common/ScreenTitle';
 import MenuCard from '../../components/home/MenuCard';
+import LookalikeCard from '../../components/lookalike/LookalikeCard';
 import ProfileCard from '../../components/profile/ProfileCard';
 import { useRoads } from '../../hooks/roads/useRoads';
 import { useSaved } from '../../hooks/saved/useSaved';
@@ -25,6 +26,7 @@ const My = () => {
     <ScrollView style={{ backgroundColor: theme.colors.grey5 }} contentContainerStyle={styles.content}>
       <ScreenTitle title={t('내 기록')} />
       <ProfileCard visits={visits.length} />
+      <LookalikeCard />
       <MenuCard
         icon="ribbon"
         color="#B7791F"

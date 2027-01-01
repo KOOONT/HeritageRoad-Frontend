@@ -1500,6 +1500,144 @@ const content: Record<string, string> = {
   '정전과 지붕을 비교해 보세요. 어디가 가장 높을까요?': 'Compare the roof with that of Jeongjeon. Where is it highest?',
   '가운데 네 방이에요. 태조의 윗대 네 분을 모신 곳이라 더 높게 꾸몄어요.':
     "Above the middle four rooms. They are for Taejo's ancestors, so they were built higher.",
+
+  // 닮은꼴 국보
+  '쉬는 날 아침, 더 끌리는 계획은?': "It's the morning of a day off. Which plan sounds better?",
+  '친구들과 떠들썩한 나들이': 'A lively outing with friends',
+  '나 혼자 느긋한 산책': 'A slow walk on my own',
+  '오래된 탑 앞에 섰어요. 먼저 드는 생각은?': "You're standing in front of an old pagoda. What do you wonder first?",
+  '이 높은 탑을 어떻게 쌓았을까?': 'How did they build something this tall?',
+  '누가 어떤 마음으로 쌓았을까?': 'Who built it, and what were they hoping for?',
+  '여행 가방을 쌀 때 나는?': 'How do you pack for a trip?',
+  '며칠 전부터 목록을 적어 챙겨요': 'With a list, days ahead',
+  '전날 밤에 생각나는 대로 넣어요': 'The night before, whatever comes to mind',
+  '박물관에서 나는?': 'What are you like at a museum?',
+  '혼자 내 속도로 조용히 봐요': 'I look around quietly at my own pace',
+  '같이 보며 이야기를 나눠요': 'I like to look and talk with others',
+  '친구가 속상한 일을 털어놓았어요': 'A friend tells you about something upsetting',
+  '많이 속상했겠다며 마음부터 알아줘요': 'I tell them I understand how they feel',
+  '어떻게 풀면 좋을지 같이 찾아봐요': 'I help them look for a way to fix it',
+  '가려던 식당이 문을 닫았어요': 'The restaurant you were heading to is closed',
+  '발길 닿는 대로 새 골목을 걸어 봐요': "I wander down a new street and see what's there",
+  '미리 찾아 둔 다른 식당으로 가요': 'I go to the backup I already looked up',
+  '신라로 하루 여행을 떠난다면?': 'You get one day in ancient Silla. Where do you go?',
+  '북적이는 시장에서 사람들과 어울려요': 'A busy market, to mingle with people',
+  '조용한 언덕에서 밤하늘을 봐요': 'A quiet hill, to watch the night sky',
+  '선물을 고를 때 더 마음이 가는 것은?': 'Which gift would you rather give?',
+  '오래 두고 쓸 수 있는 꼭 필요한 것': 'Something useful that will last',
+  '함께한 추억이 떠오르는 것': 'Something that brings back a shared memory',
+  '도자기를 빚는다면?': "You're making a pot out of clay",
+  '본보기를 보며 정성껏 똑같이 빚어요': 'I carefully follow a model',
+  '세상에 하나뿐인 모양을 만들어요': 'I make a shape no one has seen before',
+  첨성대: 'Cheomseongdae',
+  '조용히 살피는 관찰자': 'The Quiet Observer',
+  차분함: 'Calm',
+  꼼꼼함: 'Careful',
+  궁금증: 'Curious',
+  '서두르지 않고 오래 지켜보는 사람이에요. 남들이 지나친 작은 변화도 먼저 알아채요.':
+    "You take your time and watch closely. You're the first to notice small changes that others miss.",
+  '말수는 적어도 한마디가 정확해서, 중요한 일이 생기면 다들 당신에게 물어봐요.':
+    'You may not say much, but what you say is spot on, so people come to you when it matters.',
+  '첨성대는 돌을 27단으로 차곡차곡 쌓아 하늘을 살피던 곳이에요. 한 단씩 쌓아 올려 별을 보는 모습이 당신과 닮았어요.':
+    'Cheomseongdae was used to observe the sky, and its body is made of 27 neat layers of stone. Like you, it reached for the stars one step at a time.',
+  '청자 매병': 'Celadon Vase',
+  '틀을 넘는 상상가': 'The Free Imaginer',
+  상상력: 'Imaginative',
+  호기심: 'Inquisitive',
+  '나만의 멋': 'One of a Kind',
+  '혼자 있을 때 머릿속이 가장 바쁜 사람이에요. 엉뚱한 질문에서 새로운 생각을 길어 올려요.':
+    "Your mind is busiest when you're alone. Odd little questions lead you to new ideas.",
+  '정해진 답보다 다른 길이 궁금해서, 좋아하는 일에는 시간 가는 줄 모르고 빠져들어요.':
+    "You'd rather explore another way than take the set answer, and you lose track of time doing what you love.",
+  '이 청자에는 동그라미 안에서 날아오르는 학과 밖에서 내려오는 학이 함께 있어요. 틀 안에만 머물지 않는 학들이 당신과 닮았어요.':
+    "On this vase, cranes fly up inside the circles while others glide down outside them. Like you, they don't stay inside the frame.",
+  성덕대왕신종: 'Bell of King Seongdeok',
+  '울림이 깊은 사람': 'The Deep Resonance',
+  진심: 'Sincere',
+  배려: 'Thoughtful',
+  한결같음: 'Steady',
+  '크게 드러내지 않아도 마음이 깊은 사람이에요. 천천히 건넨 말이 오래 남아요.':
+    "You feel deeply even when you don't show it. The words you choose slowly stay with people.",
+  '한번 마음먹은 일은 끝까지 지켜서, 가까운 사람일수록 당신을 믿어요.':
+    'Once you decide on something, you see it through, so those closest to you trust you the most.',
+  '이 종은 경덕왕이 아버지를 기리며 만들기 시작해, 아들 혜공왕이 771년에 완성했어요. 대를 이어 마음을 지킨 종이 당신과 닮았어요.':
+    'King Gyeongdeok began this bell in honor of his father, and his son King Hyegong completed it in 771. Like you, it stands for a promise kept.',
+  달항아리: 'Moon Jar',
+  '있는 그대로 넉넉한 사람': 'The Easygoing Heart',
+  편안함: 'Comforting',
+  너그러움: 'Generous',
+  느긋함: 'Relaxed',
+  '곁에 있으면 마음이 편해지는 사람이에요. 조금 모자라도 괜찮다고 말해 줄 줄 알아요.':
+    'People feel at ease around you. You know how to tell someone that good enough is fine.',
+  '꾸미지 않아도 멋이 나고, 마음이 가는 대로 하루를 보낼 때 가장 당신다워요.':
+    "You have style without trying, and you're most yourself on a day that goes wherever it likes.",
+  '달항아리는 위와 아래를 따로 빚어 붙여서 완전히 둥글지 않아요. 조금 비뚤어서 더 아름다운 모습이 당신과 닮았어요.':
+    'A moon jar is made by joining two separate halves, so it is never perfectly round. Like you, it is lovelier for being a little uneven.',
+  숭례문: 'Sungnyemun Gate',
+  '모두가 기대는 든든한 문': 'The Trusted Gate',
+  책임감: 'Responsible',
+  듬직함: 'Dependable',
+  끈기: 'Persistent',
+  '앞에 서면 다들 마음을 놓는 사람이에요. 할 일을 정리하고 사람들을 이끄는 데 익숙해요.':
+    "Everyone relaxes when you step up. You're used to sorting out what needs doing and leading the way.",
+  '어려운 일이 있어도 차근차근 다시 일으켜 세우는 힘이 있어요.':
+    'Even when things go wrong, you have the strength to rebuild, step by step.',
+  '숭례문은 한양도성의 정문이에요. 2008년 불에 크게 다쳤지만 5년 넘게 고쳐 2013년에 다시 문을 열었어요. 다시 일어선 문이 당신과 닮았어요.':
+    "Sungnyemun was the main gate of Seoul's old city wall. It was badly burned in 2008 and reopened in 2013 after more than five years of work. Like you, it got back up.",
+  훈민정음: 'Hunminjeongeum',
+  '세상을 바꾸는 발명가': 'The World-Changing Inventor',
+  아이디어: 'Full of Ideas',
+  도전: 'Daring',
+  나눔: 'Sharing',
+  '불편한 것을 보면 더 좋은 방법을 떠올리는 사람이에요. 새로운 일을 시작할 때 눈이 반짝여요.':
+    "When something doesn't work well, you think of a better way. Your eyes light up when you start something new.",
+  '좋은 생각을 혼자 갖지 않고 쉽게 풀어서 모두와 나눠요.':
+    "You don't keep good ideas to yourself. You make them simple and share them with everyone.",
+  '이 책은 세종이 새로 만든 글자를 어떻게 만들고 쓰는지 풀어 준 해설서예요. 새것을 만들고 친절하게 알려 주는 모습이 당신과 닮았어요.':
+    'This book explains how the new Korean letters created by King Sejong were made and used. Like you, it brought something new and took care to explain it.',
+  팔만대장경: 'Tripitaka Koreana',
+  '마음을 모으는 사람': 'The One Who Brings People Together',
+  정성: 'Devoted',
+  협동: 'Cooperative',
+  꾸준함: 'Consistent',
+  '여럿이 함께할 때 더 큰 힘을 내는 사람이에요. 뒤처지는 사람이 없는지 먼저 살펴요.':
+    "You're at your best as part of a team, and you're the first to check that no one is left behind.",
+  '작은 일도 정성껏 쌓아서, 어느새 누구도 못 할 큰일을 해내요.':
+    'You put care into every small task until, together, they add up to something remarkable.',
+  '팔만대장경은 나라가 어려울 때 많은 사람이 마음을 모아 새긴 8만여 장의 나무판이에요. 한 글자씩 쌓은 정성이 당신과 닮았어요.':
+    'In a time of national crisis, many people joined together to carve these more than 80,000 woodblocks. Like you, they put care into every single letter.',
+  다보탑: 'Dabotap Pagoda',
+  '어디서나 빛나는 개성파': 'The Shining Original',
+  '밝은 기운': 'Bright',
+  표현력: 'Expressive',
+  개성: 'Original',
+  '나타나면 분위기가 환해지는 사람이에요. 기쁜 일도 슬픈 일도 온 마음으로 함께해요.':
+    'The mood lifts when you walk in. You share both happy and sad moments with your whole heart.',
+  '남과 똑같은 것은 재미없어서, 무엇을 해도 당신만의 색이 묻어나요.':
+    'Being the same as everyone else bores you, so whatever you do has your own color.',
+  '다보탑은 네모와 팔각형, 동그라미가 한 탑에 어우러져서 몇 층인지 세기도 어려워요. 다른 탑과 닮지 않은 모습이 당신과 닮았어요.':
+    "Dabotap combines squares, octagons and circles in one pagoda, so it's hard even to count its stories. Like you, it isn't like any other.",
+  '정반대라서 더 재미있는 사이': 'Total opposites, twice the fun',
+  '서로를 채워 주는 사이': "You fill in each other's gaps",
+  '말이 잘 통하는 사이': 'You get each other',
+  '거울을 보는 것 같은 사이': 'Like looking in a mirror',
+  '둘 다 여럿이 어울릴 때 힘이 나요. 같이 나서면 금세 떠들썩해져요.':
+    'You both get energy from being with people. Wherever you go together, it gets lively fast.',
+  '둘 다 조용한 시간을 좋아해요. 말없이 나란히 걸어도 편해요.':
+    'You both like quiet time. You can walk side by side without a word and feel at ease.',
+  '한 사람은 함께일 때, 한 사람은 혼자일 때 힘이 나요. 같이 놀고 따로 쉬면 딱 좋아요.':
+    'One of you recharges with people, the other alone. Have fun together, then rest apart.',
+  '둘 다 마음을 먼저 봐요. 옛이야기를 듣다가 같이 뭉클해질 거예요.':
+    'You both notice feelings first. An old story could move you both.',
+  '둘 다 까닭이 궁금해요. 안내판 앞에서 한참 서 있을 거예요.':
+    'You both want to know why. Expect to spend a long time reading the signs.',
+  '한 사람은 까닭을, 한 사람은 마음을 먼저 봐요. 같은 곳에서도 서로 다른 것을 찾아내요.':
+    "One of you looks for reasons, the other for feelings. You'll find different things in the same place.",
+  '둘 다 끌리는 대로 움직여요. 길을 잃어도 재미있는 여행이 돼요.':
+    'You both follow your mood. Even getting lost turns into a good trip.',
+  '둘 다 미리 챙겨요. 여행 계획에 빈틈이 없을 거예요.': 'You both prepare ahead. Your travel plans will have no gaps.',
+  '한 사람은 계획을, 한 사람은 뜻밖의 재미를 맡아요. 둘이 가면 든든하고 즐거워요.':
+    "One of you brings the plan, the other the surprises. Together, you're in good hands and having fun.",
 };
 
 export default content;

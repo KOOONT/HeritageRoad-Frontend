@@ -1,9 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
 import { Button, useTheme } from '@rneui/themed';
-import * as Sharing from 'expo-sharing';
-import { captureRef } from 'react-native-view-shot';
 
 import Chip from '../components/common/Chip';
 import HeritageRow, { openHeritageDetail } from '../components/common/HeritageRow';
@@ -16,6 +14,7 @@ import { useHeritageLocations } from '../hooks/nearby/useHeritageLocations';
 import { heritageKey } from '../hooks/nearby/useThumbnails';
 import { useProfile } from '../hooks/profile/useProfile';
 import { useVisits } from '../hooks/visits/useVisits';
+import { shareImage } from '../utils/shareImage';
 import { isVisitPlace } from '../utils/visit';
 import { t, tParts, translate } from '../i18n';
 
@@ -82,15 +81,9 @@ const VisitMap = () => {
   const share = async () => {
     // 공유하는 동안에는 고른 시도의 테두리를 지워서 이미지에 들어가지 않게 한다.
     setSharing(true);
-    try {
-      await new Promise((resolve) => setTimeout(resolve, REDRAW_MS));
-      const uri = await captureRef(cardRef, { format: 'png', quality: 1, fileName: 'heritage-road-map' });
-      await Sharing.shareAsync(uri, { mimeType: 'image/png', UTI: 'public.png', dialogTitle: t('방문 지도 공유') });
-    } catch {
-      Alert.alert(t('공유하지 못했어요'), t('잠시 뒤에 다시 시도해 주세요.'));
-    } finally {
-      setSharing(false);
-    }
+    await new Promise((resolve) => setTimeout(resolve, REDRAW_MS));
+    await shareImage(cardRef, 'heritage-road-map', t('방문 지도 공유'));
+    setSharing(false);
   };
 
   if (!loaded) {
